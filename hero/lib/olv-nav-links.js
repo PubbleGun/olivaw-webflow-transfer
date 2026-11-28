@@ -313,7 +313,12 @@
     window.addEventListener('load', () => { again(); setTimeout(again, 400); }, { once: true });
   }
 
+  // Webflow (28 Nov 2026): the pages live at /, /product, /industries, … — no builds, no redirect pages
+  if (window.OLV_WF) Object.keys(NEWEST).forEach((k) => { delete NEWEST[k]; });
+  const wfLinks = (l) => ({ root: '/', home: '/', product: l.product === './' ? './' : '/product/',
+    industries: l.industries === './' ? './' : '/industries/', ...(l.current ? { current: l.current } : {}) });
   window.OlvNavLinks = (nav, links = {}) => {
+    if (window.OLV_WF) links = wfLinks(links);
     const root = rootOf(links);
     if (root !== null) {
       // a page that gives only the root (the site pages) gets the homepage, the Product and the Industries page from it

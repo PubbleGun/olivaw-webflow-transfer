@@ -1,0 +1,6 @@
+/* Olivaw on Webflow: undo Webflow's own defaults so the page sees the browser defaults it was built on (28 Nov 2026) */
+body { font-size: 16px; line-height: normal; }
+:is(h1, h2, h3, h4, h5, h6, p, a, ul, ol, li, img, figure, blockquote, label, hr, b, strong, small, sub, sup, button, input, select, textarea) { all: revert; }
+html *, html ::before, html ::after { box-sizing: content-box; }
+.wf-br { display: block; }
+.w-embed:empty { display: none; }
