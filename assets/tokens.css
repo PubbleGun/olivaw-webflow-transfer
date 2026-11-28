@@ -1,0 +1,110 @@
+/* Olivaw design tokens — colour, type and layout.
+   Source of truth: Figma "Olivaw Design Vibe 01" (Variables: Olivaw / Primitives, Olivaw / Color,
+   Olivaw / Accent, Olivaw / Layout). Mirrors design-system/colors.md v1.1, typography.md v1.1 and
+   layout-grid.md v1.1. In UI and web layouts use the semantic tokens (--olv-color-*), never a raw HEX. */
+
+:root {
+  /* ---------- Primitives ---------- */
+  --olv-electric-blue: #006CF5;
+  --olv-dark-navy: #071426;
+  --olv-white: #FFFFFF;
+  --olv-light-surface: #EEF2F6;
+  --olv-dark-surface: #0D3154;
+  --olv-slate-600: #4F5C6E;
+  --olv-slate-500: #758DA5;
+  --olv-slate-300: #AAB6C5;
+  --olv-electric-blue-on-dark: #5AA3FF;
+  --olv-soft-green: #B8ECAC;
+  --olv-soft-orange: #FEC995;
+  --olv-success: #147A53;
+  --olv-success-on-dark: #3DC28C;
+  --olv-warning: #E35413;
+  --olv-warning-on-dark: #FD9976;
+  --olv-error: #C43148;
+  --olv-error-on-dark: #F2818F;
+  --olv-alpha-blue-8: rgba(0, 108, 245, .08);
+  --olv-alpha-blue-12: rgba(0, 108, 245, .12);
+  --olv-alpha-white-8: rgba(255, 255, 255, .08);
+  --olv-alpha-white-12: rgba(255, 255, 255, .12);
+
+  /* ---------- Accent (switchable: Soft Green current, Soft Orange under test) ---------- */
+  --olv-accent-base: var(--olv-soft-green);
+
+  /* ---------- Typography ---------- */
+  --olv-font: 'Geologica', 'Avenir Next', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --olv-font-office: 'Avenir Next LT Pro', 'Avenir Next', 'Avenir', var(--olv-font);
+
+  /* ---------- Layout (Desktop 1920) ---------- */
+  --olv-grid-columns: 12;
+  --olv-grid-gutter: 16px;
+  --olv-grid-margin: 64px;
+  --olv-radius-card: 32px;
+}
+
+[data-accent="orange"] { --olv-accent-base: var(--olv-soft-orange); }
+
+/* ---------- Semantic tokens: Light ---------- */
+:root,
+[data-theme="light"] {
+  --olv-color-text-primary: var(--olv-dark-navy);
+  --olv-color-text-secondary: var(--olv-slate-600);
+  --olv-color-text-inverse: var(--olv-white);
+  --olv-color-text-link: var(--olv-electric-blue);
+  --olv-color-text-highlight: var(--olv-electric-blue);
+  --olv-color-text-on-brand: var(--olv-white);
+  --olv-color-text-on-accent: var(--olv-dark-navy);
+  --olv-color-background-default: var(--olv-white);
+  --olv-color-background-subtle: var(--olv-light-surface);
+  --olv-color-background-inverse: var(--olv-dark-navy);
+  --olv-color-background-brand: var(--olv-electric-blue);
+  --olv-color-surface-card: var(--olv-light-surface);
+  --olv-color-surface-elevated: var(--olv-white);
+  --olv-color-surface-hover: var(--olv-alpha-blue-8);
+  --olv-color-surface-selected: var(--olv-alpha-blue-8);
+  --olv-color-surface-tint: var(--olv-alpha-blue-12);
+  --olv-color-border-subtle: var(--olv-alpha-blue-12);
+  --olv-color-border-control: var(--olv-slate-500);
+  --olv-color-border-focus: var(--olv-electric-blue);
+  --olv-color-border-selected: var(--olv-electric-blue);
+  --olv-color-action-primary: var(--olv-electric-blue);
+  --olv-color-action-secondary: var(--olv-alpha-blue-12);
+  --olv-color-action-accent: var(--olv-accent-base);
+  --olv-color-action-inverse: var(--olv-dark-navy);
+  --olv-color-accent-marker: var(--olv-accent-base);
+  --olv-color-status-success: var(--olv-success);
+  --olv-color-status-warning: var(--olv-warning);
+  --olv-color-status-error: var(--olv-error);
+}
+
+/* ---------- Semantic tokens: Dark (also used by brand sections in both themes) ---------- */
+[data-theme="dark"],
+.scope-dark {
+  --olv-color-text-primary: var(--olv-white);
+  --olv-color-text-secondary: var(--olv-slate-300);
+  --olv-color-text-inverse: var(--olv-dark-navy);
+  --olv-color-text-link: var(--olv-electric-blue-on-dark);
+  --olv-color-text-highlight: var(--olv-accent-base);
+  --olv-color-text-on-brand: var(--olv-white);
+  --olv-color-text-on-accent: var(--olv-dark-navy);
+  --olv-color-background-default: var(--olv-dark-navy);
+  --olv-color-background-subtle: var(--olv-dark-surface);
+  --olv-color-background-inverse: var(--olv-white);
+  --olv-color-background-brand: var(--olv-electric-blue);
+  --olv-color-surface-card: var(--olv-dark-surface);
+  --olv-color-surface-elevated: var(--olv-dark-surface);
+  --olv-color-surface-hover: var(--olv-alpha-white-8);
+  --olv-color-surface-selected: var(--olv-dark-surface);
+  --olv-color-surface-tint: var(--olv-alpha-white-12);
+  --olv-color-border-subtle: var(--olv-alpha-white-12);
+  --olv-color-border-control: var(--olv-slate-500);
+  --olv-color-border-focus: var(--olv-electric-blue-on-dark);
+  --olv-color-border-selected: var(--olv-electric-blue-on-dark);
+  --olv-color-action-primary: var(--olv-electric-blue);
+  --olv-color-action-secondary: var(--olv-alpha-white-12);
+  --olv-color-action-accent: var(--olv-accent-base);
+  --olv-color-action-inverse: var(--olv-dark-navy);
+  --olv-color-accent-marker: var(--olv-accent-base);
+  --olv-color-status-success: var(--olv-success-on-dark);
+  --olv-color-status-warning: var(--olv-warning-on-dark);
+  --olv-color-status-error: var(--olv-error-on-dark);
+}

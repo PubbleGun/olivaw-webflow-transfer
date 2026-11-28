@@ -1,0 +1,202 @@
+/* Concept Zero · v6 (22 Nov 2026): the style sheet of v5, unchanged. Concept Zero · v5 (21 Nov 2026) — the hero of Pavel's homepage frame 1111:31235 (1111:32414, 1920 x 1048), built and
+   animated; v4 without the name of the building, with the marks on the left margin, the copy in Roboto and the navy button.
+   --u is one pixel of the 1920 x 1080 frame, --ox the left edge of the frame on the screen; both are set by
+   concept-zero.js, which also places the parts (PLACE in that file, config.json, media/media.json).
+   [data-mode="desk"]: one screen, every part on its place of the frame.
+   [data-mode="narrow"]: under 1024 px or in portrait the parts follow each other in the page flow; --t is the
+   size of text, marks and threads there.
+   <olv-nav-3> and <olv-logos> are shared parts (hero/lib/): only their hosts are placed here.
+
+   Two values are no tokens of assets/tokens.css: the fill of Pavel's frame under the background picture (--cz-page)
+   and the hover of a blue button, "action/primary-hover" of the button set in Figma (Electric Blue with 12 % Dark
+   Navy; --cz-blue-hover). Everything else is a token (the glass of the notification at the door is White and
+   Electric Blue mixed with clear). */
+
+.cz { --olv-font: 'Roboto', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; --u: 1px; --t: 1px; --ox: 0px; --mark: .25s;
+  --cz-page: #F1F5FA; --cz-blue-hover: #0161DC;
+  position: relative; padding: 0; font-family: var(--olv-font); color: var(--olv-dark-navy); background: var(--cz-page); }
+:where(.cz) p, :where(.cz) h2 { margin: 0; padding: 0; }
+
+/* ---------- the stage: one screen, and never taller than 16 : 10 (a taller window shows the start of the next block) ----------
+   It cuts off what reaches over its edges (the neighbours of the building in focus, the ends of the light line).
+   "clip" and not "hidden": a box with "hidden" can still be scrolled inside itself, and the whole scene would then
+   stand shifted. The stage is the one stacking context of the scene: the background, the buildings and the robots
+   are its direct pictures, so a blended picture reaches everything that lies under it.
+   Order from the bottom, as in the frame: sky · light line · logo strip · buildings · robots · name, marks and
+   arrows · copy · tablet · threads · (the notification at the door). */
+.cz__stage { position: relative; height: min(100vh, 62.5vw); height: min(100svh, 62.5vw); min-height: 480px; overflow: hidden; overflow: clip; isolation: isolate;
+  background: var(--cz-page); outline: none; }
+.cz__stage:focus-visible::after { content: ""; position: absolute; inset: 4px; z-index: 30; border: 2px solid var(--olv-electric-blue); border-radius: 12px; pointer-events: none; }
+
+/* ---------- pictures: background, light line, buildings, robots ---------- */
+.cz__bg, .cz__bld, .cz__bot, .cz__line { position: absolute; left: 0; top: 0; display: block; max-width: none; pointer-events: none; -webkit-user-select: none; user-select: none; }
+.cz__bg { z-index: 0; }
+/* the light line: Light line v1 as a picture. In this frame it lies right above the sky, under the logo strip and
+   the buildings (in v2 it lay over the buildings) */
+.cz__line { z-index: 1; }
+/* a building is two pictures of the same pixel size in exactly the same box (concept-zero.js gives both the same box
+   and the same transform): the whole picture with "multiply", whose white ground adds nothing, and the cut-out on
+   top. Each exists at two sizes; the script shows the one that is drawn one to one where the building stands.
+   No filter: Pavel's image settings are part of the cut-out files. */
+.cz__bld { z-index: 3; transform-origin: 0 0; will-change: transform, opacity; }
+/* a robot is two pictures in exactly the same box: the whole picture with "multiply" at 75 % (rings, reflection,
+   ground), the cut-out on top. Their wrapper has no z-index, no transform and no opacity: it must not become a
+   stacking context, or the lower picture would stop at it and not reach the buildings and the background. */
+.cz__bots { position: absolute; inset: 0; pointer-events: none; }
+.cz__bot { z-index: 5; }
+
+/* the band takes the pointer for hover, swipe and the trackpad; it draws nothing */
+.cz__band { position: absolute; left: 0; right: 0; z-index: 4; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+
+/* ---------- the glass tablet (hero/tablet/glass/v3/): a wide glass plate around the live screen, in a parallel projection ----------
+   .cz__device is the canvas of the tablet's pictures (2096 x 912 at the size of the frame). In it: Pavel's drop
+   shadow as a picture (it reaches past the canvas), the plate with its edge line and glow as one vector picture, and
+   the live screen. The screen is laid out at its own size (1944 x 624 inside a plate of 2000 x 680), turned by the
+   one matrix of the projection and scaled to the canvas (--k, set by concept-zero.js). No filter and no blur here:
+   the frame uses the assembled picture, whose glass is a plain 30 % white. In this frame the tablet lies above the
+   copy and the robots. */
+.cz__device { position: absolute; left: 0; top: 0; z-index: 8; pointer-events: none;
+  will-change: transform; }           /* a layer of its own: the interface draws every frame, and only this layer is drawn again */
+.cz__shadow, .cz__plate { position: absolute; display: block; max-width: none; pointer-events: none; -webkit-user-select: none; user-select: none; }
+.cz__shadow { left: var(--shx); top: var(--shy); width: var(--shw); height: var(--shh); }
+.cz__plate { left: 0; top: 0; width: 100%; height: 100%; }
+.cz__cut { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }       /* cut to the outline of the screen (concept-zero.js); it has no transform */
+.cz__gt { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: scale(var(--k, .5)); }
+.cz__gt-in { position: absolute; left: calc(var(--fw) * -.5px); top: calc(var(--fh) * -.5px); width: calc(var(--fw) * 1px); height: calc(var(--fh) * 1px); transform: var(--pose); }
+/* no "overflow: hidden" and no radius on the turned screen: its round corners come from .cz__cut */
+.cz__screen { position: absolute; left: calc(var(--m) * 1px); top: calc(var(--m) * 1px); width: calc(var(--sw) * 1px); height: calc(var(--sh) * 1px); }
+.cz__screen > * { display: block; width: 100%; height: 100%; }
+
+/* ---------- signal threads: dashed white curves from the edge of the tablet to the robots and to the door, with balls ----------
+   Above the tablet and the robots, as in the frame. White only: no glow and no reflex (Pavel adds those himself when
+   he wants them). concept-zero.js writes the curves and every size (config.json, "threads"). */
+.cz__threads { position: absolute; left: 0; top: 0; z-index: 9; width: 100%; height: 100%; overflow: visible; pointer-events: none;
+  will-change: transform; }           /* a layer of its own: the dashes and the balls move every frame, the pictures under them are not drawn again */
+.cz__threads[data-state="wait"] { visibility: hidden; }
+.cz__thread-line { fill: none; stroke: var(--olv-white); stroke-linecap: round; }
+.cz__ball { fill: var(--olv-white); }
+.cz__ring { fill: none; stroke: var(--olv-white); opacity: 0; }
+
+/* ---------- the notification at the door: a small glass label beside the end of the thread to the door ----------
+   Like the notifications of the interface, but smaller and quieter: one line and a dot, no time. White glass with a
+   light blur and a white line around it. --d is its pixel (the frame's, but the label never under 11 px); the
+   script places it (left, top = the point beside the door) and brings it in and out. On the left of the door it
+   hangs from its right end. */
+.cz__door { --d: 1px; position: absolute; left: 0; top: 0; z-index: 10; box-sizing: border-box; display: flex; align-items: center; gap: calc(8 * var(--d));
+  height: calc(32 * var(--d)); margin-top: calc(-16 * var(--d)); padding: 0 calc(16 * var(--d)) 0 calc(12 * var(--d)); border-radius: calc(12 * var(--d));
+  background: rgba(255, 255, 255, .52); background: color-mix(in srgb, var(--olv-white) 52%, transparent);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .9), 0 calc(8 * var(--d)) calc(24 * var(--d)) rgba(0, 108, 245, .16);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--olv-white) 90%, transparent), 0 calc(8 * var(--d)) calc(24 * var(--d)) color-mix(in srgb, var(--olv-electric-blue) 16%, transparent);
+  -webkit-backdrop-filter: blur(calc(12 * var(--d))); backdrop-filter: blur(calc(12 * var(--d)));
+  font: 600 calc(14 * var(--d)) / calc(16 * var(--d)) var(--olv-font); color: var(--olv-dark-navy); white-space: nowrap;
+  pointer-events: none; opacity: 0; visibility: hidden; transform-origin: 0 50%; will-change: transform, opacity; }
+.cz__door[data-side="left"] { translate: -100% 0; transform-origin: 100% 50%; }
+.cz__door i { flex: none; width: calc(8 * var(--d)); height: calc(8 * var(--d)); border-radius: 50%; background: var(--olv-electric-blue); }
+.cz__door[data-kind="closes"] i { background: var(--olv-slate-500); }
+
+/* ---------- label, headline, lead, button (519 wide; its left edge is the left margin of the page, its top 197.98) ---------- */
+.cz__copy { position: absolute; left: 0; top: 0; z-index: 7; width: calc(519 * var(--u)); pointer-events: none; }
+.cz__label { color: var(--olv-electric-blue); font-weight: 600; font-size: calc(24 * var(--u)); line-height: calc(32 * var(--u)); white-space: nowrap; }
+/* the headline is Roboto Bold 64 / 68, letter-spacing -1.2; one word of it is blue (config.json, copy.accent) */
+.cz__title { margin-top: calc(25 * var(--u)); font-weight: 700; font-size: calc(64 * var(--u)); line-height: calc(68 * var(--u)); letter-spacing: calc(-1.2 * var(--u)); white-space: nowrap; }
+.cz__accent { color: var(--olv-electric-blue); }
+.cz__lead { margin-top: calc(32 * var(--u)); font-weight: 500; font-size: calc(24 * var(--u)); line-height: calc(34 * var(--u)); }
+.cz__lead span { display: block; white-space: nowrap; }
+/* the button of the button set (fill-navy + green circle, size L, icon on the right): a navy pill 56 high, padding
+   0 8 0 24, the label Roboto 600 16 / 24 in white, 8 after it a Soft Green circle of 40 with the arrow (24, stroke 1.5,
+   navy). Its width follows the label (159 in the frame). On a small screen the label never gets smaller than 13 px. */
+.cz__btn { appearance: none; box-sizing: border-box; margin: calc(32 * var(--u)) 0 0; border: 0; height: calc(56 * var(--u)); min-height: 40px;
+  padding: 0 calc(8 * var(--u)) 0 calc(24 * var(--u)); gap: calc(8 * var(--u)); border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--olv-dark-navy); color: var(--olv-white); cursor: pointer; pointer-events: auto;
+  font: 600 max(13px, calc(16 * var(--u))) / max(20px, calc(24 * var(--u))) var(--olv-font); white-space: nowrap;
+  transition: background-color .16s cubic-bezier(.16, 1, .3, 1), transform .16s cubic-bezier(.16, 1, .3, 1); }
+.cz__btn i { flex: none; display: grid; place-items: center; width: calc(40 * var(--u)); height: calc(40 * var(--u)); min-width: 28px; min-height: 28px; border-radius: 50%;
+  background: var(--olv-soft-green); color: var(--olv-dark-navy); transition: transform .24s cubic-bezier(.16, 1, .3, 1); }
+.cz__btn svg { display: block; width: 60%; height: 60%; }
+.cz__btn:hover { background: var(--olv-dark-surface); }
+.cz__btn:hover i { transform: rotate(45deg); }
+.cz__btn:active { transform: scale(.96); }
+.cz__btn:focus-visible { outline: 2px solid var(--olv-electric-blue); outline-offset: 2px; }
+
+/* ---------- the row above the logo strip: the marks on the left margin, the arrows on the right one ---------- */
+/* The marks: one per building, thin lines on the middle line of the arrows; the current one is longer (sizes:
+   config.json, "marks"). A mark is a button. Its hit area is as wide as the mark and the gap beside it and at least
+   24 px high. That is under the 24 px target size across; the two arrow buttons (48 px) and the arrow keys do the
+   same job, which is the "equivalent control" the rule allows. */
+.cz__place { position: absolute; left: 0; top: 0; z-index: 6; display: flex; align-items: center; white-space: nowrap; }
+.cz__sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.cz__marks { --hit: max(24px, calc(32 * var(--u))); flex: none; display: flex; align-items: center; margin-left: calc(var(--mark-gap) / -2 * var(--u)); }
+.cz__mark { appearance: none; margin: 0; border: 0; background: none; cursor: pointer; padding: 0 calc(var(--mark-gap) / 2 * var(--u));
+  height: var(--hit); display: grid; place-items: center; border-radius: 12px; }
+.cz__mark i { display: block; width: calc(var(--mark-d) * var(--u)); height: max(3px, calc(var(--mark-h) * var(--u))); border-radius: 9999px;
+  background: var(--olv-dark-navy); opacity: var(--mark-rest);
+  transition: width var(--mark) cubic-bezier(.4, 0, .2, 1), opacity var(--mark) ease-out, background-color var(--mark) ease-out; }
+.cz__mark[aria-current="true"] i { width: calc(var(--mark-w) * var(--u)); background: var(--olv-electric-blue); opacity: 1; }
+.cz__mark:not([aria-current="true"]):hover i { opacity: .6; }
+.cz__mark:focus-visible { outline: 2px solid var(--olv-electric-blue); outline-offset: -2px; }
+
+/* the two round arrow buttons of the button set (icon-box 48): previous is "outline-navy" (a line of 1 inside), next
+   is "fill-navy"; the arrow is 24 with a stroke of 1.5. Hover as in the set: the outline fills, the fill turns to
+   Dark Surface. */
+.cz__pager { position: absolute; right: 0; bottom: 0; z-index: 6; display: flex; align-items: flex-end; gap: calc(16 * var(--u)); }
+.cz__arrow { appearance: none; box-sizing: border-box; width: calc(48 * var(--u)); height: calc(48 * var(--u)); min-width: 40px; min-height: 40px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  display: grid; place-items: center; font: inherit; background: transparent; color: var(--olv-dark-navy); box-shadow: inset 0 0 0 max(1px, calc(1 * var(--u))) var(--olv-dark-navy);
+  transition: background-color .16s cubic-bezier(.16, 1, .3, 1), color .16s cubic-bezier(.16, 1, .3, 1), transform .16s cubic-bezier(.16, 1, .3, 1); }
+.cz__arrow[data-step="1"] { background: var(--olv-dark-navy); color: var(--olv-white); }
+.cz__arrow svg { display: block; width: 50%; height: 50%; }
+.cz__arrow:hover { background: var(--olv-dark-navy); color: var(--olv-white); }
+.cz__arrow[data-step="1"]:hover { background: var(--olv-dark-surface); box-shadow: inset 0 0 0 max(1px, calc(1 * var(--u))) var(--olv-dark-surface); }
+.cz__arrow:active { transform: scale(.96); }
+.cz__arrow:focus-visible { outline: 2px solid var(--olv-electric-blue); outline-offset: 2px; }
+
+/* ---------- the two shared parts: only their hosts are placed ---------- */
+/* <olv-nav-3>: the header, 80 high at y 30.04 (PLACE.nav in concept-zero.js). concept-zero.js sets its left edge and
+   its width so that the logo begins on the left margin of the page and "Book a demo" ends on the right one (the bar
+   itself reaches 16 further out on both sides: that is its own padding). It stays in place while the stage lies under
+   it and steps back once the stage has scrolled away. */
+.cz__nav { position: fixed; z-index: 30; left: 0; top: calc(30.1 * var(--u));
+  transition: transform .4s cubic-bezier(.16, 1, .3, 1), opacity .25s ease-out, visibility 0s; }
+.cz__nav.is-away { transform: translateY(calc(-140 * var(--u))); opacity: 0; visibility: hidden;
+  transition: transform .4s cubic-bezier(.16, 1, .3, 1), opacity .25s ease-out, visibility 0s .4s; }
+/* <olv-logos>: across the stage, 88 high, its top at 991.27 of the frame; above the light line, under the buildings
+   and the robots, as in the frame */
+.cz__logos { position: absolute; left: 0; right: 0; z-index: 2; }
+
+/* ---------- below the hero: a neutral placeholder ---------- */
+.cz__next { position: relative; z-index: 1; min-height: 70vh; padding: 96px var(--olv-grid-margin); background: var(--olv-white); display: grid; align-content: center; gap: 8px; }
+.cz__next-note { font-weight: 600; font-size: 12px; line-height: 16px; color: var(--olv-slate-600); }
+.cz__next-line { font-weight: 300; font-size: 28px; line-height: 36px; }
+
+/* ---------- narrow screens: the parts follow each other ----------
+   copy · tablet · scene · name with marks, and arrows · logo strip. The tablet takes the whole width of the screen.
+   The hero fills a phone screen (but is never higher than 2.3 times its width): the scene block takes the height
+   that is left, with more sky above the building. The pictures, the light line and the threads stay laid over the
+   stage; concept-zero.js fits the frame into the scene block and draws the threads from the tablet down to the
+   robots and the door. */
+.cz[data-mode="narrow"] .cz__stage { height: auto; min-height: min(100vh, 230vw); min-height: min(100svh, 230vw); padding: 96px 24px 0;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "copy copy" "device device" "band band" "place ctrl" "logos logos"; }
+.cz[data-mode="narrow"] .cz__flow { position: relative; }
+/* the header at 0.7 of its size: its logo begins and its button ends on the 24 px margins of the narrow layout (the bar
+   reaches its own padding, 16 units, further out). concept-zero.js makes it a little smaller where all six items show
+   and would not fit (926 to 1075 px of screen). */
+.cz[data-mode="narrow"] .cz__nav { position: absolute; --u: .7px; left: calc(24px - 16 * var(--u)); right: calc(24px - 16 * var(--u)); top: 16px; width: auto; }
+.cz[data-mode="narrow"] .cz__copy { grid-area: copy; --u: var(--t); width: auto; }
+/* the headline keeps its two lines: on a screen too narrow for "Make Your Robots" at the size of the other text it gets
+   smaller (in Roboto Bold the line is 7.95 times the font size wide; --stage is the width of the stage, 48 px of it are the margins) */
+.cz[data-mode="narrow"] .cz__title { white-space: normal; font-size: min(calc(64 * var(--t)), calc((var(--stage, 100vw) - 48px) / 8.1)); line-height: 1.0625; letter-spacing: -.01875em; }
+.cz[data-mode="narrow"] .cz__lead span { display: inline; white-space: normal; }
+.cz[data-mode="narrow"] .cz__device { grid-area: device; aspect-ratio: var(--ratio); margin: 20px -24px 0; }
+.cz[data-mode="narrow"] .cz__band { grid-area: band; position: relative; margin: 0 -24px; }
+.cz[data-mode="narrow"] .cz__place { grid-area: place; --u: var(--t); align-self: end; margin-top: 12px; min-height: 48px; }
+.cz[data-mode="narrow"] .cz__pager { grid-area: ctrl; --u: 1px; align-self: end; margin: 12px 0 0 16px; }
+.cz[data-mode="narrow"] .cz__logos { grid-area: logos; --u: var(--t); position: relative; margin: 20px -24px 0; }
+/* a small phone: with the larger name of this frame the marks would reach under the arrows, so the arrows are 44 px and closer */
+@media (max-width: 380px) {
+  .cz[data-mode="narrow"] .cz__pager { gap: 8px; margin-left: 8px; }
+  .cz[data-mode="narrow"] .cz__arrow { width: 44px; height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cz__nav, .cz__nav.is-away, .cz__arrow, .cz__btn, .cz__mark i { transition: none; }
+}

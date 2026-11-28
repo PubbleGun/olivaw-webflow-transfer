@@ -1,0 +1,427 @@
+{
+  "version": 9,
+  "date": "25 Nov 2026",
+  "note": "Concept Zero v9 (25 Nov 2026): v8 with the new copy of the homepage frame (1111:31235, hero 1111:32414, 25 Nov): the label \"The AI operator for service robotics\", the headline \"AI that keeps robot operations running\" with \"robot operations\" in Electric Blue, a lead of three lines, the button \"Book a call\". Everything else is v8.",
+  "media": "media/",
+  "mediaNote": "The folder of media.json, from this file's folder. v6 has one new picture (the forklift, both layers) in its own folder; every other file is read from v3's folder ('from' in media.json), so no published version changes.",
+  "grid": {
+    "note": "The side margins of the page (the layout grid since 19 Nov: 12 columns, 16 gutter, 80 margin; the homepage frame carries it). 'margin' at a page 'width' wide: the header's logo and last button, the copy, the marks and the arrows stand on it. The page is the frame fitted to the width of the window, so the margin follows the width (80 px at 1920, 60 at 1440), like everything on the homepage under the hero. A window wider than 'width' holds the page as a box in its middle; where the frame is drawn larger than one to one (a large 16 : 9 screen) the page and its margins grow with it. The scene itself (sky, buildings, robots, tablet, threads) keeps its place on the frame. The narrow layout has its own margin, 24 px, in concept-zero.css.",
+    "margin": 80,
+    "width": 1920
+  },
+  "timing": {
+    "note": "'move': seconds of one move from a building to the next (v3: 0.9; Pavel, 18 Nov: the change itself a little slower, the pause between changes as it is). 'auto': seconds from the start of one automatic move to the start of the next; the pause between two moves is auto minus move = 5.1 s, as in v3.",
+    "auto": 6.3,
+    "move": 1.2,
+    "ease": "power3.inOut",
+    "fade": 0.25,
+    "swipe": 48,
+    "mark": 0.25
+  },
+  "carousel": {
+    "start": "warehouse",
+    "announce": "visitor",
+    "note": "The ring runs in the order of 'buildings': the first one is in focus at the start and carries the first mark (as in the frame, where the pill is the first mark beside 'Retail & Malls'), the second waits on the right, the last on the left. A slot is a picture scale (frame pixels per picture pixel, times the building's own scale) and the frame y of the ground line. The centre slot also has the frame x of the picture's middle. A side slot has no x: it is a place at the edge of the stage. 'hide' is the share of the building itself (the solid part of its cut-out) that lies past that edge, whatever the width of the window and whichever building stands there ('over' would add frame pixels to it). Pavel, 21 Nov: the buildings at the sides smaller still, by about 20 %, for more contrast with the building in the centre, and further out. So the side scales are 0.8 of those of his frame (0.245215 and 0.20149), and a third of each building lies past the edge (v4: 34 and 48 frame px, the numbers of the frame). A building is two pictures of the same pixel size in exactly the same box: the whole picture laid over the page with 'multiply', and the cut-out building on top. A look is the opacity of each of the two: 'focus' for the building in the centre slot (cut-out 75 %, as in the frame), 'side' for the two others: there the cut-out is fully opaque (Pavel, 18 Nov: the upper layer must not be see-through when a building steps back; it only gets paler) and the whole picture stands at layer 75 % x fill 80 %. Pavel's image settings of the cut-outs (exposure, contrast, saturation, temperature; they differ from building to building) are baked into the cut-out files, so the page uses no filter: see media/media.json. Between two slots everything changes evenly. 'sharp': each picture exists at two sizes, one drawn at the size of the centre slot and one at the size of a side slot, so that a building is drawn one to one where it rests; the large one takes over as soon as a building is this far on its way to the centre (0 = at the side, 1 = in the centre). A building may carry 'focus': its own correction while it stands in the centre slot (scale: times its size there; dx, dy: frame pixels); it fades out on the way to a side slot.",
+    "slots": {
+      "centre": {
+        "scale": 0.501579,
+        "horizon": 749.581,
+        "x": 960.0
+      },
+      "left": {
+        "scale": 0.196172,
+        "horizon": 759.229,
+        "hide": 0.33
+      },
+      "right": {
+        "scale": 0.161192,
+        "horizon": 762.971,
+        "hide": 0.33
+      }
+    },
+    "looks": {
+      "focus": {
+        "full": 1,
+        "cut": 0.75
+      },
+      "side": {
+        "full": 0.6,
+        "cut": 1
+      },
+      "sharp": 0.25
+    }
+  },
+  "buildings": [
+    {
+      "id": "warehouse",
+      "name": "Retail & Malls",
+      "full": "building-warehouse-full.webp",
+      "cut": "building-warehouse-cut.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "horizon": 577,
+      "scale": 1,
+      "alt": "An office building with a warehouse and three open loading gates",
+      "door": {
+        "what": "the right one of the three loading gates",
+        "at": [
+          1473,
+          527
+        ],
+        "port": 1180,
+        "k": [
+          0.5,
+          0.8
+        ],
+        "note": {
+          "side": "right",
+          "dx": 28,
+          "dy": -6
+        }
+      }
+    },
+    {
+      "id": "hospital",
+      "name": "Hospitals",
+      "draft": true,
+      "full": "building-hospital-full.webp",
+      "cut": "building-hospital-cut.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "horizon": 634,
+      "scale": 0.74,
+      "alt": "A hospital with an ambulance at the entrance",
+      "door": {
+        "what": "the sliding doors of the entrance under the canopy",
+        "at": [
+          1160,
+          553
+        ],
+        "port": 730,
+        "k": [
+          0.5,
+          0.8
+        ],
+        "note": {
+          "side": "left",
+          "dx": 18,
+          "dy": -4
+        }
+      }
+    },
+    {
+      "id": "airport",
+      "name": "Airports",
+      "full": "building-airport-full.webp",
+      "cut": "building-airport-cut.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "horizon": 644,
+      "scale": 1,
+      "alt": "An airport terminal with a control tower and an airliner at the gate",
+      "focus": {
+        "scale": 0.92,
+        "dx": 0,
+        "dy": 0
+      },
+      "focusNote": "In the centre slot at full size the antennas of the control tower touch the edge of the tablet. At 0.92 they end a little under it.",
+      "door": {
+        "what": "the white door at the right end of the terminal",
+        "at": [
+          1581,
+          654
+        ],
+        "port": 1234,
+        "k": [
+          0.5,
+          0.8
+        ],
+        "note": {
+          "side": "right",
+          "dx": 16,
+          "dy": -2
+        }
+      }
+    }
+  ],
+  "robots": {
+    "note": "Left to right. Each robot is two pictures in one box (media/media.json has the boxes): the whole picture with 'multiply' under the cut-out. 'top' is the point a signal thread ends above, as shares of the width and the height of the robot's box (0, 0 is its top left corner).",
+    "full": {
+      "blend": "multiply",
+      "opacity": 0.75
+    },
+    "row": [
+      {
+        "id": "cleaner",
+        "kind": "cleaner",
+        "top": [
+          0.49579,
+          0.2754
+        ]
+      },
+      {
+        "id": "carrier",
+        "kind": "logistics",
+        "top": [
+          0.5069,
+          0.32164
+        ]
+      },
+      {
+        "id": "service",
+        "kind": "service",
+        "top": [
+          0.44101,
+          0.20169
+        ]
+      },
+      {
+        "id": "forklift",
+        "kind": "forklift",
+        "top": [
+          0.45235,
+          0.30067
+        ]
+      },
+      {
+        "id": "delivery",
+        "kind": "delivery",
+        "top": [
+          0.49803,
+          0.29976
+        ]
+      },
+      {
+        "id": "humanoid",
+        "kind": "humanoid",
+        "top": [
+          0.50566,
+          0.11954
+        ]
+      }
+    ]
+  },
+  "marks": {
+    "note": "The marks, one per building, on the left margin, on the middle line of the two arrows (Pavel, 21 Nov: only the indicator stays, aligned left, thinner and smaller). Frame pixels: 'h' the thickness of every mark, 'w' the length of the current one, 'd' the length of the others, 'gap' between two marks; 'rest' the opacity of a mark that is not current. v4: 10 thick, 20 and 10 long, after the name.",
+    "h": 4,
+    "w": 24,
+    "d": 8,
+    "gap": 8,
+    "rest": 0.28
+  },
+  "tablet": {
+    "note": "The wide glass tablet (hero/tablet/glass/v3/): the plate at 30 % white with its edge line and glow (media/tablet-frame.svg), Pavel's drop shadow under it (media/tablet-shadow.webp) and the live interface v4, variant c, on the screen. The box of the tablet's canvas on the frame is in media/media.json. 'speed' is the clock of the interface's demo (1 = as on the tablet's own page). Pavel, 18 Nov, after v3 (0.55, one about every 3.7 s): a little faster again. At 0.7 a new notification comes about every three seconds.",
+    "poses": "../../tablet/glass/v3/poses.json",
+    "ui": "c",
+    "speed": 1
+  },
+  "logos": {
+    "note": "The partner logo strip: frame pixels a second, right to left (the strip's own pace, and v3's, is 40; Pavel, 18 Nov: slower).",
+    "speed": 24
+  },
+  "threads": {
+    "note": "Signal threads, drawn for wherever the tablet, the robots and the door stand. A thread runs from a ball on the edge line of the plate ('port': x on the bottom edge of the plate in its own plane, 0 to 2000; or 'corner': degrees along the bottom left corner arc, 0 = on the left edge, 90 = on the bottom edge) to a ball 'above' the top of its robot ('dx': moved sideways). It is one cubic curve: it leaves at a right angle to the edge and arrives straight down; 'k' are the two handles as shares of the drop. The dashed line starts and stops 'clear' from the balls at its ends and holds a whole number of dashes. Sizes: 'line' (width, dash, gap; round caps), 'balls' (diameters). TWO-WAY (Pavel, 18 Nov): one signal (a ball with a small one 'smallAhead' in front of it, in the direction it travels) is on a thread at a time. It travels down to the robot at 'speed' (frame pixels a second) and fades into the ball above the robot, which answers with a ring; after 'wait.robot' seconds the answer travels up to the tablet, where the ball on the plate rings; after 'wait.tablet' the next one sets off. A thread may have its own 'wait': [at the robot, at the tablet]. 'signal': where the ball stands at the start, as a share of the thread's length from the tablet, and which way it is going ('down' or 'up'). 'fade': pixels over which a ball appears and disappears at the ends. 'flow': the dashes drift this many frame pixels a second in the direction of the signal that is on its way, and turn round softly during the waits (0 = they stand still). 'pulse': seconds of a ring and how many times the size of its ball it grows (at the robot, at the tablet). 'draw': on load every thread draws in from the tablet over 'length' seconds, 'stagger' apart. 'narrow': what a thread takes instead on a narrow screen, where the tablet lies across the whole width and every robot stands almost under its port. DOOR: the last thread of the list runs to the door of the building in focus (each building's 'door': 'at' = the point in the picture where it ends, in picture pixels; 'port' and 'k' as above; on a narrow screen the port is the point of the plate straight above the door). It ends in a ball of 'door.end' right at the door. When the ring moves it fades out and comes back at the door of the next building, with its signal 'door.lead' seconds away from the door. When the signal arrives, the small notification beside the door says copy.door.opens for 'door.show' seconds; 'door.open' seconds after the arrival it says copy.door.closes and the answer sets off to the tablet. 'door.in', 'door.out' and 'door.rise': how the notification comes and goes (seconds, frame pixels). Each building's 'door.note' places it: 'side' of the door point, 'dx' pixels away from it, 'dy' pixels lower. With reduced motion nothing moves, no notification shows and every ball stands where 'signal' puts it.",
+    "above": 14,
+    "clear": 4,
+    "line": {
+      "width": 1.5,
+      "dash": 6,
+      "gap": 6
+    },
+    "balls": {
+      "port": 9,
+      "signal": 11,
+      "small": 6,
+      "end": 5
+    },
+    "smallAhead": 18,
+    "speed": 56,
+    "wait": {
+      "robot": 0.9,
+      "tablet": 1.3
+    },
+    "fade": 16,
+    "flow": 10,
+    "pulse": {
+      "length": 0.7,
+      "grow": 3.4,
+      "growPort": 2.2
+    },
+    "draw": {
+      "length": 0.8,
+      "stagger": 0.08
+    },
+    "door": {
+      "end": 7,
+      "lead": 0.7,
+      "open": 2.3,
+      "show": 1.9,
+      "in": 0.28,
+      "out": 0.24,
+      "rise": 6
+    },
+    "list": [
+      {
+        "robot": "cleaner",
+        "corner": 26,
+        "k": [
+          0.4,
+          0.85
+        ],
+        "signal": [
+          0.44,
+          "down"
+        ],
+        "narrow": {
+          "port": 60,
+          "k": [
+            0.5,
+            0.8
+          ]
+        }
+      },
+      {
+        "robot": "carrier",
+        "port": 130,
+        "k": [
+          0.3,
+          1.22
+        ],
+        "dx": -14,
+        "signal": [
+          0.62,
+          "up"
+        ],
+        "narrow": {
+          "port": 340,
+          "k": [
+            0.5,
+            0.8
+          ],
+          "dx": 0
+        }
+      },
+      {
+        "robot": "service",
+        "port": 440,
+        "k": [
+          0.5,
+          0.8
+        ],
+        "signal": [
+          0.52,
+          "down"
+        ],
+        "narrow": {
+          "port": 676,
+          "k": [
+            0.5,
+            0.8
+          ]
+        }
+      },
+      {
+        "robot": "forklift",
+        "port": 905,
+        "k": [
+          0.5,
+          0.8
+        ],
+        "signal": [
+          0.72,
+          "up"
+        ],
+        "narrow": {
+          "port": 1063,
+          "k": [
+            0.5,
+            0.8
+          ]
+        }
+      },
+      {
+        "robot": "delivery",
+        "port": 1347,
+        "k": [
+          0.45,
+          0.8
+        ],
+        "signal": [
+          0.4,
+          "down"
+        ],
+        "narrow": {
+          "port": 1458,
+          "k": [
+            0.5,
+            0.8
+          ]
+        }
+      },
+      {
+        "robot": "humanoid",
+        "port": 1790,
+        "k": [
+          0.5,
+          0.8
+        ],
+        "signal": [
+          0.55,
+          "up"
+        ],
+        "narrow": {
+          "port": 1767,
+          "k": [
+            0.5,
+            0.8
+          ]
+        }
+      },
+      {
+        "door": true,
+        "k": [
+          0.5,
+          0.8
+        ]
+      }
+    ]
+  },
+  "copy": {
+    "label": "The AI operator for service robotics",
+    "headline": [
+      "AI that keeps robot",
+      "operations running"
+    ],
+    "accent": [
+      "robot",
+      "operations"
+    ],
+    "lead": [
+      "Connect, orchestrate and operate robots from",
+      "different manufacturers — across buildings,",
+      "use cases and locations."
+    ],
+    "cta": "Book a call",
+    "door": {
+      "opens": "Door opens",
+      "closes": "Door closes"
+    },
+    "next": "Next block of the homepage",
+    "nextNote": "Placeholder",
+    "aria": {
+      "carousel": "Buildings",
+      "prev": "Previous building",
+      "next": "Next building",
+      "robots": "Six robots in a row: cleaning, logistics, service, forklift, delivery, humanoid",
+      "tablet": "The Olivaw fleet screen on a tablet, connected to every robot and to the door of the building. Simulated demo data."
+    },
+    "accentNote": "v9: the accent may be a list: each entry is set in Electric Blue where it first appears in a line (the frame colours \"robot operations\", which the line break splits)",
+    "leadNote": "The frame writes \"manufacturers - across\" with a hyphen; the page uses the dash, as in its other copy. The frame breaks the lead into these three lines (581 wide)."
+  }
+}

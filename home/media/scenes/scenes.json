@@ -1,0 +1,682 @@
+{
+ "note": "Layers of the small isometric line scenes (Pavel's iso line kit, Figma). \"size\": the frame of a scene in design pixels. \"layers\": file and box (left, top, width, height) of each layer in the frame, in drawing order; the files are four times that size. \"lines\", \"pins\", \"dots\", \"merge\", \"arrow\", \"blink\" are drawn by the page (path data and points in the same pixels; \"ink\" is their colour, \"dash\" their dashes).",
+ "size": [
+  240,
+  208
+ ],
+ "scale": 4,
+ "scenes": {
+  "connect2": {
+   "kit": "scene/connect-v02_draft \u00b7 tone=light (1335:3241)",
+   "ink": "#006CF5",
+   "dash": [
+    4,
+    6
+   ],
+   "lines": {
+    "robot-1": "M56 91C76 91 76 102 95 102",
+    "robot-2": "M110 165C110 145 115.3 146.6 117.3 128.6",
+    "robot-3": "M176 139C176 124 159.3 128.6 143.3 118.6",
+    "door": "M147.4 92.8C165.4 86.8 174.5 95.2 192.5 89.2"
+   },
+   "hub": [
+    122,
+    102
+   ],
+   "layers": [
+    {
+     "name": "door",
+     "file": "connect2/door.webp",
+     "box": [
+      175.525,
+      27.64,
+      42.75,
+      72.0
+     ],
+     "px": [
+      171,
+      288
+     ]
+    },
+    {
+     "name": "robot-delivery",
+     "file": "connect2/robot-delivery.webp",
+     "box": [
+      26.45,
+      74.17,
+      32.5,
+      72.25
+     ],
+     "px": [
+      130,
+      289
+     ]
+    },
+    {
+     "name": "robot-cleaner",
+     "file": "connect2/robot-cleaner.webp",
+     "box": [
+      80.175,
+      158.05,
+      51.5,
+      48.25
+     ],
+     "px": [
+      206,
+      193
+     ]
+    },
+    {
+     "name": "robot-service",
+     "file": "connect2/robot-service.webp",
+     "box": [
+      162.275,
+      135.83,
+      31.25,
+      59.5
+     ],
+     "px": [
+      125,
+      238
+     ]
+    },
+    {
+     "name": "hub-ring",
+     "file": "connect2/hub-ring.webp",
+     "box": [
+      99.175,
+      79.25,
+      45.75,
+      45.5
+     ],
+     "px": [
+      183,
+      182
+     ]
+    },
+    {
+     "name": "hub-o",
+     "file": "connect2/hub-o.webp",
+     "box": [
+      107.425,
+      87.5,
+      29.25,
+      29.0
+     ],
+     "px": [
+      117,
+      116
+     ]
+    },
+    {
+     "name": "live-door",
+     "file": "connect2/live-door.webp",
+     "box": [
+      193.532,
+      5.76,
+      28.75,
+      28.5
+     ],
+     "px": [
+      115,
+      114
+     ]
+    }
+   ]
+  },
+  "control2": {
+   "kit": "scene/control-v02_draft \u00b7 tone=light (1335:3306)",
+   "ink": "#006CF5",
+   "dash": [
+    4,
+    6
+   ],
+   "pins": {
+    "delivery": [
+     113,
+     55.6,
+     113,
+     67.6
+    ],
+    "service": [
+     182,
+     69.6,
+     182,
+     85.6
+    ],
+    "cleaner": [
+     144,
+     120.2,
+     144,
+     132.2
+    ]
+   },
+   "pin": "#8CBDFA",
+   "layers": [
+    {
+     "name": "tablet",
+     "file": "control2/tablet.webp",
+     "box": [
+      61.043,
+      87.6,
+      173.75,
+      104.0
+     ],
+     "px": [
+      695,
+      416
+     ]
+    },
+    {
+     "name": "robot-delivery",
+     "file": "control2/robot-delivery.webp",
+     "box": [
+      95.143,
+      64.15,
+      30.75,
+      68.0
+     ],
+     "px": [
+      123,
+      272
+     ]
+    },
+    {
+     "name": "robot-service",
+     "file": "control2/robot-service.webp",
+     "box": [
+      167.267,
+      84.9,
+      29.25,
+      56.0
+     ],
+     "px": [
+      117,
+      224
+     ]
+    },
+    {
+     "name": "robot-cleaner",
+     "file": "control2/robot-cleaner.webp",
+     "box": [
+      117.85,
+      130.97,
+      48.5,
+      45.5
+     ],
+     "px": [
+      194,
+      182
+     ]
+    },
+    {
+     "name": "status-delivery",
+     "file": "control2/status-delivery.webp",
+     "box": [
+      98.71,
+      37.31,
+      28.75,
+      28.75
+     ],
+     "px": [
+      115,
+      115
+     ]
+    },
+    {
+     "name": "status-cleaner",
+     "file": "control2/status-cleaner.webp",
+     "box": [
+      129.73,
+      101.91,
+      28.75,
+      28.75
+     ],
+     "px": [
+      115,
+      115
+     ]
+    },
+    {
+     "name": "chip",
+     "file": "control2/chip.webp",
+     "box": [
+      135.99,
+      45.95,
+      91.5,
+      24.25
+     ],
+     "px": [
+      366,
+      97
+     ]
+    }
+   ]
+  },
+  "upskill2": {
+   "kit": "scene/upskill-v02_draft \u00b7 tone=light (1335:3340)",
+   "ink": "#006CF5",
+   "dash": [
+    4,
+    6
+   ],
+   "lines": {
+    "skill-1": "M76 59C76 78 106 80 142 80",
+    "skill-2": "M142 42L142 80",
+    "skill-3": "M208 59C208 78 178 80 142 80",
+    "trunk": "M142 80L142 112.2"
+   },
+   "merge": [
+    142,
+    80,
+    3
+   ],
+   "arrow": "M142 119.2L138.8 113.2L145.2 113.2Z",
+   "blink": {
+    "eyes": [
+     [
+      134.27,
+      162.75
+     ],
+     [
+      149.47,
+      162.78
+     ]
+    ],
+    "lid": [
+     3.8,
+     3.4
+    ],
+    "fill": "#D9E9FE"
+   },
+   "layers": [
+    {
+     "name": "buddy",
+     "file": "upskill2/buddy.webp",
+     "box": [
+      106.24,
+      114.0,
+      71.75,
+      90.0
+     ],
+     "px": [
+      287,
+      360
+     ]
+    },
+    {
+     "name": "skill-1",
+     "file": "upskill2/skill-1.webp",
+     "box": [
+      58.99,
+      24.95,
+      34.25,
+      34.25
+     ],
+     "px": [
+      137,
+      137
+     ]
+    },
+    {
+     "name": "skill-2",
+     "file": "upskill2/skill-2.webp",
+     "box": [
+      124.99,
+      7.95,
+      34.25,
+      34.25
+     ],
+     "px": [
+      137,
+      137
+     ]
+    },
+    {
+     "name": "skill-3",
+     "file": "upskill2/skill-3.webp",
+     "box": [
+      190.99,
+      24.95,
+      34.25,
+      34.25
+     ],
+     "px": [
+      137,
+      137
+     ]
+    }
+   ]
+  },
+  "fleet3": {
+   "kit": "scene/fleet-control-v03_draft \u00b7 theme=on-blue (1356:3980), still: theme=light (1356:3862)",
+   "ink": "#FFFFFF",
+   "dash": [
+    4,
+    6
+   ],
+   "still": {
+    "name": "light",
+    "file": "fleet3/light.webp",
+    "box": [
+     -0.225,
+     -0.17,
+     240.25,
+     208.25
+    ],
+    "px": [
+     961,
+     833
+    ]
+   },
+   "lines": {
+    "robot-1": "M97 82.8L55.6 48.1",
+    "robot-2": "M147.9 84.8L176.8 67",
+    "robot-3": "M97.4 121.5L71.7 143.7",
+    "robot-4": "M145.8 122.6L172.3 143.9"
+   },
+   "hub": [
+    120,
+    102
+   ],
+   "layers": [
+    {
+     "name": "halo",
+     "file": "fleet3/halo.webp",
+     "box": [
+      87.4,
+      69.4,
+      65.25,
+      65.25
+     ],
+     "px": [
+      261,
+      261
+     ]
+    },
+    {
+     "name": "robot-delivery",
+     "file": "fleet3/robot-delivery.webp",
+     "box": [
+      29.2,
+      24.15,
+      30.75,
+      68.0
+     ],
+     "px": [
+      123,
+      272
+     ]
+    },
+    {
+     "name": "robot-service",
+     "file": "fleet3/robot-service.webp",
+     "box": [
+      183.3,
+      30.9,
+      29.25,
+      56.0
+     ],
+     "px": [
+      117,
+      224
+     ]
+    },
+    {
+     "name": "robot-cleaner",
+     "file": "fleet3/robot-cleaner.webp",
+     "box": [
+      25.675,
+      141.03,
+      48.5,
+      45.25
+     ],
+     "px": [
+      194,
+      181
+     ]
+    },
+    {
+     "name": "robot-logistics",
+     "file": "fleet3/robot-logistics.webp",
+     "box": [
+      169.125,
+      140.63,
+      45.75,
+      47.0
+     ],
+     "px": [
+      183,
+      188
+     ]
+    },
+    {
+     "name": "hub",
+     "file": "fleet3/hub.webp",
+     "box": [
+      95.975,
+      78.0,
+      48.25,
+      48.0
+     ],
+     "px": [
+      193,
+      192
+     ]
+    }
+   ]
+  },
+  "building3": {
+   "kit": "scene/building-integration-v03_draft \u00b7 theme=on-blue (1356:4123), still: theme=light (1356:4031)",
+   "ink": "#FFFFFF",
+   "dash": [
+    4,
+    6
+   ],
+   "still": {
+    "name": "light",
+    "file": "building3/light.webp",
+    "box": [
+     0.0,
+     -0.17,
+     240.0,
+     208.25
+    ],
+    "px": [
+     960,
+     833
+    ]
+   },
+   "lines": {
+    "door": "M106.4 47.5L67.1 98",
+    "lift": "M134.3 45L178.4 91.4",
+    "robot": "M120 52L120 116"
+   },
+   "layers": [
+    {
+     "name": "lift",
+     "file": "building3/lift.webp",
+     "box": [
+      171.225,
+      74.45,
+      40.25,
+      74.25
+     ],
+     "px": [
+      161,
+      297
+     ]
+    },
+    {
+     "name": "door",
+     "file": "building3/door.webp",
+     "box": [
+      38.325,
+      93.23,
+      33.25,
+      58.25
+     ],
+     "px": [
+      133,
+      233
+     ]
+    },
+    {
+     "name": "robot-delivery",
+     "file": "building3/robot-delivery.webp",
+     "box": [
+      105.325,
+      120.15,
+      30.75,
+      68.0
+     ],
+     "px": [
+      123,
+      272
+     ]
+    },
+    {
+     "name": "node",
+     "file": "building3/node.webp",
+     "box": [
+      103.0,
+      13.05,
+      34.25,
+      34.0
+     ],
+     "px": [
+      137,
+      136
+     ]
+    },
+    {
+     "name": "icon",
+     "file": "building3/icon.webp",
+     "box": [
+      111.95,
+      22.0,
+      16.25,
+      16.0
+     ],
+     "px": [
+      65,
+      64
+     ]
+    }
+   ]
+  },
+  "aiops3": {
+   "kit": "scene/ai-operations-v03_draft \u00b7 theme=on-blue (1356:4218), still: theme=light (1356:4158)",
+   "ink": "#FFFFFF",
+   "dash": [
+    4,
+    6
+   ],
+   "still": {
+    "name": "light",
+    "file": "aiops3/light.webp",
+    "box": [
+     0.0,
+     -0.17,
+     240.0,
+     208.25
+    ],
+    "px": [
+     960,
+     833
+    ]
+   },
+   "lines": {
+    "in": "M55.9 104L89.9 104",
+    "resolved": "M118 77.3L118 56C118 50.5 122.5 46 128 46L175 46",
+    "escalated": "M118 130.7L118 152C118 157.5 122.5 162 128 162L175 162"
+   },
+   "dots": {
+    "issue": [
+     51,
+     69.6,
+     4.5,
+     "#FFC24D"
+    ],
+    "resolved": [
+     217,
+     31,
+     4.5,
+     "#B8ECAC"
+    ]
+   },
+   "layers": [
+    {
+     "name": "robot-service",
+     "file": "aiops3/robot-service.webp",
+     "box": [
+      21.45,
+      76.9,
+      29.0,
+      56.0
+     ],
+     "px": [
+      116,
+      224
+     ]
+    },
+    {
+     "name": "flow",
+     "file": "aiops3/flow.webp",
+     "box": [
+      95.32,
+      28.88,
+      123.75,
+      150.25
+     ],
+     "px": [
+      495,
+      601
+     ]
+    },
+    {
+     "name": "icon-ai",
+     "file": "aiops3/icon-ai.webp",
+     "box": [
+      109.775,
+      95.83,
+      16.25,
+      16.25
+     ],
+     "px": [
+      65,
+      65
+     ]
+    },
+    {
+     "name": "icon-tick",
+     "file": "aiops3/icon-tick.webp",
+     "box": [
+      193.775,
+      37.83,
+      16.25,
+      16.25
+     ],
+     "px": [
+      65,
+      65
+     ]
+    },
+    {
+     "name": "icon-user",
+     "file": "aiops3/icon-user.webp",
+     "box": [
+      193.775,
+      153.83,
+      16.25,
+      16.25
+     ],
+     "px": [
+      65,
+      65
+     ]
+    }
+   ]
+  }
+ }
+}

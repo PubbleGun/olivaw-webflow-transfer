@@ -1,0 +1,396 @@
+/* Written by source/industries/tools/css.py from source/industries/v9/industries.src.css: change the source, not this file.
+   A size like calc(96 * var(--pu)) is 96 px of the 1920 px Figma frame. */
+/* Build 8 (27 Nov 2026, Pavel's notes of 13:38): the new inspection robot placed as in his Figma frame, "Soon" by
+   "Humanoids" (the rules at the end of the use-case part). Build 7 below. */
+/* Olivaw Industries page, build 7 (26 Nov 2026: see industries/v7/NOTES.md): build 6 with Pavel's notes of 15:44: the
+   switcher's title, buttons and "Olivaw orchestrates" 48 higher and its cards 64 lower, the drawings 10 % larger in the
+   room between (page7.py); a smaller status card that floats above its robot; the header on the page's margins.
+   Olivaw Industries page, build 6 (26 Nov 2026: see industries/v6/NOTES.md): build 5 with the block "By use case" (end of the
+   desk rules and of the narrow rules) on homepage build 12. Build 5: industries/v5/NOTES.md.
+   Olivaw Industries page (build 4, 25 Nov 2026: see industries/v4/NOTES.md)
+   Earlier header follows. Olivaw Industries page, build 3 (25 Nov 2026; builds 1 and 2 the same day; Pavel's notes of 17:41 on build 2).
+
+   The page behind "Industries" in the menu. Built on homepage build 10: this sheet is loaded after home/v10/home.css
+   and only adds what the page has of its own; the type, the buttons, the chips, the three steps, "Get Started!", the
+   footer, the contact buttons and the cookie box are the homepage's. The hero and the sheet that slides over it are the
+   Product page's recipe (product/v3). No scroll line.
+
+   Blocks: the hero, "One platform. From airports to offices" and the switcher from the Figma frame "Olivaw Industriest"
+   (1568:19949); the six buildings on one line, the four phases, the AI operator and its workflow after Pavel's
+   reference slides of 25 Nov, built in the same system.
+
+   Sizes: a number with a "u" is that many pixels of the 1920 frame (written out by source/industries/tools/css.py, the
+   homepage's rule). --pu, --gut and --phk are set by industries.js exactly as home.js sets them. */
+
+/* ---------- the header: <olv-nav-5>, placed by the page ---------- */
+.pp-nav { position: fixed; z-index: 30; top: calc(30.1 * var(--pu)); --u: var(--pu); --side: calc(max(0px, (100% - 1920 * var(--pu)) / 2) + 80 * var(--pu) - 28 * var(--u));
+  left: var(--side); right: var(--side); width: auto; transition: transform .55s var(--ease); }   /* build 7: on both margins (the element is 1755 wide of its own) */
+.pp-nav.is-away { transform: translateY(calc(-100% - calc(60 * var(--pu)))); }
+@media (prefers-reduced-motion: reduce) { .pp-nav { transition: none; } }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.tint--i1 { left: calc(-509 * var(--pu)); top: calc(245 * var(--pu)); width: calc(1182 * var(--pu)); height: calc(1026 * var(--pu)); background: radial-gradient(closest-side, rgba(217, 233, 254, .9) 30%, rgba(217, 233, 254, .5) 62%, rgba(217, 233, 254, 0)); }
+.tint--i2 { left: calc(1420 * var(--pu)); top: calc(-68 * var(--pu)); width: calc(900 * var(--pu)); height: calc(902 * var(--pu)); background: radial-gradient(closest-side, rgba(0, 108, 245, .1) 25%, rgba(0, 108, 245, .05) 60%, rgba(0, 108, 245, 0)); }
+.tint--i3 { left: calc(-752 * var(--pu)); top: calc(1384 * var(--pu)); width: calc(1302 * var(--pu)); height: calc(884 * var(--pu)); background: radial-gradient(closest-side, rgba(184, 236, 172, .4) 25%, rgba(184, 236, 172, .17) 60%, rgba(184, 236, 172, 0)); }
+.tint--i4 { left: calc(1240 * var(--pu)); top: calc(2860 * var(--pu)); width: calc(1000 * var(--pu)); height: calc(1000 * var(--pu)); background: radial-gradient(closest-side, rgba(217, 233, 254, .85) 30%, rgba(217, 233, 254, .45) 62%, rgba(217, 233, 254, 0)); }
+.tint--i5 { left: calc(1180 * var(--pu)); top: calc(3800 * var(--pu)); width: calc(900 * var(--pu)); height: calc(640 * var(--pu)); background: radial-gradient(closest-side, rgba(184, 236, 172, .4) 25%, rgba(184, 236, 172, .17) 60%, rgba(184, 236, 172, 0)); }
+
+/* ======================================================= the hero (frame: D01 · Hero, 1568:19953)
+   The Product page's hero: the 1920 x 980 frame stands at the bottom of the window in the page unit (industries.js sets
+   --pu and --hx on .i-hero__in, as product.js does); the copy moves down by half of the height the window has beyond the
+   frame. Build 2: the frame of 15:45, a larger headline, the call to action "Tell about your industry · Share your use case",
+   and its new drawing (Line art 1614:22519): floor 1 of the Olivaw building with the floors above and below, white, the
+   whole drawing at 50 %. */
+.i-hero { position: sticky; top: 0; z-index: 0; height: 100vh; height: 100svh; margin: 0 calc(-1 * var(--gut, 0px)); overflow: clip; isolation: isolate; background: var(--blue); color: var(--olv-white); }
+.i-hero__bg { position: absolute; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.i-hero__in { position: absolute; left: calc(var(--gut, 0px) + var(--hx, 0px)); bottom: 0; width: calc(1920 * var(--pu)); height: calc(980 * var(--pu)); }
+.i-hero__art { position: absolute; left: calc(786.2 * var(--pu)); top: calc(-10.5 * var(--pu)); display: block; width: calc(1197.8 * var(--pu)); height: calc(967.1 * var(--pu)); max-width: none; opacity: .5; pointer-events: none; }
+.i-hero__copy { position: absolute; left: calc(80 * var(--pu)); top: calc(calc(232.6 * var(--pu)) - (100svh - calc(980 * var(--pu))) / 2); width: calc(1010 * var(--pu)); display: grid; justify-items: start; }
+.i-hero__eyebrow { font-weight: 600; font-size: max(11px, calc(16 * var(--pu))); line-height: calc(32 * var(--pu)); letter-spacing: .06em; text-transform: uppercase; color: var(--green); }
+.i-hero__title { margin: calc(32 * var(--pu)) 0 0; font-weight: 400; font-size: calc(80 * var(--pu)); line-height: calc(88 * var(--pu)); letter-spacing: calc(-0.4 * var(--pu)); }
+.i-hero__text { margin-top: calc(32 * var(--pu)); max-width: calc(537 * var(--pu)); font-weight: 500; font-size: calc(24 * var(--pu)); line-height: calc(34 * var(--pu)); }
+.i-hero__cta { position: absolute; left: calc(80 * var(--pu)); top: calc(745.3 * var(--pu)); display: grid; justify-items: start; gap: calc(21 * var(--pu)); }
+.i-hero__ask { font-weight: 400; font-size: calc(20 * var(--pu)); line-height: calc(28 * var(--pu)); }
+.i-hero .btn--l { padding: calc(16 * var(--pu)) calc(16 * var(--pu)) calc(16 * var(--pu)) calc(32 * var(--pu)); font-weight: 700; }
+.i-hero .btn--l .btn__ico { width: calc(32 * var(--pu)); height: calc(32 * var(--pu)); min-width: 24px; min-height: 24px; }
+.btn--ghost { padding-right: calc(32 * var(--pu)) !important; background: transparent; color: var(--green); box-shadow: inset 0 0 0 max(1.5px, calc(2 * var(--pu))) var(--green); }
+@media (hover: hover) {
+  .i-hero .btn--navy:hover { background: #12233D; }
+  .btn--ghost:hover { background: var(--green); color: var(--navy); }
+}
+
+/* ======================================================= the sheet: everything after the hero (the Product page's) */
+.i-sheet { position: relative; z-index: 1; display: flow-root; margin: 0 calc(-1 * var(--gut, 0px)); padding: 0 var(--gut, 0px); overflow: clip;
+  background: var(--surface); border-radius: max(24px, calc(48 * var(--pu))) max(24px, calc(48 * var(--pu))) 0 0; box-shadow: 0 calc(-24 * var(--pu)) calc(80 * var(--pu)) rgba(7, 20, 38, .18); }
+.i-sheet > .pg__tints { left: var(--gut, 0px); right: auto; width: calc(1920 * var(--pu)); }
+@media (prefers-reduced-motion: reduce) { .i-hero { position: relative; } }
+
+/* the glass of the site: white 75 % with a white line (the Product page's examples), cards 32, big blocks 24 */
+.i-head .h1 { margin: 0; font-weight: 400; letter-spacing: calc(-0.64 * var(--pu)); line-height: calc(72 * var(--pu)); }
+.i-head__lead { margin-top: calc(24 * var(--pu)); max-width: calc(1180 * var(--pu)); font-weight: 500; font-size: calc(24 * var(--pu)); line-height: calc(34 * var(--pu)); color: var(--grey); }
+.i-head__lead b { font-weight: 600; color: var(--navy); }
+.i-row { display: grid; grid-template-columns: 1fr calc(48 * var(--pu)) 1fr calc(48 * var(--pu)) 1fr calc(48 * var(--pu)) 1fr; align-items: stretch; margin: 0; padding: 0; list-style: none; }
+.i-arrow { display: grid; place-items: center; color: var(--blue); }
+.i-arrow span { display: grid; place-items: center; width: calc(36 * var(--pu)); height: calc(36 * var(--pu)); border-radius: 50%; background: var(--olv-white); box-shadow: 0 calc(6 * var(--pu)) calc(16 * var(--pu)) rgba(0, 108, 245, .16); }
+.i-arrow .ico { width: calc(18 * var(--pu)); height: calc(18 * var(--pu)); }
+
+/* ======================================================= one platform, from airports to offices (Frame 117; slide 1)
+   The frame's six places for the buildings (308 x 192, in two rows that alternate), 48 px lower; the blue line of the
+   slide through the middles of the buildings (it runs behind them), its start a dot on the margin; the names of the
+   upper row stand above their buildings, those of the lower row under them, so that the line keeps the middle. */
+.i-span { position: relative; height: calc(1000 * var(--pu)); }
+.i-span .display { position: absolute; left: calc(80 * var(--pu)); top: calc(149 * var(--pu)); margin: 0; }
+.i-span .eyebrow--side { left: calc(1820 * var(--pu)); top: calc(155 * var(--pu)); }
+.span { position: absolute; inset: 0; }
+.span__line { position: absolute; left: 0; top: 0; width: calc(1920 * var(--pu)); height: calc(1000 * var(--pu)); overflow: visible; pointer-events: none; }
+/* build 4: a dashed line (the site's dashes, 6 on 6) between the six buildings; it is drawn through a mask (product.js) */
+.span__dash { fill: none; stroke: var(--blue); stroke-width: 1.6; stroke-dasharray: 6 6; }
+.span__line mask path { fill: none; stroke: #fff; stroke-width: 14; }
+.span__sig { fill: var(--blue); opacity: 0; filter: drop-shadow(0 0 6px rgba(0, 108, 245, .7)); }
+.span__list { margin: 0; padding: 0; list-style: none; }
+.span__b { position: absolute; left: calc(var(--x) * var(--pu)); top: calc(var(--y) * var(--pu)); width: calc(307.5 * var(--pu)); height: calc(192.2 * var(--pu)); }
+.span__pic { display: block; width: 100%; height: 100%; border-radius: calc(24 * var(--pu)); transition: transform .5s var(--ease); }
+.span__pic img { display: block; width: 100%; height: 100%; }
+@media (hover: hover) { .span__pic:hover { transform: translateY(calc(-8 * var(--pu))); } }
+.span__txt { position: absolute; left: calc(-24 * var(--pu)); right: calc(-24 * var(--pu)); text-align: center; }
+.span__b--up .span__txt { bottom: calc(100% + calc(10 * var(--pu))); }
+.span__b--down .span__txt { top: calc(100% + calc(8 * var(--pu))); }
+.span__name { margin: 0; font-weight: 400; font-size: calc(28 * var(--pu)); line-height: calc(36 * var(--pu)); color: var(--navy); }
+.span__does { margin-top: calc(4 * var(--pu)); font-weight: 500; font-size: max(12px, calc(16 * var(--pu))); line-height: calc(24 * var(--pu)); color: var(--grey); }
+/* ======================================================= why it matters for your industry (build 4: Pavel, 25 Nov, 18:54)
+   In the place of plan / AI operator / workflow (on the Product page from its build 4): a short text, centred as Pavel
+   asked, with a lot of room round it, between the six buildings and the switcher. */
+/* build 5 (Pavel, 19:49): not centred: a small title on the left, the text large from the middle of the page (912, as the
+   homepage's sentence about Olivaw), typed out; the title is only a heading to the text that is read */
+.i-why { position: relative; display: grid; grid-template-columns: calc(752 * var(--pu)) minmax(0, 1fr); column-gap: calc(80 * var(--pu)); align-items: start; margin-top: calc(120 * var(--pu)); padding: calc(200 * var(--pu)) calc(80 * var(--pu)) calc(220 * var(--pu)); }
+.i-why__eyebrow { grid-column: 1; grid-row: 1; margin: 0; }
+.i-why__title { grid-column: 1; grid-row: 2; max-width: calc(680 * var(--pu)); margin: calc(20 * var(--pu)) 0 0; font-weight: 400; font-size: calc(40 * var(--pu)); line-height: calc(45 * var(--pu)); letter-spacing: calc(-0.3 * var(--pu)); color: var(--navy); }   /* build 9: 40 (was 32), Pavel's Figma */
+.i-why__title span { display: block; }
+.i-why__text { grid-column: 2; grid-row: 2; margin-top: calc(16 * var(--pu)); }
+.i-why__text .statement { width: auto; max-width: calc(909 * var(--pu)); margin: 0; font-size: calc(32 * var(--pu)); line-height: calc(48 * var(--pu)); }   /* build 9: 32 (was the statement's 40) */
+.i-why__text .statement + .statement { margin-top: calc(32 * var(--pu)); }
+
+/* ======================================================= one platform, every building (Frame 137; slides 3 to 8)
+   The line drawing of each industry stands where the frame has the airport (the others in the same box, about the same
+   middle; source/industries/sheets/lines.json); the five places on it, Olivaw orchestrates with the systems of that
+   industry, the number and the name, the arrows, and the four workflows as glass cards. One industry at a time. */
+.i-sw { position: relative; height: calc(1353 * var(--pu)); margin-top: calc(120 * var(--pu)); }
+/* 26 Nov (Pavel's frame of 12:03, changed in place): title 56/72, the industries as larger buttons under it, the arrows
+   under them, the drawings 12 % smaller, the chips one per line in outline and lit one after another, lower cards */
+.sw__title { position: absolute; left: calc(80 * var(--pu)); top: calc(224.6 * var(--pu)); z-index: 2; margin: 0; font-weight: 300; font-size: calc(56 * var(--pu)); line-height: calc(72 * var(--pu)); letter-spacing: calc(-0.28 * var(--pu)); }
+.sw__title span { display: block; }
+.sw__arts { position: absolute; inset: 0; pointer-events: none; }
+.sw__art { position: absolute; left: calc(var(--x) * var(--pu)); top: calc(var(--y) * var(--pu)); width: calc(var(--w) * var(--pu)); height: calc(var(--h) * var(--pu)); max-width: none;
+  opacity: 0; visibility: hidden; }
+.sw__art.is-on { opacity: 1; visibility: visible; }
+.sw__panes { position: absolute; inset: 0; }
+.sw__pane { position: absolute; inset: 0; }
+.sw__pane[hidden] { display: none; }
+.sw__nodes { margin: 0; padding: 0; list-style: none; }
+.snode { transform-origin: 50% calc(24 * var(--pu)); position: absolute; z-index: 1; left: calc(var(--x) * var(--pu) - calc(24 * var(--pu))); top: calc(var(--y) * var(--pu) - calc(24 * var(--pu))); display: grid; justify-items: center; gap: calc(5 * var(--pu)); width: calc(48 * var(--pu)); }
+.snode__dot { position: relative; display: grid; place-items: center; width: calc(48 * var(--pu)); height: calc(48 * var(--pu)); border-radius: 50%; background: var(--olv-white); color: var(--blue);
+  box-shadow: inset 0 0 0 max(1px, calc(1.5 * var(--pu))) var(--blue), 0 calc(6 * var(--pu)) calc(16 * var(--pu)) rgba(0, 108, 245, .16); transition: background-color .25s, color .25s, box-shadow .25s; }
+/* a place lit with its chip: Electric Blue, white icon (the frame's "Lift ride") */
+.snode.is-lit .snode__dot { background: var(--blue); color: var(--olv-white); box-shadow: 0 calc(6 * var(--pu)) calc(16 * var(--pu)) rgba(0, 108, 245, .35); }
+.snode.is-lit .snode__name { color: var(--blue); }
+.snode__dot .ico { width: calc(24 * var(--pu)); height: calc(24 * var(--pu)); }
+.snode__dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 0 rgba(0, 108, 245, .4); opacity: 0; }
+.i-sw.is-live .snode__dot::after { animation: nodePing 4s var(--ease) infinite; animation-delay: calc(var(--i) * .8s); }
+@keyframes nodePing { 0% { opacity: 1; box-shadow: 0 0 0 0 rgba(0, 108, 245, .4); } 40%, 100% { opacity: 0; box-shadow: 0 0 0 calc(16 * var(--pu)) rgba(0, 108, 245, 0); } }
+.snode__name { display: inline-flex; align-items: center; height: calc(35 * var(--pu)); padding: 0 calc(15.5 * var(--pu)); border-radius: 999px; background: var(--olv-white); white-space: nowrap;
+  box-shadow: inset 0 0 0 max(1px, calc(1.5 * var(--pu))) #C9DBF6; font-weight: 600; font-size: max(11px, calc(14 * var(--pu))); line-height: calc(16 * var(--pu)); color: var(--navy); }
+.sw__orch { position: absolute; left: calc(1417 * var(--pu)); top: calc(236 * var(--pu)); width: calc(426 * var(--pu)); padding: calc(28 * var(--pu)) calc(33 * var(--pu)) calc(32 * var(--pu)); }
+/* 26 Nov, 12:40 (Pavel's frame, Frame 142): "Olivaw orchestrates" on a glass card; the card stays while the industries
+   change (it is drawn once, under the panes; its height is the tallest industry's), only its content changes */
+.sw__orch-card { position: absolute; left: calc(1417 * var(--pu)); top: calc(236 * var(--pu)); width: calc(426 * var(--pu)); height: var(--orch-h, calc(294 * var(--pu))); border-radius: calc(24 * var(--pu)); pointer-events: none;
+  background: rgba(255, 255, 255, .5); box-shadow: inset 0 0 0 max(1px, calc(1 * var(--pu))) var(--olv-white); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+.sw__orch-title { margin: 0; white-space: nowrap; font-weight: 400; font-size: calc(32 * var(--pu)); line-height: calc(48 * var(--pu)); color: var(--navy); }
+.sw__orch-title span { color: var(--blue); }
+/* the chips wrap in rows, two or three to a row by their length, as the industry buttons (Pavel, 12:40) */
+.sw__chips { display: flex; flex-wrap: wrap; gap: calc(10 * var(--pu)) calc(8 * var(--pu)); margin: calc(26 * var(--pu)) 0 0; padding: 0; list-style: none; }
+.sw__chip { display: inline-flex; align-items: center; height: calc(32 * var(--pu)); padding: 0 calc(12 * var(--pu)); border-radius: 999px; background: transparent;
+  box-shadow: inset 0 0 0 max(1px, calc(1 * var(--pu))) var(--navy); font-weight: 400; font-size: max(11px, calc(14 * var(--pu))); line-height: calc(16 * var(--pu)); color: var(--navy); white-space: nowrap;
+  transition: background-color .2s, color .2s, box-shadow .2s; }
+.sw__chip.is-lit { background: var(--blue); color: var(--olv-white); box-shadow: inset 0 0 0 max(1px, calc(1 * var(--pu))) var(--blue); }
+.sw__chip--all { font-weight: 600; }
+.sw__name { position: absolute; left: calc(80 * var(--pu)); top: calc(351 * var(--pu)); display: flex; align-items: center; gap: calc(16 * var(--pu)); margin: 0; font-weight: 600; font-size: calc(32 * var(--pu)); line-height: calc(40 * var(--pu)); }
+.sw__num { font-weight: 600; font-size: max(11px, calc(14 * var(--pu))); line-height: calc(16 * var(--pu)); color: var(--blue); }
+/* build 3: the industries as buttons under the drawing (the frame's Frame 139: 40 high, 4 apart; the one shown blue, the
+   others Soft Green); they also change by themselves (industries.js); the name stands under the title */
+.sw__tabs { position: absolute; left: calc(80 * var(--pu)); top: calc(424.7 * var(--pu)); display: flex; flex-wrap: wrap; gap: calc(17.4 * var(--pu)) calc(8 * var(--pu)); width: calc(440 * var(--pu)); }
+.sw__beyond { position: absolute; left: calc(88 * var(--pu)); top: calc(568 * var(--pu)); margin: 0; width: calc(400 * var(--pu)); color: var(--blue); font-weight: 700; font-size: max(11px, calc(14 * var(--pu))); line-height: calc(24 * var(--pu)); }   /* build 9: Pavel's line under the industries */
+.sw__tab { appearance: none; display: inline-flex; align-items: center; height: calc(44 * var(--pu)); min-height: 32px; margin: 0; padding: 0 calc(16 * var(--pu)); border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--green); color: var(--navy); font: inherit; font-weight: 600; font-size: max(13px, calc(20 * var(--pu))); line-height: calc(28 * var(--pu)); white-space: nowrap; transition: background .3s, color .3s, box-shadow .3s; }
+.sw__tab.is-on { background: var(--navy); color: var(--olv-white); }
+@media (hover: hover) { .sw__tab:not(.is-on):hover { box-shadow: inset 0 0 0 max(1px, calc(1.5 * var(--pu))) var(--navy); } }
+.sw__tab:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.sw__pager { position: absolute; left: calc(80 * var(--pu)); top: calc(795.4 * var(--pu)); display: flex; align-items: center; gap: calc(16 * var(--pu)); }
+.sw__count { order: 3; }
+.sw__btn { appearance: none; display: grid; place-items: center; width: calc(48 * var(--pu)); height: calc(48 * var(--pu)); min-width: 40px; min-height: 40px; margin: 0; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  transition: background .25s, color .25s, transform .25s var(--ease); }
+.sw__btn .ico { width: calc(22 * var(--pu)); height: calc(22 * var(--pu)); }
+.sw__btn--prev { background: transparent; color: var(--navy); box-shadow: inset 0 0 0 max(1px, calc(1 * var(--pu))) var(--navy); }
+.sw__btn--next { background: var(--navy); color: var(--olv-white); }
+@media (hover: hover) {
+  .sw__btn--prev:hover { background: var(--navy); color: var(--olv-white); }
+  .sw__btn--next:hover { background: var(--blue); }
+}
+.sw__btn:active { transform: scale(.94); }
+.sw__count { margin: 0; min-width: calc(51 * var(--pu)); font-weight: 600; font-size: max(12px, calc(16 * var(--pu))); line-height: calc(24 * var(--pu)); text-align: center; font-variant-numeric: tabular-nums; }
+.sw__cards { position: absolute; left: calc(80 * var(--pu)); top: calc(873.1 * var(--pu)); display: grid; grid-template-columns: repeat(4, calc(428 * var(--pu))); gap: calc(16 * var(--pu)); margin: 0; padding: 0; list-style: none; }
+.wcard2 { position: relative; display: flex; flex-direction: column; height: calc(256 * var(--pu)); padding: calc(28 * var(--pu)) calc(32 * var(--pu)); border-radius: calc(24 * var(--pu)); background: rgba(255, 255, 255, .5);
+  box-shadow: inset 0 0 0 1px var(--olv-white); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); transition: background .35s, translate .45s var(--ease), box-shadow .45s var(--ease); }
+.wcard2__tag { align-self: flex-start; height: calc(26 * var(--pu)); padding: 0 calc(12 * var(--pu)); border-radius: 999px; background: var(--olv-alpha-blue-12); color: var(--blue); font-weight: 600; font-size: max(10px, calc(13 * var(--pu))); line-height: calc(26 * var(--pu)); }
+/* build 9: the kind of work (Pavel's Figma): blue for when it runs, orange for safety, green for the building */
+.wcard2__tag--safety { background: rgba(227, 84, 19, .12); color: var(--olv-warning, #E35413); }
+.wcard2__tag--access { background: var(--olv-soft-green, #B8ECAC); color: var(--navy); }
+.wcard2 h4 { margin: calc(14 * var(--pu)) 0 0; font-weight: 600; font-size: calc(24 * var(--pu)); line-height: calc(32 * var(--pu)); color: var(--navy); }
+.wcard2__text { margin-top: calc(8 * var(--pu)); font-weight: 500; font-size: max(13px, calc(16 * var(--pu))); line-height: calc(24 * var(--pu)); color: rgba(7, 20, 38, .82); }
+.wcard2__kind { display: flex; align-items: center; gap: calc(8 * var(--pu)); margin-top: auto; font-weight: 600; font-size: max(12px, calc(16 * var(--pu))); line-height: calc(24 * var(--pu)); color: var(--blue); }
+.wcard2__kind i { flex: none; width: calc(8 * var(--pu)); height: calc(8 * var(--pu)); border-radius: 50%; background: var(--blue); }
+.wcard2__kind b { font-weight: 600; color: var(--navy); }
+@media (hover: hover) { .wcard2:hover { background: rgba(255, 255, 255, .85); translate: 0 calc(-6 * var(--pu)); box-shadow: inset 0 0 0 1px var(--olv-white), 0 calc(24 * var(--pu)) calc(50 * var(--pu)) rgba(7, 20, 38, .08); } }
+
+/* ======================================================= three steps, then "Get Started!" (the homepage's, as on the Product page) */
+.i-go { position: relative; isolation: isolate; margin-top: calc(40 * var(--pu)); padding: calc(68 * var(--pu)) calc(80 * var(--pu)) calc(70 * var(--pu)); }   /* build 3: the frame's steps, 374 high */
+.i-go::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; translate: -50% 0; background: linear-gradient(to bottom, rgba(255, 255, 255, 0), var(--olv-white) 78%); pointer-events: none; }
+.industries .go { margin-top: 0; }
+/* build 3: "Get Started!" smaller, its content in the middle (the frame: a 640 card, 40 under the steps, the content 89 from its top) */
+@media (min-width: 1024px) and (orientation: landscape) {
+  .industries .s-cta { height: calc(732 * var(--pu)); padding-top: calc(40 * var(--pu)); }
+  .industries .cta { height: calc(640 * var(--pu)); padding-top: calc(89 * var(--pu)); }
+}
+
+/* ======================================================= by use case (build 6: Pavel's spec of 26 Nov, 14:19; Figma Frame 144)
+   The frame's place: 192 below the switcher, the stage 1759 x 766 at 80, 229 with the lobby picture; the glass panel
+   602 x 713 at 26, 28 in it; the tabs at its upper right, the arrows at its lower right; the robot where the frame has the
+   cleaning robot (its middle 1202.6, its wheels 194.7 above the stage's lower edge), its status card beside it. One use case
+   at a time. The stage is at least the frame's 766 high and grows with the panel's content where the window is small and
+   the type has its smallest sizes; the robot, its card and the arrows keep their distance from the lower edge. */
+.i-uc { position: relative; margin-top: calc(192 * var(--pu)); padding-top: calc(229 * var(--pu)); }
+.industries .i-uc + .i-go { margin-top: calc(265 * var(--pu)); }                 /* "Get started in 3 steps." 333 below the block, as in the frame */
+.uc__title { position: absolute; left: calc(77 * var(--pu)); top: 0; margin: 0; }
+.uc__lead { position: absolute; left: calc(1108 * var(--pu)); top: 0; width: calc(632 * var(--pu)); margin: 0; font-weight: 500; font-size: max(13px, calc(24 * var(--pu))); line-height: 1.4167; color: var(--navy); }
+.i-uc .uc__side { left: calc(1822 * var(--pu)); top: 0; }
+.uc__stage { position: relative; width: calc(1759 * var(--pu)); min-height: calc(766 * var(--pu)); margin-left: calc(80 * var(--pu)); border-radius: calc(24 * var(--pu)); overflow: hidden; isolation: isolate; background: var(--surface); }
+.uc__bg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 50%; }
+.uc__stage::after { content: ""; position: absolute; inset: 0; z-index: 5; border-radius: inherit; box-shadow: inset 0 0 0 max(1px, calc(1 * var(--pu))) var(--olv-white); pointer-events: none; }
+.uc__panel { position: absolute; left: calc(26 * var(--pu)); top: calc(28 * var(--pu)); bottom: calc(25 * var(--pu)); width: calc(602 * var(--pu)); border-radius: calc(16 * var(--pu)); background: rgba(255, 255, 255, .5);
+  box-shadow: inset 0 0 0 max(1px, calc(1 * var(--pu))) var(--olv-white); -webkit-backdrop-filter: blur(25px); backdrop-filter: blur(25px); }
+.uc__eyebrow { position: absolute; left: calc(75 * var(--pu)); top: calc(61 * var(--pu)); margin: 0; }
+.uc__tabs { position: absolute; right: calc(30 * var(--pu)); top: calc(49 * var(--pu)); z-index: 3; display: flex; gap: calc(8 * var(--pu)); }
+.uc__tab { appearance: none; display: inline-flex; align-items: center; height: calc(44 * var(--pu)); min-height: 30px; margin: 0; padding: 0 calc(16 * var(--pu)); border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--green); color: var(--navy); font: inherit; font-weight: 600; font-size: max(12px, calc(20 * var(--pu))); line-height: calc(28 * var(--pu)); white-space: nowrap; transition: background .3s, color .3s, box-shadow .3s; }
+.uc__tab.is-on { background: var(--navy); color: var(--olv-white); }
+@media (hover: hover) { .uc__tab:not(.is-on):hover { box-shadow: inset 0 0 0 max(1px, calc(1.5 * var(--pu))) var(--navy); } }
+.uc__tab:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.uc__pager { position: absolute; right: calc(30 * var(--pu)); bottom: calc(37 * var(--pu)); z-index: 3; display: flex; gap: calc(16 * var(--pu)); }
+.uc__slides { position: relative; display: grid; }
+.uc__slide { position: relative; grid-area: 1 / 1; min-height: calc(766 * var(--pu)); opacity: 0; visibility: hidden; }
+.uc__slide.is-on { opacity: 1; visibility: visible; }
+/* the panel's content: title, text and the three features flow down from the title (a long title takes two lines) */
+.uc__copy { position: relative; width: calc(520 * var(--pu)); margin-left: calc(73 * var(--pu)); padding: calc(109 * var(--pu)) 0 calc(73 * var(--pu)); }
+.uc__name { margin: 0; font-weight: 400; font-size: calc(64 * var(--pu)); line-height: 1.125; letter-spacing: calc(-0.32 * var(--pu)); color: var(--navy); }
+.uc__text { max-width: calc(472 * var(--pu)); margin: calc(27 * var(--pu)) 0 0; font-weight: 400; font-size: max(12px, calc(24 * var(--pu))); line-height: 1.1667; color: var(--navy); }
+.uc__feats { display: grid; gap: calc(29 * var(--pu)); margin: calc(46 * var(--pu)) 0 0; padding: 0; list-style: none; }
+.uc__feat { display: grid; grid-template-columns: calc(62 * var(--pu)) minmax(0, 1fr); column-gap: calc(26 * var(--pu)); align-items: start; }
+.uc__ico { display: grid; place-items: center; width: calc(62 * var(--pu)); height: calc(62 * var(--pu)); border-radius: 50%; background: var(--green); color: var(--navy); }
+.uc__ico .ico { width: calc(24 * var(--pu)); height: calc(24 * var(--pu)); }
+.uc__feat h4 { margin: 0; font-weight: 600; font-size: max(12px, calc(24 * var(--pu))); line-height: 1.4583; color: #101823; }
+.uc__feat p { max-width: calc(400 * var(--pu)); margin: calc(8 * var(--pu)) 0 0; font-weight: 500; font-size: max(10px, calc(16 * var(--pu))); line-height: 1.25; color: #263C54; }
+/* the robot and its status card (one card for every use case: its values, simulated demo data). Build 7 (Pavel, 15:44):
+   the card is smaller and see-through and floats above its robot, slowly up and down; beside the humanoid's head, which
+   reaches up to the tabs. The robot stands where the frame has it. */
+.uc__scene { position: absolute; inset: 0; pointer-events: none; --cw: max(calc(244 * var(--pu)), 188px); --rl: calc(calc(1202.6 * var(--pu)) - var(--w) * var(--pu) / 2); }
+.uc__robot { position: absolute; left: var(--rl); bottom: calc(194.7 * var(--pu)); width: calc(var(--w) * var(--pu)); height: calc(var(--h) * var(--pu)); max-width: none; }
+.uc__shadow { position: absolute; left: calc(var(--rl) - var(--w) * var(--pu) * .12); bottom: calc(179 * var(--pu)); width: calc(var(--w) * var(--pu) * 1.24); height: calc(34 * var(--pu)); border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(7, 20, 38, .26), rgba(7, 20, 38, .1) 55%, rgba(7, 20, 38, 0)); }
+.uc__status { position: absolute; left: calc(var(--rl) + var(--w) * var(--pu) / 2 - var(--cw) / 2); bottom: calc(calc(194.7 * var(--pu)) + var(--h) * var(--pu) + calc(24 * var(--pu))); width: var(--cw); pointer-events: auto; }
+.uc__scene--side .uc__status { left: calc(var(--rl) - var(--cw) - calc(20 * var(--pu))); bottom: calc(calc(194.7 * var(--pu)) + var(--h) * var(--pu) - calc(150 * var(--pu))); }
+.uc__card { padding: calc(12 * var(--pu)) calc(14 * var(--pu)) calc(14 * var(--pu)); border-radius: calc(14 * var(--pu)); color: var(--navy);
+  background: rgba(255, 255, 255, .55); box-shadow: inset 0 0 0 max(1px, calc(1 * var(--pu))) rgba(255, 255, 255, .9), 0 calc(10 * var(--pu)) calc(28 * var(--pu)) rgba(7, 20, 38, .1);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); animation: ucFloat 5s ease-in-out infinite; }
+@keyframes ucFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(calc(-8 * var(--pu))); } }
+.uc__status-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(4 * var(--pu)) calc(8 * var(--pu)); }
+.uc__status-name { margin: 0; font-weight: 600; font-size: max(10px, calc(13 * var(--pu))); line-height: 1.4; white-space: nowrap; }
+.uc__badge { display: inline-flex; align-items: center; gap: calc(5 * var(--pu)); height: calc(20 * var(--pu)); min-height: 16px; margin: 0; padding: 0 calc(8 * var(--pu)); border-radius: 999px; background: var(--green);
+  font-weight: 600; font-size: max(9px, calc(10.5 * var(--pu))); line-height: 1.3333; white-space: nowrap; }
+.uc__badge i { width: calc(5 * var(--pu)); height: calc(5 * var(--pu)); min-width: 4px; min-height: 4px; border-radius: 50%; background: var(--navy); }
+.uc__slide.is-on .uc__badge i { animation: ucBlink 2s var(--ease) infinite; }
+@keyframes ucBlink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.uc__metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(8 * var(--pu)); margin: calc(10 * var(--pu)) 0 0; }
+.uc__metrics div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: calc(1 * var(--pu)); }
+.uc__metrics dd { margin: 0; font-weight: 600; font-size: max(11px, calc(16 * var(--pu))); line-height: 1.25; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.uc__metrics dt { font-weight: 500; font-size: max(8.5px, calc(10.5 * var(--pu))); line-height: 1.3333; color: var(--grey); }
+.uc__bar { position: relative; height: calc(3 * var(--pu)); min-height: 2px; margin-top: calc(10 * var(--pu)); border-radius: 999px; background: rgba(7, 20, 38, .1); overflow: hidden; }
+.uc__bar i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--p); border-radius: inherit; background: var(--blue); }
+@media (prefers-reduced-motion: reduce) { .uc__slide.is-on .uc__badge i, .uc__card { animation: none; } }
+
+/* build 8: the new inspection robot (a wheeled four-legged robot) as Pavel placed it in his frame "Built for the jobs
+   4 button": its middle at 1267 of the stage, on the same floor as the others; its status card low on its left */
+@media (min-width: 1024px) and (orientation: landscape) {
+  .uc__scene--dog { --rl: calc(calc(1267.4 * var(--pu)) - var(--w) * var(--pu) / 2); }
+  .uc__scene--dog .uc__status { left: calc(906 * var(--pu)); bottom: calc(121 * var(--pu)); }
+}
+/* build 8: "Soon" by "Humanoids": under its button in every state, beside "By use case" while it is open (Electric Blue) */
+.uc__tab { position: relative; }
+.uc__soon { position: absolute; right: calc(2 * var(--pu)); top: calc(100% - calc(4 * var(--pu))); display: inline-flex; align-items: center; height: calc(26 * var(--pu)); min-height: 18px; padding: 0 calc(11 * var(--pu));
+  border-radius: 999px; background: var(--blue); color: var(--olv-white); font-weight: 600; font-size: max(11px, calc(15 * var(--pu))); line-height: 1; letter-spacing: 0; pointer-events: none; }
+.uc__soon--panel { right: auto; left: calc(528 * var(--pu)); top: calc(58 * var(--pu)); height: calc(30 * var(--pu)); padding: 0 calc(13 * var(--pu)); font-size: max(12px, calc(17 * var(--pu))); margin: 0; z-index: 2; }
+
+/* ======================================================= narrow windows and portrait screens: one column */
+@media (max-width: 1023.98px), (orientation: portrait) {
+  .i-hero { position: relative; top: auto; height: auto; margin: 0; padding: 120px 24px 0; }
+  .i-hero__in { position: static; width: auto; height: auto; display: flex; flex-direction: column; }
+  .i-sheet { margin: -24px 0 0; padding: 0; border-radius: 24px 24px 0 0; box-shadow: 0 -12px 40px rgba(7, 20, 38, .14); }
+  .i-sheet > .pg__tints { width: 100%; left: 0; }
+  .i-hero__copy, .i-hero__cta { position: static; width: auto; }
+  .i-hero__eyebrow { font-size: 13px; line-height: 20px; }
+  .i-hero__title { margin-top: 16px; font-size: 42px; line-height: 48px; }
+  .i-hero__text { margin-top: 16px; font-size: 18px; line-height: 26px; }
+  .i-hero__cta { margin-top: 28px; gap: 14px; }
+  .i-hero__ask { font-size: 17px; line-height: 24px; }
+  .i-hero__art { position: relative; left: auto; top: auto; order: 3; width: 120%; height: auto; margin: 32px 0 -2px -4%; }
+
+  .i-span { height: auto; padding: 56px 24px 0; }
+  .i-span .display { position: static; font-size: 44px; line-height: 48px; letter-spacing: -.5px; }
+  .i-span .eyebrow--side { display: none; }
+  .span { position: static; margin-top: 32px; }
+  .span__line { display: none; }
+  .span__list { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+  .span__b { position: static; width: auto; height: auto; }
+  .span__pic { aspect-ratio: 1.6; height: auto; }
+  .span__txt, .span__b--up .span__txt, .span__b--down .span__txt { position: static; margin-top: 6px; }
+  .span__name { font-size: 20px; line-height: 26px; }
+  .span__does { font-size: 13px; line-height: 19px; }
+
+  .i-head .h1 { font-size: 34px; line-height: 40px; letter-spacing: -.4px; }
+  .i-head .h1 br { display: none; }
+  .i-head__lead { margin-top: 14px; font-size: 17px; line-height: 25px; }
+  .i-head--split { grid-template-columns: 1fr; }
+  .i-head--split .i-head__lead { margin-top: 14px; }
+  .i-ai .i-head { position: relative; }
+  .i-sw { height: auto; margin-top: 88px; padding: 0 24px; --npu: calc((100vw - 48px) / 1080); }
+  .sw__title { position: static; font-size: 34px; line-height: 40px; }
+  .sw__arts { position: relative; inset: auto; height: calc(760 * var(--npu)); margin-top: 16px; }
+  .sw__art { left: calc((var(--x) - 480) * var(--npu)); top: calc((var(--y) - 120) * var(--npu)); width: calc(var(--w) * var(--npu)); height: calc(var(--h) * var(--npu)); }
+  .sw__panes { position: static; }
+  .sw__pane { position: static; display: flex; flex-direction: column; }
+  .sw__nodes { display: none; }
+  .sw__orch { position: static; width: auto; order: 2; margin-top: 20px; padding: 20px; border-radius: 20px; background: rgba(255, 255, 255, .5); box-shadow: inset 0 0 0 1px var(--olv-white); }
+  .sw__orch-card { display: none; }
+  .sw__orch-title { white-space: normal; }
+  .sw__orch-title { font-size: 24px; line-height: 30px; }
+  .sw__chips { margin-top: 12px; }
+  .sw__name { position: static; order: 1; margin-top: 8px; font-size: 26px; line-height: 32px; }
+  .sw__cards { position: static; order: 3; grid-template-columns: 1fr; gap: 12px; margin-top: 24px; }
+  .wcard2 { height: auto; min-height: 0; padding: 22px; }
+  .wcard2__kind { margin-top: 18px; }
+  .sw__pager { position: static; justify-content: center; margin-top: 24px; }
+  .sw__tabs { position: static; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
+  .sw__beyond { position: static; width: auto; margin-top: 12px; font-size: 13px; line-height: 20px; }
+  .sw__tab { height: 34px; padding: 0 14px; font-size: 14px; }
+  .i-go { margin-top: 64px; padding: 64px 24px 48px; }
+  .i-why { grid-template-columns: minmax(0, 1fr); margin-top: 56px; padding: 72px 24px 80px; }
+  .i-why__title { max-width: none; margin-top: 12px; font-size: 20px; line-height: 28px; letter-spacing: -.2px; }
+  .i-why__text { grid-column: 1; grid-row: 3; margin-top: 28px; }
+  .i-why__text .statement + .statement { margin-top: 18px; }
+  /* build 6: by use case in one column: the tabs, the scene (robot and status card) on the picture, the panel's content as a
+     glass card under it, the arrows */
+  .i-uc { margin-top: 88px; padding: 0 24px; }
+  .industries .i-uc + .i-go { margin-top: 64px; }
+  .uc__title { position: static; font-size: 34px; line-height: 40px; letter-spacing: -.4px; }
+  .uc__lead { position: static; width: auto; margin-top: 14px; font-size: 17px; line-height: 25px; }
+  .i-uc .uc__side { display: none; }
+  .uc__stage { width: auto; min-height: 0; margin: 24px 0 0; padding: 14px 12px; border-radius: 20px; }
+  .uc__panel, .uc__eyebrow { display: none; }
+  .uc__tabs { position: relative; right: auto; top: auto; flex-wrap: wrap; gap: 6px; }
+  .uc__tab { height: 34px; padding: 0 14px; font-size: 14px; line-height: 20px; }
+  .uc__slides { margin-top: 12px; }
+  .uc__slide { min-height: 0; display: flex; flex-direction: column; }
+  .uc__scene { position: relative; inset: auto; order: 1; height: 280px; --rl: calc(64% - var(--w) * 0.3px); }
+  .uc__robot { bottom: 18px; width: calc(var(--w) * 0.6px); height: calc(var(--h) * 0.6px); }
+  .uc__shadow { left: calc(var(--rl) - var(--w) * 0.6px * .12); bottom: 6px; width: calc(var(--w) * 0.6px * 1.24); height: 24px; }
+  .uc__status, .uc__scene--side .uc__status, .uc__scene--dog .uc__status { left: 0; right: auto; top: 0; bottom: auto; width: min(220px, 56%); }
+  .uc__card { padding: 11px 12px 12px; border-radius: 14px; }
+  .uc__status-top { gap: 6px; }
+  .uc__status-name { font-size: 13px; line-height: 18px; white-space: normal; }
+  .uc__badge { height: 20px; padding: 0 8px; gap: 5px; font-size: 11px; }
+  .uc__metrics { gap: 8px; margin-top: 10px; }
+  .uc__metrics dd { font-size: 15px; line-height: 20px; }
+  .uc__metrics dt { font-size: 10px; line-height: 13px; }
+  .uc__bar { margin-top: 10px; }
+  .uc__copy { order: 2; width: auto; margin: 0; padding: 20px; border-radius: 16px; background: rgba(255, 255, 255, .72);
+    box-shadow: inset 0 0 0 1px var(--olv-white); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+  .uc__name { font-size: 28px; line-height: 34px; letter-spacing: -.2px; }
+  .uc__soon { right: 4px; top: calc(100% - 6px); height: 18px; padding: 0 8px; font-size: 11px; }
+  .uc__tabs { padding-bottom: 10px; }
+  .uc__soon--panel { position: static; display: inline-flex; width: max-content; margin: 0 0 8px; height: 22px; padding: 0 10px; font-size: 12px; }
+  .uc__text { margin-top: 10px; font-size: 16px; line-height: 22px; }
+  .uc__feats { gap: 16px; margin-top: 18px; }
+  .uc__feat { grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; }
+  .uc__ico { width: 44px; height: 44px; }
+  .uc__ico .ico { width: 20px; height: 20px; }
+  .uc__feat h4 { font-size: 17px; line-height: 24px; }
+  .uc__feat p { max-width: none; margin-top: 4px; font-size: 14px; line-height: 20px; }
+  .uc__pager { position: relative; right: auto; bottom: auto; justify-content: center; margin-top: 14px; }
+}
+/* 26 Nov: the name of the industry stays for screen readers only (the dark button shows which one it is) */
+.sw__name.sr-only { position: absolute !important; }
+
+/* ---------------------------------------------------------------- build 9 (28 Nov 2026) */
+/* the hero's title in Geologica (Pavel: the titles of the heroes only) */
+.i-hero__title { font-family: 'Geologica', 'Roboto', system-ui, sans-serif; letter-spacing: calc(-1.2 * var(--pu)); }
+/* the lobby behind the use cases at 60 % (Pavel's Figma), on the page's light surface */
+.uc__bg { opacity: .6; }
+
+/* 28 Nov, evening (Pavel, Figma 1740:16297): a shadow under each of the humanoid's feet, so it stands on the floor */
+.uc__foot { position: absolute; width: calc(58 * var(--pu)); height: calc(20 * var(--pu)); border-radius: 50%; opacity: .5; mix-blend-mode: multiply; filter: blur(calc(4 * var(--pu))); rotate: -7deg;
+  background: linear-gradient(90deg, rgb(36, 26, 33), rgba(98, 84, 93, .1)); }
+.uc__foot--a { left: calc(var(--rl) + calc(128 * var(--pu))); bottom: calc(182.7 * var(--pu)); }
+.uc__foot--b { left: calc(var(--rl) + calc(8 * var(--pu))); bottom: calc(212.7 * var(--pu)); background: linear-gradient(90deg, rgb(23, 18, 21), rgba(45, 36, 42, .1)); }
+@media (max-width: 1023.98px), (orientation: portrait) {
+  .uc__foot { width: 35px; height: 12px; filter: blur(2.4px); }
+  .uc__foot--a { left: calc(var(--rl) + 77px); bottom: 10.8px; }
+  .uc__foot--b { left: calc(var(--rl) + 5px); bottom: 28.8px; }
+}

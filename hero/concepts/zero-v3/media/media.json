@@ -1,0 +1,607 @@
+{
+ "note": "Internal working assets from Pavel's Figma file (O.landing Concept, frame 1106:28073 \"D01 \u00b7 Hero ZERO COn0 336\"), not for use anywhere else. Boxes are in pixels of the 1920 x 1080 frame as it stood on 18 Nov 2026 at 13:40.",
+ "date": "2026-11-18",
+ "figma_file": "crjBeFSuUeqWbwmnT4cfRQ",
+ "frame": "1106:28073",
+ "files": {
+  "background.webp": {
+   "size": [
+    1983,
+    721
+   ],
+   "bytes": 61246,
+   "node": "1106:28074",
+   "image_hash": "8244b305730ad37b1ebf1c65084bae3da37ef1ff",
+   "frame_box": [
+    -535.48,
+    0.11,
+    2990.95,
+    1087.62
+   ],
+   "horizon_row": 499,
+   "horizon_row_note": "the first row of the floor under the mountains, in the middle of the picture, in picture pixels; about y 753.6 on the 1920 x 1080 frame"
+  },
+  "building-warehouse-full.webp": {
+   "size": [
+    1672,
+    941
+   ],
+   "bytes": 121500,
+   "node": "1106:28134",
+   "image_hash": "05c41bd0732da2c561a33b52b76fcfa0a5353146",
+   "frame_box": [
+    540.68,
+    460.17,
+    838.64,
+    471.99
+   ],
+   "slot_in_frame": "centre",
+   "blend": "multiply",
+   "opacity": 1.0,
+   "alpha": false,
+   "ground_border_min_before_lift": 253.0,
+   "edge_feather_px": 16,
+   "pair": "building-warehouse-cut.webp"
+  },
+  "building-warehouse-cut.webp": {
+   "size": [
+    1672,
+    941
+   ],
+   "bytes": 115520,
+   "node": "1106:28135",
+   "image_hash": "a8b95988664b8151b57fba4ced771d1204bcd845",
+   "frame_box": [
+    540.68,
+    460.17,
+    838.64,
+    471.99
+   ],
+   "slot_in_frame": "centre",
+   "blend": "normal",
+   "opacity": 0.75,
+   "alpha": true,
+   "figma_image_settings": {
+    "exposure": 0.06,
+    "contrast": -0.4,
+    "saturation": -0.37
+   },
+   "image_settings": "baked into the file (a render of the layer with the settings on)",
+   "mean_colour_change_by_the_settings": [
+    7.4,
+    7.0,
+    7.1
+   ],
+   "body": [
+    124,
+    270,
+    1420,
+    365
+   ],
+   "pair": "building-warehouse-full.webp",
+   "pair_difference_where_solid_without_settings": 0.0,
+   "note": null
+  },
+  "building-hospital-full.webp": {
+   "size": [
+    1672,
+    941
+   ],
+   "bytes": 147230,
+   "node": "1106:28137",
+   "image_hash": "63b0276652a082df2cfafdc70557e760e64eff07",
+   "frame_box": [
+    1740.5,
+    668.44,
+    249.3,
+    140.3
+   ],
+   "slot_in_frame": "right",
+   "blend": "multiply",
+   "opacity": 0.6,
+   "alpha": false,
+   "ground_border_min_before_lift": 251.0,
+   "edge_feather_px": 16,
+   "pair": "building-hospital-cut.webp"
+  },
+  "building-hospital-cut.webp": {
+   "size": [
+    1672,
+    941
+   ],
+   "bytes": 216060,
+   "node": "1106:28138",
+   "image_hash": "677a4341181e0bfaa5711b2b4f742d39830da5d6",
+   "frame_box": [
+    1740.5,
+    668.44,
+    249.3,
+    140.3
+   ],
+   "slot_in_frame": "right",
+   "blend": "normal",
+   "opacity": 1.0,
+   "alpha": true,
+   "figma_image_settings": {
+    "contrast": -0.4,
+    "saturation": -0.54,
+    "temperature": -0.35
+   },
+   "image_settings": "baked into the file (a render of the layer with the settings on)",
+   "mean_colour_change_by_the_settings": [
+    -7.1,
+    -3.1,
+    4.1
+   ],
+   "body": [
+    135,
+    163,
+    1392,
+    616
+   ],
+   "pair": "building-hospital-full.webp",
+   "pair_difference_where_solid_without_settings": 0.0,
+   "note": "whole picture: layer 75 % x fill 80 %; cut-out: 100 %"
+  },
+  "building-airport-full.webp": {
+   "size": [
+    1672,
+    941
+   ],
+   "bytes": 109782,
+   "node": "1106:28140",
+   "image_hash": "736d62c2e3354ff1390421111486cb9faa6f4333",
+   "frame_box": [
+    -41.73,
+    601.31,
+    410.0,
+    230.75
+   ],
+   "slot_in_frame": "left",
+   "blend": "multiply",
+   "opacity": 0.6,
+   "alpha": false,
+   "ground_border_min_before_lift": 251.0,
+   "edge_feather_px": 16,
+   "pair": "building-airport-cut.webp"
+  },
+  "building-airport-cut.webp": {
+   "size": [
+    1672,
+    941
+   ],
+   "bytes": 126090,
+   "node": "1106:28141",
+   "image_hash": "e2521ff9f23826359486e12f7f005ddb4922c09b",
+   "frame_box": [
+    -41.73,
+    601.31,
+    410.0,
+    230.75
+   ],
+   "slot_in_frame": "left",
+   "blend": "normal",
+   "opacity": 1.0,
+   "alpha": true,
+   "figma_image_settings": {
+    "exposure": 0.08,
+    "contrast": -0.27,
+    "saturation": -0.37
+   },
+   "image_settings": "baked into the file (a render of the layer with the settings on)",
+   "mean_colour_change_by_the_settings": [
+    14.8,
+    12.2,
+    7.9
+   ],
+   "body": [
+    30,
+    172,
+    1603,
+    519
+   ],
+   "pair": "building-airport-full.webp",
+   "pair_difference_where_solid_without_settings": 0.0,
+   "note": "whole picture: layer 75 % x fill 80 %; cut-out: 100 %"
+  },
+  "robot-cleaner-full.webp": {
+   "size": [
+    530,
+    530
+   ],
+   "bytes": 18662,
+   "node": "1106:28188",
+   "frame_box": [
+    177.45,
+    671.54,
+    264.63,
+    264.63
+   ],
+   "source": "hero/concepts/zero-v2/media/robot-cleaner-full.webp (copied)",
+   "image_hash": "55e789c4c0b87486e4fc6365c9195d3f5c1a417c",
+   "opacity": 0.75,
+   "blend": "multiply",
+   "alpha": false,
+   "ground_border_min_before_lift": 251.0,
+   "pair": "robot-cleaner-cut.webp",
+   "what": "Pudu cleaning robot with a radar ring"
+  },
+  "robot-cleaner-cut.webp": {
+   "size": [
+    530,
+    530
+   ],
+   "bytes": 17642,
+   "node": "1106:28189",
+   "frame_box": [
+    177.45,
+    671.54,
+    264.63,
+    264.63
+   ],
+   "source": "hero/concepts/zero-v2/media/robot-cleaner-cut.webp (copied)",
+   "image_hash": "993dc5e4d596f93c2f98772eaf6f7d24d33d7d1d",
+   "opacity": 1,
+   "blend": "normal",
+   "alpha": true,
+   "pair": "robot-cleaner-full.webp",
+   "body": [
+    125.1,
+    146.7,
+    270.9,
+    218.5
+   ],
+   "pair_difference_where_solid": 1.576,
+   "body_on_frame": [
+    239.9,
+    744.9,
+    135.3,
+    108.8
+   ]
+  },
+  "robot-carrier-full.webp": {
+   "size": [
+    566,
+    566
+   ],
+   "bytes": 19662,
+   "node": "1106:28191",
+   "frame_box": [
+    442.07,
+    708.6,
+    282.68,
+    282.68
+   ],
+   "source": "hero/concepts/zero-v2/media/robot-carrier-full.webp (copied)",
+   "image_hash": "5d399ffecd6043361b39c8bcc980f867c339cf5a",
+   "opacity": 0.75,
+   "blend": "multiply",
+   "alpha": false,
+   "ground_border_min_before_lift": 251.0,
+   "pair": "robot-carrier-cut.webp",
+   "what": "low robot carrying a grey container"
+  },
+  "robot-carrier-cut.webp": {
+   "size": [
+    566,
+    566
+   ],
+   "bytes": 17436,
+   "node": "1106:28192",
+   "frame_box": [
+    442.07,
+    708.6,
+    282.68,
+    282.68
+   ],
+   "source": "hero/concepts/zero-v2/media/robot-carrier-cut.webp (copied)",
+   "image_hash": "ea822b3c4fdebdf52bf27888eb5a894712dc464e",
+   "opacity": 1,
+   "blend": "normal",
+   "alpha": true,
+   "pair": "robot-carrier-full.webp",
+   "body": [
+    134.1,
+    181.9,
+    302.4,
+    201.8
+   ],
+   "pair_difference_where_solid": 1.683,
+   "body_on_frame": [
+    509.0,
+    799.5,
+    151.3,
+    100.9
+   ]
+  },
+  "robot-service-full.webp": {
+   "size": [
+    716,
+    752
+   ],
+   "bytes": 19728,
+   "node": "1106:28194",
+   "frame_box": [
+    681.99,
+    671.54,
+    358.31,
+    376.41
+   ],
+   "source": "hero/concepts/zero-v2/media/robot-service-full.webp (copied)",
+   "image_hash": "3af09c5727b6bbcdef0a22242c44bd43a1490a99",
+   "opacity": 0.75,
+   "blend": "multiply",
+   "alpha": false,
+   "ground_border_min_before_lift": 254.0,
+   "pair": "robot-service-cut.webp",
+   "what": "white service robot with trays and blue rings",
+   "crop": "the picture is the part of the 1254 x 1254 original that the frame shows: 980.05 x 1029.56 from 136.97, 38.50 (Figma CROP 0.78154 / 0.82102, offset 0.10923 / 0.0307)"
+  },
+  "robot-service-cut.webp": {
+   "size": [
+    716,
+    752
+   ],
+   "bytes": 32542,
+   "node": "1106:28195",
+   "frame_box": [
+    681.99,
+    671.54,
+    358.31,
+    376.41
+   ],
+   "source": "hero/concepts/zero-v2/media/robot-service-cut.webp (copied)",
+   "image_hash": "cd83f66f5ed98e898c32b55c6ab2ccf9af1f20f0",
+   "opacity": 1,
+   "blend": "normal",
+   "alpha": true,
+   "pair": "robot-service-full.webp",
+   "crop": "the picture is the part of the 1254 x 1254 original that the frame shows: 980.05 x 1029.56 from 136.97, 38.50 (Figma CROP 0.78154 / 0.82102, offset 0.10923 / 0.0307)",
+   "body": [
+    143.2,
+    152.0,
+    427.4,
+    387.2
+   ],
+   "pair_difference_where_solid": 1.607,
+   "body_on_frame": [
+    753.6,
+    747.6,
+    213.7,
+    191.2
+   ]
+  },
+  "robot-forklift-full.webp": {
+   "size": [
+    674,
+    674
+   ],
+   "bytes": 24614,
+   "node": "1106:28197",
+   "frame_box": [
+    1013.05,
+    681.14,
+    336.61,
+    336.61
+   ],
+   "source": "hero/concepts/zero-v2/media/robot-forklift-full.webp (copied)",
+   "image_hash": "d3827585523a5e10bcd631ac9e1ea4b389975daa",
+   "opacity": 0.75,
+   "blend": "multiply",
+   "alpha": false,
+   "ground_border_min_before_lift": 254.0,
+   "pair": "robot-forklift-cut.webp",
+   "what": "small forklift with boxes on a pallet"
+  },
+  "robot-forklift-cut.webp": {
+   "size": [
+    674,
+    674
+   ],
+   "bytes": 24738,
+   "node": "1106:28198",
+   "frame_box": [
+    1013.05,
+    681.14,
+    336.61,
+    336.61
+   ],
+   "source": "hero/concepts/zero-v2/media/robot-forklift-cut.webp (copied)",
+   "image_hash": "b45bfea61de77add4a48651d4d37db9d67d9e91a",
+   "opacity": 1,
+   "blend": "normal",
+   "alpha": true,
+   "pair": "robot-forklift-full.webp",
+   "body": [
+    189.7,
+    178.4,
+    306.9,
+    279.5
+   ],
+   "pair_difference_where_solid": 1.861,
+   "body_on_frame": [
+    1107.4,
+    770.0,
+    153.8,
+    139.8
+   ]
+  },
+  "robot-delivery-full.webp": {
+   "size": [
+    552,
+    552
+   ],
+   "bytes": 14406,
+   "node": "1106:28200",
+   "frame_box": [
+    1348.89,
+    719.97,
+    276.09,
+    276.09
+   ],
+   "source": "hero/concepts/zero-v2/media/robot-delivery-full.webp (copied)",
+   "image_hash": "bfa077535d3c8d6aa228b284072f9c2d9f4eb673",
+   "opacity": 0.75,
+   "blend": "multiply",
+   "alpha": false,
+   "ground_border_min_before_lift": 254.0,
+   "pair": "robot-delivery-cut.webp",
+   "what": "white box robot on wheels with blue rings"
+  },
+  "robot-delivery-cut.webp": {
+   "size": [
+    552,
+    552
+   ],
+   "bytes": 13964,
+   "node": "1106:28201",
+   "frame_box": [
+    1348.89,
+    719.97,
+    276.09,
+    276.09
+   ],
+   "source": "hero/concepts/zero-v2/media/robot-delivery-cut.webp (copied)",
+   "image_hash": "8681bacceb4f870d4b11d543b1d41a681a61caca",
+   "opacity": 1,
+   "blend": "normal",
+   "alpha": true,
+   "pair": "robot-delivery-full.webp",
+   "body": [
+    169.9,
+    166.0,
+    224.1,
+    211.7
+   ],
+   "pair_difference_where_solid": 1.492,
+   "body_on_frame": [
+    1433.9,
+    803.0,
+    112.0,
+    106.0
+   ]
+  },
+  "robot-humanoid-full.webp": {
+   "size": [
+    720,
+    720
+   ],
+   "bytes": 21396,
+   "node": "1106:28203",
+   "frame_box": [
+    1530.76,
+    608.11,
+    359.79,
+    359.79
+   ],
+   "source": "hero/concepts/zero-v2/media/robot-humanoid-full.webp (copied)",
+   "image_hash": "b4365e02c4fe48453109bf7fb8f7c11a507731f4",
+   "opacity": 0.75,
+   "blend": "multiply",
+   "alpha": false,
+   "ground_border_min_before_lift": 252.0,
+   "pair": "robot-humanoid-cut.webp",
+   "what": "walking humanoid robot"
+  },
+  "robot-humanoid-cut.webp": {
+   "size": [
+    720,
+    720
+   ],
+   "bytes": 28876,
+   "node": "1106:28204",
+   "frame_box": [
+    1530.76,
+    608.11,
+    359.79,
+    359.79
+   ],
+   "source": "hero/concepts/zero-v2/media/robot-humanoid-cut.webp (copied)",
+   "image_hash": "868bc58f43d7f7e3a974dd7fe6228f24dbfaf3dc",
+   "opacity": 1,
+   "blend": "normal",
+   "alpha": true,
+   "pair": "robot-humanoid-full.webp",
+   "body": [
+    258.4,
+    86.7,
+    212.4,
+    426.0
+   ],
+   "pair_difference_where_solid": 1.958,
+   "body_on_frame": [
+    1659.7,
+    651.6,
+    106.4,
+    212.9
+   ]
+  },
+  "tablet-frame.svg": {
+   "size": [
+    2096,
+    912
+   ],
+   "bytes": 2292,
+   "frame_box": [
+    706.3,
+    82.04,
+    1044.05,
+    454.28
+   ],
+   "node": "1106:28363",
+   "note": "the canvas of hero/assets/tablet-glass-v3/: frame.svg at 30 % and edge.svg, as in olivaw-tablet-glass-v3-glass-no-reflex.png; copied from zero-v2"
+  },
+  "tablet-shadow.webp": {
+   "canvas_margin": 128,
+   "figma": {
+    "node": "1106:28363",
+    "effect": "DROP_SHADOW",
+    "offset": [
+     0,
+     20
+    ],
+    "radius": 40,
+    "color": "#0D82FF",
+    "opacity": 0.25,
+    "show_behind_node": false
+   },
+   "recipe": {
+    "shape": "everything of the picture that is not clear",
+    "gaussian_sigma_frame_px": 20.0,
+    "tails_end_at_sigmas": 1.75,
+    "offset_frame_px": [
+     0.0,
+     20.0
+    ],
+    "opacity": 0.25
+   },
+   "max_alpha": 0.218,
+   "size": [
+    2352,
+    1168
+   ],
+   "bytes": 16472,
+   "frame_box": [
+    642.54,
+    18.28,
+    1171.57,
+    581.8
+   ]
+  },
+  "light-line.svg": {
+   "size": [
+    1920,
+    560
+   ],
+   "bytes": 3105,
+   "node": "1106:28365",
+   "frame_box": [
+    110.56,
+    127.54,
+    1920,
+    560
+   ],
+   "note": "a copy of hero/assets/light-line/olivaw-light-line-v1.svg; the box is its whole canvas (the group in Figma starts 24 px lower, at the top of the line). In this frame the line lies right above the sky: under the logo strip and the buildings"
+  }
+ }
+}
