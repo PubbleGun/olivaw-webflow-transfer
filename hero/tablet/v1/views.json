@@ -1,0 +1,75 @@
+{
+  "tilt": {
+    "img": "tilt.webp",
+    "png": "olivaw-tablet-v1-tilt.png",
+    "size": [
+      941,
+      726
+    ],
+    "screen": [
+      [
+        69.98,
+        134.33
+      ],
+      [
+        889.91,
+        35.0
+      ],
+      [
+        887.07,
+        637.31
+      ],
+      [
+        33.8,
+        682.85
+      ]
+    ],
+    "artboard": [
+      1600,
+      1040
+    ],
+    "glass_radius": 90.4
+  },
+  "front": {
+    "img": "front.webp",
+    "png": "olivaw-tablet-v1-front.png",
+    "size": [
+      1002,
+      680
+    ],
+    "screen": [
+      [
+        42.09,
+        41.79
+      ],
+      [
+        959.91,
+        41.79
+      ],
+      [
+        959.91,
+        638.21
+      ],
+      [
+        42.09,
+        638.21
+      ]
+    ],
+    "artboard": [
+      1600,
+      1040
+    ],
+    "glass_radius": 90.4
+  },
+  "_model": {
+    "variant": "v1",
+    "name": "First test",
+    "corner_mm": 20.0,
+    "bezel_mm": 7.0,
+    "body_mm": 8.5,
+    "glass_mm": [
+      230.0,
+      149.5
+    ]
+  }
+}

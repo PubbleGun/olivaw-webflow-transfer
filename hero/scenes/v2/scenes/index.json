@@ -1,0 +1,7 @@
+{
+ "scenes": [
+  {"id": "airport", "title": "Airport", "src": "scenes/airport.json", "rev": "d1798b9e", "robots": 7},
+  {"id": "hospital", "title": "Hospital", "src": "scenes/hospital.json", "rev": "17e7b49c", "robots": 7},
+  {"id": "warehouse", "title": "Warehouse", "src": "scenes/warehouse.json", "rev": "b400e04d", "robots": 7}
+ ]
+}

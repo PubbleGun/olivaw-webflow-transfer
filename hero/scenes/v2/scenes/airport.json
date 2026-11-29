@@ -1,0 +1,204 @@
+{
+ "schema": 2,
+ "id": "airport",
+ "title": "Airport",
+ "size": [3200, 2000],
+ "px_per_m": 30.0,
+ "origin": [478.0, 1195.0],
+ "iso": [21.2132, 12.2474, 24.4949],
+ "close_frame": [414, 642, 1400, 900],
+ "layers": [
+  {"id": "shadow", "src": "../media/airport/shadow.webp?r=f8ad619e", "box": [27, 321, 3147, 1554]},
+  {"id": "base", "src": "../media/airport/base.webp?r=7b449541", "box": [55, 155, 3091, 1690]},
+  {"id": "cab", "src": "../media/airport/cab.webp?r=7df257ea", "box": [899, 786, 223, 253]},
+  {"id": "robots"},
+  {"id": "front", "src": "../media/airport/front.webp?r=a08d03b3", "box": [471, 667, 1888, 876]},
+  {"id": "robots-outside"},
+  {"id": "canopy", "src": "../media/airport/canopy.webp?r=e5d16f8d", "box": [464, 1124, 561, 478]},
+  {"id": "roof", "src": "../media/airport/roof.webp?r=68597065", "box": [301, 389, 1860, 1080]}
+ ],
+ "loop": [[12.5, 6.5], [20.5, 6.5], [20.5, 27.5], [12.5, 27.5]],
+ "stops": {"checkin": {"at": 55.0, "state": "working", "dwell": [4, 6]}},
+ "spurs": {
+  "entrance_a": {
+   "kind": "door",
+   "at": 0.0,
+   "path": [[12.5, 6.5], [12.5, -4.5]],
+   "state": "working",
+   "dwell": [6, 10],
+   "door": 6.5,
+   "max_scale": 2.8,
+   "out": 7.125
+  },
+  "entrance_b": {
+   "kind": "door",
+   "at": 8.0,
+   "path": [[20.5, 6.5], [20.5, -4.5]],
+   "state": "working",
+   "dwell": [6, 10],
+   "door": 6.5,
+   "max_scale": 2.8,
+   "out": 7.125
+  },
+  "lift": {
+   "kind": "lift",
+   "at": 43.0,
+   "path": [[12.5, 21.5], [3.6, 21.5]],
+   "state": "working",
+   "dwell": [4, 7],
+   "max_scale": 2.8
+  },
+  "pier": {
+   "kind": "dwell",
+   "at": 37.0,
+   "path": [[12.5, 27.5], [15.0, 30.5], [15.0, 52.0]],
+   "group": "pier",
+   "trunk": 11.405,
+   "state": "working",
+   "dwell": [5, 8]
+  },
+  "gate": {
+   "kind": "dwell",
+   "at": 37.0,
+   "path": [[12.5, 27.5], [15.0, 30.5], [15.0, 38.0], [20.0, 38.0]],
+   "group": "pier",
+   "trunk": 11.405,
+   "state": "working",
+   "dwell": [6, 10]
+  },
+  "charging": {"kind": "dwell", "at": 47.2, "path": [[12.5, 17.3], [9.8, 17.3]], "state": "charging", "dwell": [5, 8]}
+ },
+ "lift": {
+  "spur": "lift",
+  "cab": [3.602, 21.5],
+  "levels": [0.0],
+  "rise": 4.0,
+  "rise_px": 98.0,
+  "call_at": 3.7,
+  "away": [10, 18],
+  "speed": 1.2,
+  "accel": 0.8,
+  "call": 1.2,
+  "idle": 3.0,
+  "mid": [0.0, -63.3]
+ },
+ "doors": [
+  {"id": "door-1", "at": [743.2, 1348.1], "route": "entrance_a", "kind": "entrance", "clear_m": [5.5, 4.8]},
+  {"id": "door-2", "at": [912.9, 1446.1], "route": "entrance_b", "kind": "entrance", "clear_m": [5.5, 4.8]},
+  {"id": "door-3", "at": [1074.1, 1012.5], "route": "lift", "kind": "lift", "clear_m": [5.7, 4.8]},
+  {"id": "door-4", "at": [1750.8, 999.0], "route": "gate", "kind": "gate", "clear_m": [5.5, 4.8]}
+ ],
+ "robots": [
+  {"id": "c1", "type": "cleaner", "colour": "light", "home": "loop", "plan": ["loop", "loop", "charging"], "at": 16.5},
+  {"id": "d1", "type": "delivery", "colour": "light", "home": "pier", "plan": ["checkin", "pier"], "wait": 4},
+  {
+   "id": "d2",
+   "type": "delivery",
+   "colour": "twotone",
+   "home": "entrance_b",
+   "plan": ["loop", "entrance_b"],
+   "wait": 12
+  },
+  {"id": "s1", "type": "service", "colour": "light", "home": "loop", "plan": ["lift", "loop"], "at": 33.0},
+  {"id": "s2", "type": "service", "colour": "dark", "home": "lift", "plan": ["loop", "loop", "lift"], "wait": 8},
+  {
+   "id": "h1",
+   "type": "humanoid",
+   "colour": "light",
+   "home": "gate",
+   "plan": ["loop", "gate"],
+   "wait": 14,
+   "dwell": {"gate": [16, 24]}
+  },
+  {"id": "l1", "type": "logistics", "colour": "dark", "home": "loop", "plan": ["entrance_a", "checkin"], "at": 4.0}
+ ],
+ "sprites": {
+  "px_per_m": 166.6667,
+  "views": ["fl", "bl", "fr", "br"],
+  "types": {
+   "cleaner": {
+    "cell": [198, 228],
+    "anchor": [99, 165],
+    "mid": [0, -51.0],
+    "top": -151.0,
+    "size_m": [0.64, 0.9, 0.92],
+    "shadow": {"src": "../media/robots/cleaner-shadow.webp?r=bcc2a017", "cell": [290, 154], "anchor": [100, 88], "borrowed": []},
+    "sheets": {
+     "light": {"src": "../media/robots/cleaner-light.webp?r=038a0e8d", "mirrored": []},
+     "dark": {"src": "../media/robots/cleaner-dark.webp?r=de8a671e", "mirrored": []},
+     "twotone": {"src": "../media/robots/cleaner-twotone.webp?r=1fd9372c", "mirrored": []}
+    }
+   },
+   "delivery": {
+    "cell": [144, 242],
+    "anchor": [72, 202],
+    "mid": [0, -80.833],
+    "top": -188.0,
+    "size_m": [0.54, 0.56, 1.15],
+    "shadow": {"src": "../media/robots/delivery-shadow.webp?r=684a781a", "cell": [288, 158], "anchor": [84, 94], "borrowed": []},
+    "sheets": {
+     "light": {"src": "../media/robots/delivery-light.webp?r=7fc2e2cb", "mirrored": []},
+     "dark": {"src": "../media/robots/delivery-dark.webp?r=317832e7", "mirrored": []},
+     "twotone": {"src": "../media/robots/delivery-twotone.webp?r=b90ee33f", "mirrored": []}
+    }
+   },
+   "humanoid": {
+    "cell": [122, 283],
+    "anchor": [61, 250],
+    "mid": [0, -108.5],
+    "top": -236.667,
+    "size_m": [0.58, 0.27, 1.7],
+    "shadow": {"src": "../media/robots/humanoid-shadow.webp?r=576807ec", "cell": [254, 164], "anchor": [58, 98], "borrowed": []},
+    "sheets": {
+     "light": {"src": "../media/robots/humanoid-light.webp?r=c6c21998", "mirrored": []},
+     "dark": {"src": "../media/robots/humanoid-dark.webp?r=e290bf25", "mirrored": []},
+     "twotone": {"src": "../media/robots/humanoid-twotone.webp?r=37786826", "mirrored": []}
+    }
+   },
+   "logistics": {
+    "cell": [196, 180],
+    "anchor": [98, 125],
+    "mid": [0, -35.167],
+    "top": -111.333,
+    "size_m": [0.69, 0.91, 0.57],
+    "shadow": {
+     "src": "../media/robots/logistics-shadow.webp?r=a38cab46",
+     "cell": [288, 150],
+     "anchor": [106, 82],
+     "borrowed": []
+    },
+    "sheets": {
+     "light": {"src": "../media/robots/logistics-light.webp?r=e1a6bca6", "mirrored": []},
+     "dark": {"src": "../media/robots/logistics-dark.webp?r=5e24fad6", "mirrored": []},
+     "twotone": {"src": "../media/robots/logistics-twotone.webp?r=096cce58", "mirrored": []}
+    }
+   },
+   "service": {
+    "cell": [128, 246],
+    "anchor": [64, 209],
+    "mid": [0, -86.333],
+    "top": -195.667,
+    "size_m": [0.54, 0.51, 1.25],
+    "shadow": {"src": "../media/robots/service-shadow.webp?r=518f0b8d", "cell": [276, 158], "anchor": [76, 92], "borrowed": []},
+    "sheets": {
+     "light": {"src": "../media/robots/service-light.webp?r=fc57848e", "mirrored": []},
+     "dark": {"src": "../media/robots/service-dark.webp?r=ed9851ac", "mirrored": []},
+     "twotone": {"src": "../media/robots/service-twotone.webp?r=fd6b8c29", "mirrored": []}
+    }
+   }
+  }
+ },
+ "timing": {
+  "robot_scale": 2.6667,
+  "base_half": 1.25,
+  "speed": 1.7,
+  "accel": 0.9,
+  "brake": 1.25,
+  "turn": 0.3,
+  "gap": 1.725,
+  "clear": 1.0,
+  "fade": 0.7,
+  "preroll": 6,
+  "rate": 30
+ }
+}

@@ -1,0 +1,268 @@
+{
+ "name": "olivaw-tablet-glass-v1",
+ "date": "16 Nov 2026",
+ "note": "Simulated demo data on the screen. All layers of one angle share one canvas; the centre of the screen is the centre of the canvas.",
+ "screen": {
+  "size": [
+   1600,
+   1040
+  ],
+  "radius": 32
+ },
+ "frame": {
+  "margin": 32,
+  "radius": 40,
+  "size": [
+   1664,
+   1104
+  ]
+ },
+ "perspective": 6400,
+ "canvas": {
+  "size": [
+   1792,
+   1216
+  ],
+  "png_scale": 1.5,
+  "png": [
+   2688,
+   1824
+  ]
+ },
+ "angles": [
+  {
+   "n": 1,
+   "title": "as the reference",
+   "rotateX": 36.0,
+   "rotateY": -34.0,
+   "rotateZ": 19.5,
+   "perspective": 6400,
+   "tilt": 47.9,
+   "edges": {
+    "top": -5.92,
+    "bottom": 0.44,
+    "left": 19.72,
+    "right": 15.05,
+    "near_far": 1.135,
+    "bottom_top": 1.025
+   },
+   "css": "perspective(6400px) rotateX(36deg) rotateY(-34deg) rotateZ(19.5deg)",
+   "css_note": "for a box of 1664 x 1104 px (frame) or 1600 x 1040 px (screen) with transform-origin at its centre; scale the perspective with the box",
+   "matrix3d": "matrix3d(0.78148521, -0.039777019, 0.62265452, -9.7289769e-05, -0.27673843, 0.87233041, 0.40305769, -6.2977764e-05, -0.5591929, -0.48729606, 0.67070549, -0.00010479773, 0, 0, 0, 1)",
+   "figma": {
+    "scene3d": {
+     "perspective": 6400,
+     "preserve3d": false
+    },
+    "transform3d": {
+     "type": "FIXED_ORDER",
+     "translateZ": 0,
+     "rotateX": 36.0,
+     "rotateY": -34.0,
+     "rotateZ": 19.5
+    }
+   },
+   "screen_corners": [
+    [
+     462.64,
+     228.21
+    ],
+    [
+     1701.4,
+     99.65
+    ],
+    [
+     1437.12,
+     1082.23
+    ],
+    [
+     160.09,
+     1072.49
+    ]
+   ],
+   "frame_corners": [
+    [
+     450.15,
+     206.07
+    ],
+    [
+     1737.83,
+     68.46
+    ],
+    [
+     1458.53,
+     1115.11
+    ],
+    [
+     128.49,
+     1099.9
+    ]
+   ],
+   "curve_error_px": 0.0438,
+   "files": {
+    "ui_png": "olivaw-tablet-glass-v1-angle-1-ui.png",
+    "frame_png": "olivaw-tablet-glass-v1-angle-1-frame.png",
+    "frame_svg": "olivaw-tablet-glass-v1-angle-1-frame.svg",
+    "ring_svg": "olivaw-tablet-glass-v1-angle-1-ring.svg",
+    "screen_svg": "olivaw-tablet-glass-v1-angle-1-screen.svg",
+    "glass_png": "olivaw-tablet-glass-v1-angle-1-glass.png"
+   }
+  },
+  {
+   "n": 2,
+   "title": "calmer",
+   "rotateX": 29.0,
+   "rotateY": -30.0,
+   "rotateZ": 14.5,
+   "perspective": 6400,
+   "tilt": 40.8,
+   "edges": {
+    "top": -3.69,
+    "bottom": 1.78,
+    "left": 15.52,
+    "right": 11.01,
+    "near_far": 1.124,
+    "bottom_top": 1.035
+   },
+   "css": "perspective(6400px) rotateX(29deg) rotateY(-30deg) rotateZ(14.5deg)",
+   "css_note": "for a box of 1664 x 1104 px (frame) or 1600 x 1040 px (screen) with transform-origin at its centre; scale the perspective with the box",
+   "matrix3d": "matrix3d(0.83844045, -0.015696359, 0.54476714, -8.5119865e-05, -0.21683544, 0.90745432, 0.35987365, -5.6230257e-05, -0.5, -0.41985745, 0.75744289, -0.00011835045, 0, 0, 0, 1)",
+   "figma": {
+    "scene3d": {
+     "perspective": 6400,
+     "preserve3d": false
+    },
+    "transform3d": {
+     "type": "FIXED_ORDER",
+     "translateZ": 0,
+     "rotateX": 29.0,
+     "rotateY": -30.0,
+     "rotateZ": 14.5
+    }
+   },
+   "screen_corners": [
+    [
+     387.5,
+     189.42
+    ],
+    [
+     1711.18,
+     103.98
+    ],
+    [
+     1514.17,
+     1116.85
+    ],
+    [
+     141.8,
+     1074.31
+    ]
+   ],
+   "frame_corners": [
+    [
+     371.53,
+     165.24
+    ],
+    [
+     1747.13,
+     72.73
+    ],
+    [
+     1539.43,
+     1151.18
+    ],
+    [
+     109.99,
+     1102.31
+    ]
+   ],
+   "curve_error_px": 0.0432,
+   "files": {
+    "ui_png": "olivaw-tablet-glass-v1-angle-2-ui.png",
+    "frame_png": "olivaw-tablet-glass-v1-angle-2-frame.png",
+    "frame_svg": "olivaw-tablet-glass-v1-angle-2-frame.svg",
+    "ring_svg": "olivaw-tablet-glass-v1-angle-2-ring.svg",
+    "screen_svg": "olivaw-tablet-glass-v1-angle-2-screen.svg",
+    "glass_png": "olivaw-tablet-glass-v1-angle-2-glass.png"
+   }
+  },
+  {
+   "n": 3,
+   "title": "steeper",
+   "rotateX": 44.0,
+   "rotateY": -38.0,
+   "rotateZ": 25.0,
+   "perspective": 6400,
+   "tilt": 55.5,
+   "edges": {
+    "top": -9.99,
+    "bottom": -2.87,
+    "left": 23.81,
+    "right": 19.3,
+    "near_far": 1.141,
+    "bottom_top": 1.006
+   },
+   "css": "perspective(6400px) rotateX(44deg) rotateY(-38deg) rotateZ(25deg)",
+   "css_note": "for a box of 1664 x 1104 px (frame) or 1600 x 1040 px (screen) with transform-origin at its centre; scale the perspective with the box",
+   "matrix3d": "matrix3d(0.71418028, -0.0835985, 0.69495166, -0.0001085862, -0.33302773, 0.83268627, 0.44240942, -6.9126473e-05, -0.61566148, -0.54739827, 0.5668475, -8.8569922e-05, 0, 0, 0, 1)",
+   "figma": {
+    "scene3d": {
+     "perspective": 6400,
+     "preserve3d": false
+    },
+    "transform3d": {
+     "type": "FIXED_ORDER",
+     "translateZ": 0,
+     "rotateX": 44.0,
+     "rotateY": -38.0,
+     "rotateZ": 25.0
+    }
+   },
+   "screen_corners": [
+    [
+     541.38,
+     281.93
+    ],
+    [
+     1680.47,
+     81.3
+    ],
+    [
+     1349.92,
+     1025.38
+    ],
+    [
+     187.56,
+     1083.65
+    ]
+   ],
+   "frame_corners": [
+    [
+     532.36,
+     262.33
+    ],
+    [
+     1716.87,
+     49.67
+    ],
+    [
+     1366.87,
+     1055.61
+    ],
+    [
+     156.56,
+     1110.95
+    ]
+   ],
+   "curve_error_px": 0.0443,
+   "files": {
+    "ui_png": "olivaw-tablet-glass-v1-angle-3-ui.png",
+    "frame_png": "olivaw-tablet-glass-v1-angle-3-frame.png",
+    "frame_svg": "olivaw-tablet-glass-v1-angle-3-frame.svg",
+    "ring_svg": "olivaw-tablet-glass-v1-angle-3-ring.svg",
+    "screen_svg": "olivaw-tablet-glass-v1-angle-3-screen.svg",
+    "glass_png": "olivaw-tablet-glass-v1-angle-3-glass.png"
+   }
+  }
+ ]
+}

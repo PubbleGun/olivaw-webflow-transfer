@@ -1,0 +1,160 @@
+{
+ "schema": 1,
+ "id": "hospital",
+ "title": "Hospital",
+ "size": [2400, 1600],
+ "px_per_m": 40.0,
+ "origin": [146.0, 704.0],
+ "iso": [28.2843, 16.3299, 32.6599],
+ "layers": [
+  {"id": "shadow", "src": "../media/hospital/shadow.webp?r=b1654c4f", "box": [27, 195, 2304, 1362]},
+  {"id": "base", "src": "../media/hospital/base.webp?r=23660f30", "box": [57, 167, 2237, 1357]},
+  {"id": "cab", "src": "../media/hospital/cab.webp?r=b23d9b5e", "box": [1337, 540, 141, 163]},
+  {"id": "robots"},
+  {"id": "front", "src": "../media/hospital/front.webp?r=051bfca7", "box": [130, 494, 2125, 971]}
+ ],
+ "loop": [[7.6, 6.5], [41.0, 6.5], [41.0, 18.7], [7.6, 18.7]],
+ "spurs": {
+  "entrance": {
+   "kind": "door",
+   "at": 15.4,
+   "path": [[23.0, 6.5], [23.0, -1.7]],
+   "back": "entrance",
+   "away": [9, 16],
+   "max_scale": 1.25
+  },
+  "cross": {"kind": "cross", "at": 13.1, "path": [[20.7, 6.5], [20.7, 18.7]], "to": 65.9},
+  "pharmacy": {"kind": "dwell", "at": 4.6, "path": [[12.2, 6.5], [12.2, 12.2]], "state": "working", "dwell": [4, 7]},
+  "ward": {"kind": "dwell", "at": 51.6, "path": [[35.0, 18.7], [35.0, 23.9]], "state": "working", "dwell": [4, 7]},
+  "lift": {
+   "kind": "lift",
+   "at": 65.3,
+   "path": [[21.3, 18.7], [21.3, 23.6]],
+   "state": "working",
+   "dwell": [4, 7],
+   "max_scale": 1.25
+  }
+ },
+ "lift": {
+  "spur": "lift",
+  "cab": [20.999, 23.602],
+  "levels": [0.0],
+  "rise_px": [0.0],
+  "door": [1.398],
+  "speed": 0.8,
+  "accel": 0.5,
+  "call": 1.2,
+  "idle": 3.0,
+  "mid": [0.0, -40.0],
+  "top": 2.5,
+  "top_px": 81.6,
+  "away": [9, 16]
+ },
+ "doors": [
+  {"id": "door-1", "wall": "y=0", "width_m": 6.8, "at": [796.5, 1079.6], "route": "entrance", "kind": "entrance"},
+  {"id": "door-2", "wall": "y=21.6", "width_m": 2.6, "at": [813.5, 383.9], "route": null, "kind": "door"},
+  {"id": "door-3", "wall": "y=21.6", "width_m": 2.6, "at": [988.8, 485.2], "route": null, "kind": "door"},
+  {"id": "door-4", "wall": "y=21.6", "width_m": 2.6, "at": [1164.2, 586.5], "route": null, "kind": "door"},
+  {"id": "door-5", "wall": "y=21.6", "width_m": 2.6, "at": [1588.5, 831.4], "route": null, "kind": "door"},
+  {"id": "door-6", "wall": "y=21.6", "width_m": 2.6, "at": [1763.8, 932.6], "route": "ward", "kind": "door"},
+  {"id": "door-7", "wall": "y=21.6", "width_m": 2.6, "at": [1939.2, 1033.8], "route": null, "kind": "door"},
+  {"id": "door-8", "wall": "x=6.2", "width_m": 2.6, "at": [482.6, 712.1], "route": null, "kind": "door"},
+  {"id": "door-9", "wall": "x=6.2", "width_m": 2.6, "at": [686.2, 594.6], "route": null, "kind": "door"},
+  {"id": "door-10", "wall": "y=9.5", "width_m": 3.2, "at": [776.8, 757.9], "route": "pharmacy", "kind": "door"},
+  {"id": "door-11", "wall": "y=9.5", "width_m": 2.2, "at": [1396.2, 1115.5], "route": null, "kind": "door"}
+ ],
+ "robots": [
+  {"id": "c1", "type": "cleaner", "colour": "light", "home": "loop", "plan": ["cross", "loop"], "at": 8.4},
+  {"id": "c2", "type": "cleaner", "colour": "twotone", "home": "loop", "plan": [], "at": 23.4},
+  {"id": "c3", "type": "cleaner", "colour": "dark", "home": "loop", "plan": [], "at": 72.6},
+  {"id": "d1", "type": "delivery", "colour": "light", "home": "pharmacy", "plan": ["ward", "pharmacy"], "wait": 8},
+  {"id": "d2", "type": "delivery", "colour": "dark", "home": "entrance", "plan": ["pharmacy", "entrance"], "wait": 5},
+  {"id": "s1", "type": "service", "colour": "light", "home": "ward", "plan": ["lift", "ward"], "wait": 14},
+  {"id": "s2", "type": "service", "colour": "dark", "home": "loop", "plan": ["pharmacy", "cross"], "at": 84.7},
+  {"id": "l1", "type": "logistics", "colour": "dark", "home": "loop", "plan": ["lift"], "at": 56.6},
+  {"id": "h1", "type": "humanoid", "colour": "light", "home": "loop", "plan": ["ward", "loop"], "at": 35.4}
+ ],
+ "sprites": {
+  "px_per_m": 100,
+  "views": ["fl", "bl", "fr", "br"],
+  "types": {
+   "cleaner": {
+    "cell": [120, 137],
+    "anchor": [60, 99],
+    "mid": [0, -30.6],
+    "top": -90.6,
+    "size_m": [0.64, 0.9, 0.92],
+    "shadow": {"src": "../media/robots/cleaner-shadow.webp?r=88a86881", "cell": [174, 94], "anchor": [60, 54], "borrowed": []},
+    "sheets": {
+     "light": {"src": "../media/robots/cleaner-light.webp?r=49bbd0ff", "mirrored": []},
+     "dark": {"src": "../media/robots/cleaner-dark.webp?r=b31f00bf", "mirrored": []},
+     "twotone": {"src": "../media/robots/cleaner-twotone.webp?r=730b701c", "mirrored": []}
+    }
+   },
+   "delivery": {
+    "cell": [86, 145],
+    "anchor": [43, 121],
+    "mid": [0, -48.5],
+    "top": -112.8,
+    "size_m": [0.54, 0.56, 1.15],
+    "shadow": {"src": "../media/robots/delivery-shadow.webp?r=fbe925a3", "cell": [172, 94], "anchor": [50, 56], "borrowed": []},
+    "sheets": {
+     "light": {"src": "../media/robots/delivery-light.webp?r=7f2632c8", "mirrored": []},
+     "dark": {"src": "../media/robots/delivery-dark.webp?r=eaf74f04", "mirrored": []},
+     "twotone": {"src": "../media/robots/delivery-twotone.webp?r=f42254f0", "mirrored": []}
+    }
+   },
+   "humanoid": {
+    "cell": [74, 170],
+    "anchor": [37, 150],
+    "mid": [0, -65.1],
+    "top": -142.0,
+    "size_m": [0.58, 0.27, 1.7],
+    "shadow": {"src": "../media/robots/humanoid-shadow.webp?r=d30791ea", "cell": [152, 100], "anchor": [34, 60], "borrowed": []},
+    "sheets": {
+     "light": {"src": "../media/robots/humanoid-light.webp?r=b5010e2d", "mirrored": []},
+     "dark": {"src": "../media/robots/humanoid-dark.webp?r=5be2f928", "mirrored": []},
+     "twotone": {"src": "../media/robots/humanoid-twotone.webp?r=4afd548d", "mirrored": []}
+    }
+   },
+   "logistics": {
+    "cell": [118, 108],
+    "anchor": [59, 75],
+    "mid": [0, -21.1],
+    "top": -66.8,
+    "size_m": [0.69, 0.91, 0.57],
+    "shadow": {"src": "../media/robots/logistics-shadow.webp?r=56d7a66c", "cell": [174, 92], "anchor": [64, 50], "borrowed": []},
+    "sheets": {
+     "light": {"src": "../media/robots/logistics-light.webp?r=f9a2f545", "mirrored": []},
+     "dark": {"src": "../media/robots/logistics-dark.webp?r=f0a4796f", "mirrored": []},
+     "twotone": {"src": "../media/robots/logistics-twotone.webp?r=08cc0006", "mirrored": []}
+    }
+   },
+   "service": {
+    "cell": [76, 148],
+    "anchor": [38, 126],
+    "mid": [0, -51.8],
+    "top": -117.4,
+    "size_m": [0.54, 0.51, 1.25],
+    "shadow": {"src": "../media/robots/service-shadow.webp?r=ed93175c", "cell": [166, 96], "anchor": [46, 56], "borrowed": []},
+    "sheets": {
+     "light": {"src": "../media/robots/service-light.webp?r=c0b04509", "mirrored": []},
+     "dark": {"src": "../media/robots/service-dark.webp?r=7fe963b2", "mirrored": []},
+     "twotone": {"src": "../media/robots/service-twotone.webp?r=9f25fbf9", "mirrored": []}
+    }
+   }
+  }
+ },
+ "timing": {
+  "robot_scale": 1.25,
+  "speed": 1.0,
+  "accel": 0.5,
+  "brake": 0.7,
+  "turn": 0.3,
+  "gap": 1.9,
+  "clear": 1.5,
+  "fade": 0.7,
+  "preroll": 6,
+  "rate": 30
+ }
+}

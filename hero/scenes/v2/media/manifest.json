@@ -1,0 +1,514 @@
+{
+ "airport/shadow.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"div": 3, "lossless": true},
+   "src": [["hero/assets/building2/olivaw-building2-airport-shadow.png", 568447, 1794705633]]
+  },
+  "bytes": 23844,
+  "rev": "f8ad619e",
+  "box": [27, 321, 3147, 1554],
+  "size": [1049, 518]
+ },
+ "airport/base.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"quality": 90},
+   "src": [["hero/assets/building2/olivaw-building2-airport-base.png", 2404884, 1794708713]]
+  },
+  "bytes": 173710,
+  "rev": "7b449541",
+  "box": [55, 155, 3091, 1690],
+  "size": [3091, 1690]
+ },
+ "airport/cab.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"quality": 92},
+   "src": [["hero/assets/building2/olivaw-building2-airport-cab.png", 88410, 1794708713]]
+  },
+  "bytes": 6470,
+  "rev": "7df257ea",
+  "box": [899, 786, 223, 253],
+  "size": [223, 253]
+ },
+ "airport/front.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"quality": 90},
+   "src": [["hero/assets/building2/olivaw-building2-airport-front.png", 538060, 1794708713]]
+  },
+  "bytes": 76152,
+  "rev": "a08d03b3",
+  "box": [471, 667, 1888, 876],
+  "size": [1888, 876]
+ },
+ "airport/canopy.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"quality": 90},
+   "src": [["hero/assets/building2/olivaw-building2-airport-canopy.png", 159570, 1794705633]]
+  },
+  "bytes": 14170,
+  "rev": "e5d16f8d",
+  "box": [464, 1124, 561, 478],
+  "size": [561, 478]
+ },
+ "airport/roof.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"quality": 90},
+   "src": [["hero/assets/building2/olivaw-building2-airport-roof.png", 974849, 1794708713]]
+  },
+  "bytes": 82338,
+  "rev": "68597065",
+  "box": [301, 389, 1860, 1080],
+  "size": [1860, 1080]
+ },
+ "robots/cleaner-light.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"box": [503, 655, 1097, 1339], "mirrored": [], "quality": 90},
+   "src": [
+    ["hero/assets/robots/olivaw-robot-cleaner-light-fl.png", 227367, 1794651577],
+    ["hero/assets/robots/olivaw-robot-cleaner-light-bl.png", 227293, 1794652700],
+    ["hero/assets/robots/olivaw-robot-cleaner-light-fr.png", 224780, 1794655480],
+    ["hero/assets/robots/olivaw-robot-cleaner-light-br.png", 222092, 1794656332]
+   ]
+  },
+  "bytes": 31170,
+  "rev": "038a0e8d",
+  "cell": [198, 228],
+  "mirrored": []
+ },
+ "robots/cleaner-dark.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"box": [503, 655, 1097, 1339], "mirrored": [], "quality": 90},
+   "src": [
+    ["hero/assets/robots/olivaw-robot-cleaner-dark-fl.png", 211141, 1794652052],
+    ["hero/assets/robots/olivaw-robot-cleaner-dark-bl.png", 208166, 1794653358],
+    ["hero/assets/robots/olivaw-robot-cleaner-dark-fr.png", 209469, 1794655480],
+    ["hero/assets/robots/olivaw-robot-cleaner-dark-br.png", 201581, 1794656333]
+   ]
+  },
+  "bytes": 24744,
+  "rev": "de8a671e",
+  "cell": [198, 228],
+  "mirrored": []
+ },
+ "robots/cleaner-twotone.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"box": [503, 655, 1097, 1339], "mirrored": [], "quality": 90},
+   "src": [
+    ["hero/assets/robots/olivaw-robot-cleaner-twotone-fl.png", 215034, 1794652326],
+    ["hero/assets/robots/olivaw-robot-cleaner-twotone-bl.png", 213503, 1794653533],
+    ["hero/assets/robots/olivaw-robot-cleaner-twotone-fr.png", 212408, 1794655480],
+    ["hero/assets/robots/olivaw-robot-cleaner-twotone-br.png", 209479, 1794656333]
+   ]
+  },
+  "bytes": 26348,
+  "rev": "1fd9372c",
+  "cell": [198, 228],
+  "mirrored": []
+ },
+ "robots/cleaner-shadow.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"box": [500, 886, 1370, 1348], "borrowed": [], "div": 2, "quality": 90},
+   "src": [
+    ["hero/assets/robots/olivaw-robot-cleaner-light-fl-shadow.png", 79580, 1794654049],
+    ["hero/assets/robots/olivaw-robot-cleaner-light-bl-shadow.png", 80819, 1794654271],
+    ["hero/assets/robots/olivaw-robot-cleaner-light-fr-shadow.png", 80301, 1794655480],
+    ["hero/assets/robots/olivaw-robot-cleaner-light-br-shadow.png", 79553, 1794656332]
+   ]
+  },
+  "bytes": 10598,
+  "rev": "bcc2a017",
+  "cell": [290, 154],
+  "size": [580, 77],
+  "borrowed": []
+ },
+ "robots/delivery-light.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"box": [584, 544, 1016, 1270], "mirrored": [], "quality": 90},
+   "src": [
+    ["hero/assets/robots/olivaw-robot-delivery-light-fl.png", 232223, 1794651706],
+    ["hero/assets/robots/olivaw-robot-delivery-light-bl.png", 213397, 1794652916],
+    ["hero/assets/robots/olivaw-robot-delivery-light-fr.png", 231681, 1794655480],
+    ["hero/assets/robots/olivaw-robot-delivery-light-br.png", 213489, 1794656333]
+   ]
+  },
+  "bytes": 25866,
+  "rev": "7fc2e2cb",
+  "cell": [144, 242],
+  "mirrored": []
+ },
+ "robots/delivery-dark.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"box": [584, 544, 1016, 1270], "mirrored": [], "quality": 90},
+   "src": [
+    ["hero/assets/robots/olivaw-robot-delivery-dark-fl.png", 208348, 1794652092],
+    ["hero/assets/robots/olivaw-robot-delivery-dark-bl.png", 190915, 1794653391],
+    ["hero/assets/robots/olivaw-robot-delivery-dark-fr.png", 203076, 1794655480],
+    ["hero/assets/robots/olivaw-robot-delivery-dark-br.png", 191797, 1794656333]
+   ]
+  },
+  "bytes": 19114,
+  "rev": "317832e7",
+  "cell": [144, 242],
+  "mirrored": []
+ },
+ "robots/delivery-twotone.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"box": [584, 544, 1016, 1270], "mirrored": [], "quality": 90},
+   "src": [
+    ["hero/assets/robots/olivaw-robot-delivery-twotone-fl.png", 214828, 1794652397],
+    ["hero/assets/robots/olivaw-robot-delivery-twotone-bl.png", 198926, 1794653582],
+    ["hero/assets/robots/olivaw-robot-delivery-twotone-fr.png", 214601, 1794655480],
+    ["hero/assets/robots/olivaw-robot-delivery-twotone-br.png", 199657, 1794656333]
+   ]
+  },
+  "bytes": 21648,
+  "rev": "b90ee33f",
+  "cell": [144, 242],
+  "mirrored": []
+ },
+ "robots/delivery-shadow.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"box": [548, 868, 1412, 1342], "borrowed": [], "div": 2, "quality": 90},
+   "src": [
+    ["hero/assets/robots/olivaw-robot-delivery-light-fl-shadow.png", 78596, 1794654101],
+    ["hero/assets/robots/olivaw-robot-delivery-light-bl-shadow.png", 77560, 1794654306],
+    ["hero/assets/robots/olivaw-robot-delivery-light-fr-shadow.png", 76192, 1794655480],
+    ["hero/assets/robots/olivaw-robot-delivery-light-br-shadow.png", 73247, 1794656333]
+   ]
+  },
+  "bytes": 9942,
+  "rev": "684a781a",
+  "cell": [288, 158],
+  "size": [576, 79],
+  "borrowed": []
+ },
+ "robots/service-light.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"box": [608, 523, 992, 1261], "mirrored": [], "quality": 90},
+   "src": [
+    ["hero/assets/robots/olivaw-robot-service-light-fl.png", 209314, 1794651849],
+    ["hero/assets/robots/olivaw-robot-service-light-bl.png", 197602, 1794653133],
+    ["hero/assets/robots/olivaw-robot-service-light-fr.png", 204773, 1794655480],
+    ["hero/assets/robots/olivaw-robot-service-light-br.png", 201184, 1794656333]
+   ]
+  },
+  "bytes": 26630,
+  "rev": "fc57848e",
+  "cell": [128, 246],
+  "mirrored": []
+ },
+ "robots/service-dark.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"box": [608, 523, 992, 1261], "mirrored": [], "quality": 90},
+   "src": [
+    ["hero/assets/robots/olivaw-robot-service-dark-fl.png", 192374, 1794652137],
+    ["hero/assets/robots/olivaw-robot-service-dark-bl.png", 177809, 1794653422],
+    ["hero/assets/robots/olivaw-robot-service-dark-fr.png", 186128, 1794655480],
+    ["hero/assets/robots/olivaw-robot-service-dark-br.png", 183999, 1794656333]
+   ]
+  },
+  "bytes": 21090,
+  "rev": "ed9851ac",
+  "cell": [128, 246],
+  "mirrored": []
+ },
+ "robots/service-twotone.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"box": [608, 523, 992, 1261], "mirrored": [], "quality": 90},
+   "src": [
+    ["hero/assets/robots/olivaw-robot-service-twotone-fl.png", 205544, 1794652454],
+    ["hero/assets/robots/olivaw-robot-service-twotone-bl.png", 193781, 1794653626],
+    ["hero/assets/robots/olivaw-robot-service-twotone-fr.png", 199906, 1794655480],
+    ["hero/assets/robots/olivaw-robot-service-twotone-br.png", 198919, 1794656333]
+   ]
+  },
+  "bytes": 24498,
+  "rev": "fd6b8c29",
+  "cell": [128, 246],
+  "mirrored": []
+ },
+ "robots/service-shadow.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"box": [572, 874, 1400, 1348], "borrowed": [], "div": 2, "quality": 90},
+   "src": [
+    ["hero/assets/robots/olivaw-robot-service-light-fl-shadow.png", 75015, 1794654148],
+    ["hero/assets/robots/olivaw-robot-service-light-bl-shadow.png", 73871, 1794654337],
+    ["hero/assets/robots/olivaw-robot-service-light-fr-shadow.png", 71381, 1794655480],
+    ["hero/assets/robots/olivaw-robot-service-light-br-shadow.png", 69406, 1794656333]
+   ]
+  },
+  "bytes": 9310,
+  "rev": "518f0b8d",
+  "cell": [276, 158],
+  "size": [552, 79],
+  "borrowed": []
+ },
+ "robots/logistics-light.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"box": [506, 775, 1094, 1315], "mirrored": [], "quality": 90},
+   "src": [
+    ["hero/assets/robots/olivaw-robot-logistics-light-fl.png", 215076, 1794651923],
+    ["hero/assets/robots/olivaw-robot-logistics-light-bl.png", 213657, 1794653224],
+    ["hero/assets/robots/olivaw-robot-logistics-light-fr.png", 215706, 1794655480],
+    ["hero/assets/robots/olivaw-robot-logistics-light-br.png", 213366, 1794656333]
+   ]
+  },
+  "bytes": 30018,
+  "rev": "e1a6bca6",
+  "cell": [196, 180],
+  "mirrored": []
+ },
+ "robots/logistics-dark.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"box": [506, 775, 1094, 1315], "mirrored": [], "quality": 90},
+   "src": [
+    ["hero/assets/robots/olivaw-robot-logistics-dark-fl.png", 203134, 1794652195],
+    ["hero/assets/robots/olivaw-robot-logistics-dark-bl.png", 202720, 1794653464],
+    ["hero/assets/robots/olivaw-robot-logistics-dark-fr.png", 204628, 1794655480],
+    ["hero/assets/robots/olivaw-robot-logistics-dark-br.png", 201506, 1794656333]
+   ]
+  },
+  "bytes": 25870,
+  "rev": "5e24fad6",
+  "cell": [196, 180],
+  "mirrored": []
+ },
+ "robots/logistics-twotone.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"box": [506, 775, 1094, 1315], "mirrored": [], "quality": 90},
+   "src": [
+    ["hero/assets/robots/olivaw-robot-logistics-twotone-fl.png", 210350, 1794652539],
+    ["hero/assets/robots/olivaw-robot-logistics-twotone-bl.png", 209216, 1794653671],
+    ["hero/assets/robots/olivaw-robot-logistics-twotone-fr.png", 210974, 1794655480],
+    ["hero/assets/robots/olivaw-robot-logistics-twotone-br.png", 208622, 1794656333]
+   ]
+  },
+  "bytes": 27886,
+  "rev": "096cce58",
+  "cell": [196, 180],
+  "mirrored": []
+ },
+ "robots/logistics-shadow.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"box": [482, 904, 1346, 1354], "borrowed": [], "div": 2, "quality": 90},
+   "src": [
+    ["hero/assets/robots/olivaw-robot-logistics-light-fl-shadow.png", 73160, 1794654191],
+    ["hero/assets/robots/olivaw-robot-logistics-light-bl-shadow.png", 77814, 1794654376],
+    ["hero/assets/robots/olivaw-robot-logistics-light-fr-shadow.png", 78429, 1794655480],
+    ["hero/assets/robots/olivaw-robot-logistics-light-br-shadow.png", 73161, 1794656333]
+   ]
+  },
+  "bytes": 8692,
+  "rev": "a38cab46",
+  "cell": [288, 150],
+  "size": [576, 75],
+  "borrowed": []
+ },
+ "robots/humanoid-light.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"box": [617, 400, 983, 1249], "mirrored": [], "quality": 90},
+   "src": [
+    ["hero/assets/robots/olivaw-robot-humanoid-light-fl.png", 203039, 1794651989],
+    ["hero/assets/robots/olivaw-robot-humanoid-light-bl.png", 198824, 1794653295],
+    ["hero/assets/robots/olivaw-robot-humanoid-light-fr.png", 203467, 1794655480],
+    ["hero/assets/robots/olivaw-robot-humanoid-light-br.png", 198566, 1794656333]
+   ]
+  },
+  "bytes": 33376,
+  "rev": "c6c21998",
+  "cell": [122, 283],
+  "mirrored": []
+ },
+ "robots/humanoid-dark.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"box": [617, 400, 983, 1249], "mirrored": [], "quality": 90},
+   "src": [
+    ["hero/assets/robots/olivaw-robot-humanoid-dark-fl.png", 201053, 1794652245],
+    ["hero/assets/robots/olivaw-robot-humanoid-dark-bl.png", 193681, 1794653491],
+    ["hero/assets/robots/olivaw-robot-humanoid-dark-fr.png", 199941, 1794655480],
+    ["hero/assets/robots/olivaw-robot-humanoid-dark-br.png", 195055, 1794656333]
+   ]
+  },
+  "bytes": 30014,
+  "rev": "e290bf25",
+  "cell": [122, 283],
+  "mirrored": []
+ },
+ "robots/humanoid-twotone.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"box": [617, 400, 983, 1249], "mirrored": [], "quality": 90},
+   "src": [
+    ["hero/assets/robots/olivaw-robot-humanoid-twotone-fl.png", 198375, 1794652602],
+    ["hero/assets/robots/olivaw-robot-humanoid-twotone-bl.png", 192579, 1794653702],
+    ["hero/assets/robots/olivaw-robot-humanoid-twotone-fr.png", 198367, 1794655480],
+    ["hero/assets/robots/olivaw-robot-humanoid-twotone-br.png", 192606, 1794656333]
+   ]
+  },
+  "bytes": 29974,
+  "rev": "37786826",
+  "cell": [122, 283],
+  "mirrored": []
+ },
+ "robots/humanoid-shadow.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"box": [626, 856, 1388, 1348], "borrowed": [], "div": 2, "quality": 90},
+   "src": [
+    ["hero/assets/robots/olivaw-robot-humanoid-light-fl-shadow.png", 72691, 1794654230],
+    ["hero/assets/robots/olivaw-robot-humanoid-light-bl-shadow.png", 67617, 1794654405],
+    ["hero/assets/robots/olivaw-robot-humanoid-light-fr-shadow.png", 67431, 1794655480],
+    ["hero/assets/robots/olivaw-robot-humanoid-light-br-shadow.png", 69690, 1794656333]
+   ]
+  },
+  "bytes": 9304,
+  "rev": "576807ec",
+  "cell": [254, 164],
+  "size": [508, 82],
+  "borrowed": []
+ },
+ "hospital/shadow.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"div": 3, "lossless": true},
+   "src": [["hero/assets/building2/olivaw-building2-hospital-shadow.png", 571438, 1794706350]]
+  },
+  "bytes": 22482,
+  "rev": "d2115661",
+  "box": [246, 294, 2712, 1662],
+  "size": [904, 554]
+ },
+ "hospital/base.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"quality": 90},
+   "src": [["hero/assets/building2/olivaw-building2-hospital-base.png", 2446851, 1794708713]]
+  },
+  "bytes": 159964,
+  "rev": "951d381d",
+  "box": [271, 74, 2658, 1852],
+  "size": [2658, 1852]
+ },
+ "hospital/cab.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"quality": 92},
+   "src": [["hero/assets/building2/olivaw-building2-hospital-cab.png", 87957, 1794708713]]
+  },
+  "bytes": 6666,
+  "rev": "b056320b",
+  "box": [1646, 779, 223, 253],
+  "size": [223, 253]
+ },
+ "hospital/front.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"quality": 90},
+   "src": [["hero/assets/building2/olivaw-building2-hospital-front.png", 352811, 1794708713]]
+  },
+  "bytes": 51442,
+  "rev": "4c2eb527",
+  "box": [799, 697, 1413, 766],
+  "size": [1413, 766]
+ },
+ "hospital/canopy.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"quality": 90},
+   "src": [["hero/assets/building2/olivaw-building2-hospital-canopy.png", 239524, 1794708713]]
+  },
+  "bytes": 25030,
+  "rev": "e8203314",
+  "box": [865, 927, 1365, 671],
+  "size": [1365, 671]
+ },
+ "hospital/roof.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"quality": 90},
+   "src": [["hero/assets/building2/olivaw-building2-hospital-roof.png", 916182, 1794708713]]
+  },
+  "bytes": 64034,
+  "rev": "9ad79008",
+  "box": [785, 316, 1434, 1073],
+  "size": [1434, 1073]
+ },
+ "warehouse/shadow.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"div": 3, "lossless": true},
+   "src": [["hero/assets/building2/olivaw-building2-warehouse-shadow.png", 569216, 1794706392]]
+  },
+  "bytes": 21014,
+  "rev": "206bed9f",
+  "box": [171, 201, 2862, 1749],
+  "size": [954, 583]
+ },
+ "warehouse/base.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"quality": 90},
+   "src": [["hero/assets/building2/olivaw-building2-warehouse-base.png", 2428710, 1794708713]]
+  },
+  "bytes": 172562,
+  "rev": "49aee416",
+  "box": [196, 257, 2807, 1662],
+  "size": [2807, 1662]
+ },
+ "warehouse/front.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"quality": 90},
+   "src": [["hero/assets/building2/olivaw-building2-warehouse-front.png", 283297, 1794708713]]
+  },
+  "bytes": 46088,
+  "rev": "e5b52678",
+  "box": [723, 786, 1711, 474],
+  "size": [1711, 474]
+ },
+ "warehouse/canopy.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"quality": 90},
+   "src": [["hero/assets/building2/olivaw-building2-warehouse-canopy.png", 88797, 1794706392]]
+  },
+  "bytes": 7524,
+  "rev": "8ada1396",
+  "box": [801, 810, 274, 313],
+  "size": [274, 313]
+ },
+ "warehouse/roof.webp": {
+  "from": {
+   "recipe": 3,
+   "extra": {"quality": 90},
+   "src": [["hero/assets/building2/olivaw-building2-warehouse-roof.png", 1219468, 1794708713]]
+  },
+  "bytes": 80224,
+  "rev": "020dd7f1",
+  "box": [710, 81, 1734, 1106],
+  "size": [1734, 1106]
+ }
+}

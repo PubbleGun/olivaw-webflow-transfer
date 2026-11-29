@@ -1,0 +1,75 @@
+{
+  "tilt": {
+    "img": "tilt.webp",
+    "png": "olivaw-tablet-v2-d-tilt.png",
+    "size": [
+      1819,
+      1145
+    ],
+    "screen": [
+      [
+        411.78,
+        57.92
+      ],
+      [
+        1725.7,
+        72.89
+      ],
+      [
+        1375.92,
+        1049.61
+      ],
+      [
+        54.68,
+        989.76
+      ]
+    ],
+    "artboard": [
+      1600,
+      1040
+    ],
+    "glass_radius": 20.9
+  },
+  "front": {
+    "img": "../a/front.webp",
+    "png": "../a/olivaw-tablet-v2-a-front.png",
+    "size": [
+      1826,
+      1236
+    ],
+    "screen": [
+      [
+        68.21,
+        68.89
+      ],
+      [
+        1757.79,
+        68.89
+      ],
+      [
+        1757.79,
+        1167.11
+      ],
+      [
+        68.21,
+        1167.11
+      ]
+    ],
+    "artboard": [
+      1600,
+      1040
+    ],
+    "glass_radius": 20.9
+  },
+  "_model": {
+    "variant": "d",
+    "name": "Thicker",
+    "corner_mm": 9.0,
+    "bezel_mm": 7.5,
+    "body_mm": 11.0,
+    "glass_mm": [
+      229.99999999999997,
+      149.5
+    ]
+  }
+}

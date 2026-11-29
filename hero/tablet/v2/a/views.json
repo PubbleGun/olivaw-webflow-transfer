@@ -1,0 +1,75 @@
+{
+  "tilt": {
+    "img": "tilt.webp",
+    "png": "olivaw-tablet-v2-a-tilt.png",
+    "size": [
+      1819,
+      1142
+    ],
+    "screen": [
+      [
+        414.58,
+        59.3
+      ],
+      [
+        1738.36,
+        74.68
+      ],
+      [
+        1386.17,
+        1058.61
+      ],
+      [
+        55.0,
+        998.04
+      ]
+    ],
+    "artboard": [
+      1600,
+      1040
+    ],
+    "glass_radius": 20.9
+  },
+  "front": {
+    "img": "front.webp",
+    "png": "olivaw-tablet-v2-a-front.png",
+    "size": [
+      1826,
+      1236
+    ],
+    "screen": [
+      [
+        68.21,
+        68.89
+      ],
+      [
+        1757.79,
+        68.89
+      ],
+      [
+        1757.79,
+        1167.11
+      ],
+      [
+        68.21,
+        1167.11
+      ]
+    ],
+    "artboard": [
+      1600,
+      1040
+    ],
+    "glass_radius": 20.9
+  },
+  "_model": {
+    "variant": "a",
+    "name": "Reference",
+    "corner_mm": 9.0,
+    "bezel_mm": 7.5,
+    "body_mm": 7.5,
+    "glass_mm": [
+      229.99999999999997,
+      149.5
+    ]
+  }
+}

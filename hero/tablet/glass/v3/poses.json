@@ -1,0 +1,228 @@
+{
+ "name": "olivaw-tablet-glass-v3",
+ "date": "17 Nov 2026",
+ "note": "Simulated demo data on the screen. All layers share one canvas; the centre of the plate is the centre of the canvas.",
+ "projection": "parallel (no perspective): a flat plane turned in space and seen from far away",
+ "screen": {
+  "size": [
+   1944,
+   624
+  ],
+  "radius": 32
+ },
+ "frame": {
+  "margin": 28,
+  "radius": 60,
+  "size": [
+   2000,
+   680
+  ],
+  "edge": 8
+ },
+ "pose": {
+  "rotateX": 31.4,
+  "rotateY": -24.6,
+  "rotateZ": 10.8,
+  "tilt": 39.1,
+  "matrix": [
+   0.8931,
+   -0.0531,
+   -0.1704,
+   0.8791
+  ],
+  "css": "matrix(0.8931, -0.0531, -0.1704, 0.8791, 0, 0)",
+  "css_3d": "rotateX(31.4deg) rotateY(-24.6deg) rotateZ(10.8deg)",
+  "css_note": "for a box of 2000 x 680 px (plate) or 1944 x 624 px (screen) with transform-origin at its centre; size it with a scale() in front",
+  "figma": {
+   "scene3d": {
+    "perspective": -1,
+    "preserve3d": false
+   },
+   "transform3d": {
+    "type": "FIXED_ORDER",
+    "translateZ": 0,
+    "rotateX": 31.4,
+    "rotateY": -24.6,
+    "rotateZ": 10.8
+   }
+  },
+  "axes": {
+   "x": {
+    "length": 0.8947,
+    "angle": -3.4
+   },
+   "y": {
+    "length": 0.8955,
+    "angle": 100.97
+   }
+  },
+  "edges": {
+   "top": -3.4,
+   "side_lean": 10.97
+  },
+  "plane_per_picture": [
+   [
+    1.1327,
+    0.2196
+   ],
+   [
+    0.0684,
+    1.1508
+   ]
+  ]
+ },
+ "canvas": {
+  "size": [
+   2096,
+   912
+  ],
+  "png_scale": 1.5,
+  "png": [
+   3144,
+   1368
+  ]
+ },
+ "box": {
+  "plate": [
+   1902.1,
+   704.0
+  ],
+  "note": "width and height of the turned plate on the canvas, artboard px"
+ },
+ "frame_corners": [
+  [
+   212.84,
+   210.21
+  ],
+  [
+   1999.04,
+   104.01
+  ],
+  [
+   1883.16,
+   701.79
+  ],
+  [
+   96.96,
+   807.99
+  ]
+ ],
+ "screen_corners": [
+  [
+   233.07,
+   233.33
+  ],
+  [
+   1969.26,
+   130.11
+  ],
+  [
+   1862.93,
+   678.67
+  ],
+  [
+   126.74,
+   781.89
+  ]
+ ],
+ "edge": {
+  "width": 8,
+  "stops": [
+   {
+    "offset": 0.0,
+    "white": 0.78
+   },
+   {
+    "offset": 0.5,
+    "white": 0.9
+   },
+   {
+    "offset": 1.0,
+    "white": 1.0
+   }
+  ],
+  "gradient": {
+   "start": [
+    212.8,
+    210.2
+   ],
+   "end": [
+    1883.2,
+    701.8
+   ]
+  },
+  "glow": {
+   "blur": 7,
+   "opacity": 0.6
+  }
+ },
+ "reflex": {
+  "color": "#006CF5",
+  "offset": [
+   -4,
+   24
+  ],
+  "blur": 22,
+  "opacity": 0.7,
+  "offset_in_plane": [
+   0.7,
+   27.3
+  ]
+ },
+ "glass": {
+  "assembled_white": 0.3,
+  "live": {
+   "white": 0.3,
+   "blur": 28
+  }
+ },
+ "hero": {
+  "scale": 0.362,
+  "width": 1920,
+  "plate_box": [
+   689,
+   255
+  ],
+  "note": "size of the tablet in the concept sketch (reference 3): 0.359 of the artboard on its 1905 px wide page, 0.362 on 1920"
+ },
+ "files": {
+  "glass_png": "olivaw-tablet-glass-v3-glass.png",
+  "glass_no_reflex_png": "olivaw-tablet-glass-v3-glass-no-reflex.png",
+  "glass_no_reflex_no_notes_png": "olivaw-tablet-glass-v3-glass-no-reflex-no-notes.png",
+  "ui_png": "olivaw-tablet-glass-v3-ui.png",
+  "ui_shell_png": "olivaw-tablet-glass-v3-ui-shell.png",
+  "ui_card_1_png": "olivaw-tablet-glass-v3-ui-card-1.png",
+  "ui_card_2_png": "olivaw-tablet-glass-v3-ui-card-2.png",
+  "ui_card_3_png": "olivaw-tablet-glass-v3-ui-card-3.png",
+  "ui_card_4_png": "olivaw-tablet-glass-v3-ui-card-4.png",
+  "ui_flat_png": "olivaw-tablet-glass-v3-ui-flat.png",
+  "notes_png": "olivaw-tablet-glass-v3-notes.png",
+  "notes_sheet_png": "olivaw-tablet-glass-v3-notes-sheet.png",
+  "note_alert_png": "olivaw-tablet-glass-v3-note-alert.png",
+  "note_neutral_png": "olivaw-tablet-glass-v3-note-neutral.png",
+  "note_task_initiated_png": "olivaw-tablet-glass-v3-note-task-initiated.png",
+  "note_no_incidents_png": "olivaw-tablet-glass-v3-note-no-incidents.png",
+  "note_robot_connected_png": "olivaw-tablet-glass-v3-note-robot-connected.png",
+  "note_communication_png": "olivaw-tablet-glass-v3-note-communication.png",
+  "note_robot_to_robot_png": "olivaw-tablet-glass-v3-note-robot-to-robot.png",
+  "note_synchronized_png": "olivaw-tablet-glass-v3-note-synchronized.png",
+  "note_elevator_png": "olivaw-tablet-glass-v3-note-elevator.png",
+  "note_alert_flat_png": "olivaw-tablet-glass-v3-note-alert-flat.png",
+  "note_neutral_flat_png": "olivaw-tablet-glass-v3-note-neutral-flat.png",
+  "note_task_initiated_flat_png": "olivaw-tablet-glass-v3-note-task-initiated-flat.png",
+  "note_no_incidents_flat_png": "olivaw-tablet-glass-v3-note-no-incidents-flat.png",
+  "note_robot_connected_flat_png": "olivaw-tablet-glass-v3-note-robot-connected-flat.png",
+  "note_communication_flat_png": "olivaw-tablet-glass-v3-note-communication-flat.png",
+  "note_robot_to_robot_flat_png": "olivaw-tablet-glass-v3-note-robot-to-robot-flat.png",
+  "note_synchronized_flat_png": "olivaw-tablet-glass-v3-note-synchronized-flat.png",
+  "note_elevator_flat_png": "olivaw-tablet-glass-v3-note-elevator-flat.png",
+  "frame_png": "olivaw-tablet-glass-v3-frame.png",
+  "frame_svg": "olivaw-tablet-glass-v3-frame.svg",
+  "ring_svg": "olivaw-tablet-glass-v3-ring.svg",
+  "screen_svg": "olivaw-tablet-glass-v3-screen.svg",
+  "edge_png": "olivaw-tablet-glass-v3-edge.png",
+  "edge_svg": "olivaw-tablet-glass-v3-edge.svg",
+  "reflex_png": "olivaw-tablet-glass-v3-reflex.png",
+  "reflex_svg": "olivaw-tablet-glass-v3-reflex.svg"
+ }
+}

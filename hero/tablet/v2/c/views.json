@@ -1,0 +1,75 @@
+{
+  "tilt": {
+    "img": "tilt.webp",
+    "png": "olivaw-tablet-v2-c-tilt.png",
+    "size": [
+      1819,
+      1150
+    ],
+    "screen": [
+      [
+        410.24,
+        59.38
+      ],
+      [
+        1745.33,
+        74.89
+      ],
+      [
+        1390.12,
+        1067.22
+      ],
+      [
+        47.59,
+        1006.13
+      ]
+    ],
+    "artboard": [
+      1600,
+      1040
+    ],
+    "glass_radius": 38.3
+  },
+  "front": {
+    "img": "front.webp",
+    "png": "olivaw-tablet-v2-c-front.png",
+    "size": [
+      1826,
+      1236
+    ],
+    "screen": [
+      [
+        68.21,
+        68.89
+      ],
+      [
+        1757.79,
+        68.89
+      ],
+      [
+        1757.79,
+        1167.11
+      ],
+      [
+        68.21,
+        1167.11
+      ]
+    ],
+    "artboard": [
+      1600,
+      1040
+    ],
+    "glass_radius": 38.3
+  },
+  "_model": {
+    "variant": "c",
+    "name": "Softer",
+    "corner_mm": 13.0,
+    "bezel_mm": 7.5,
+    "body_mm": 7.5,
+    "glass_mm": [
+      229.99999999999997,
+      149.5
+    ]
+  }
+}

@@ -1,0 +1,150 @@
+{
+ "schema": 2,
+ "id": "warehouse",
+ "title": "Warehouse",
+ "size": [3200, 2000],
+ "px_per_m": 30.0,
+ "origin": [730.0, 863.0],
+ "iso": [21.2132, 12.2474, 24.4949],
+ "close_frame": [942, 359, 1400, 900],
+ "layers": [
+  {"id": "shadow", "src": "../media/warehouse/shadow.webp?r=206bed9f", "box": [171, 201, 2862, 1749]},
+  {"id": "base", "src": "../media/warehouse/base.webp?r=49aee416", "box": [196, 257, 2807, 1662]},
+  {"id": "robots"},
+  {"id": "front", "src": "../media/warehouse/front.webp?r=e5b52678", "box": [723, 786, 1711, 474]},
+  {"id": "robots-outside"},
+  {"id": "canopy", "src": "../media/warehouse/canopy.webp?r=8ada1396", "box": [801, 810, 274, 313]},
+  {"id": "roof", "src": "../media/warehouse/roof.webp?r=020dd7f1", "box": [710, 81, 1734, 1106]}
+ ],
+ "loop": [[21.5, 16.5], [35.0, 16.5], [35.0, 33.0], [21.5, 33.0]],
+ "stops": {"racks": {"at": 50.5, "state": "working", "dwell": [4, 6]}},
+ "spurs": {
+  "dock": {"kind": "dwell", "at": 21.5, "path": [[35.0, 24.5], [39.6, 24.5]], "state": "working", "dwell": [5, 8]},
+  "office": {
+   "kind": "dwell",
+   "at": 0.0,
+   "path": [[21.5, 16.5], [12.5, 16.5], [12.5, 6.2]],
+   "group": "office",
+   "trunk": 19.3,
+   "state": "working",
+   "dwell": [5, 8]
+  },
+  "entrance": {
+   "kind": "door",
+   "at": 0.0,
+   "path": [[21.5, 16.5], [12.5, 16.5], [12.5, -3.5]],
+   "group": "office",
+   "trunk": 19.3,
+   "state": "working",
+   "dwell": [7, 11],
+   "door": 25.497,
+   "max_scale": 2.8,
+   "out": 25.809
+  },
+  "charging": {"kind": "dwell", "at": 8.5, "path": [[30.0, 16.5], [30.0, 13.4]], "state": "charging", "dwell": [6, 9]}
+ },
+ "lift": null,
+ "doors": [
+  {"id": "door-1", "at": [995.2, 1016.1], "route": "entrance", "kind": "entrance", "clear_m": [4.5, 4.8]},
+  {"id": "door-2", "at": [1207.3, 893.6], "route": "office", "kind": "inner", "clear_m": [5.0, null]},
+  {"id": "door-3", "at": [2140.7, 1077.3], "route": "dock", "kind": "dock door", "clear_m": [4.5, 4.8]}
+ ],
+ "robots": [
+  {"id": "l1", "type": "logistics", "colour": "dark", "home": "loop", "plan": ["dock", "racks"], "at": 6.5},
+  {"id": "l2", "type": "logistics", "colour": "light", "home": "dock", "plan": ["racks", "loop", "dock"], "wait": 4},
+  {"id": "l3", "type": "logistics", "colour": "twotone", "home": "loop", "plan": ["racks", "dock"], "at": 37.0},
+  {"id": "c1", "type": "cleaner", "colour": "light", "home": "loop", "plan": ["loop", "loop", "charging"], "at": 25.0},
+  {"id": "d1", "type": "delivery", "colour": "light", "home": "loop", "plan": ["office", "racks"], "at": 54.5},
+  {"id": "s1", "type": "service", "colour": "dark", "home": "entrance", "plan": ["entrance"], "wait": 12},
+  {"id": "h1", "type": "humanoid", "colour": "light", "home": "loop", "plan": ["racks", "entrance"], "at": 16.5}
+ ],
+ "sprites": {
+  "px_per_m": 166.6667,
+  "views": ["fl", "bl", "fr", "br"],
+  "types": {
+   "cleaner": {
+    "cell": [198, 228],
+    "anchor": [99, 165],
+    "mid": [0, -51.0],
+    "top": -151.0,
+    "size_m": [0.64, 0.9, 0.92],
+    "shadow": {"src": "../media/robots/cleaner-shadow.webp?r=bcc2a017", "cell": [290, 154], "anchor": [100, 88], "borrowed": []},
+    "sheets": {
+     "light": {"src": "../media/robots/cleaner-light.webp?r=038a0e8d", "mirrored": []},
+     "dark": {"src": "../media/robots/cleaner-dark.webp?r=de8a671e", "mirrored": []},
+     "twotone": {"src": "../media/robots/cleaner-twotone.webp?r=1fd9372c", "mirrored": []}
+    }
+   },
+   "delivery": {
+    "cell": [144, 242],
+    "anchor": [72, 202],
+    "mid": [0, -80.833],
+    "top": -188.0,
+    "size_m": [0.54, 0.56, 1.15],
+    "shadow": {"src": "../media/robots/delivery-shadow.webp?r=684a781a", "cell": [288, 158], "anchor": [84, 94], "borrowed": []},
+    "sheets": {
+     "light": {"src": "../media/robots/delivery-light.webp?r=7fc2e2cb", "mirrored": []},
+     "dark": {"src": "../media/robots/delivery-dark.webp?r=317832e7", "mirrored": []},
+     "twotone": {"src": "../media/robots/delivery-twotone.webp?r=b90ee33f", "mirrored": []}
+    }
+   },
+   "humanoid": {
+    "cell": [122, 283],
+    "anchor": [61, 250],
+    "mid": [0, -108.5],
+    "top": -236.667,
+    "size_m": [0.58, 0.27, 1.7],
+    "shadow": {"src": "../media/robots/humanoid-shadow.webp?r=576807ec", "cell": [254, 164], "anchor": [58, 98], "borrowed": []},
+    "sheets": {
+     "light": {"src": "../media/robots/humanoid-light.webp?r=c6c21998", "mirrored": []},
+     "dark": {"src": "../media/robots/humanoid-dark.webp?r=e290bf25", "mirrored": []},
+     "twotone": {"src": "../media/robots/humanoid-twotone.webp?r=37786826", "mirrored": []}
+    }
+   },
+   "logistics": {
+    "cell": [196, 180],
+    "anchor": [98, 125],
+    "mid": [0, -35.167],
+    "top": -111.333,
+    "size_m": [0.69, 0.91, 0.57],
+    "shadow": {
+     "src": "../media/robots/logistics-shadow.webp?r=a38cab46",
+     "cell": [288, 150],
+     "anchor": [106, 82],
+     "borrowed": []
+    },
+    "sheets": {
+     "light": {"src": "../media/robots/logistics-light.webp?r=e1a6bca6", "mirrored": []},
+     "dark": {"src": "../media/robots/logistics-dark.webp?r=5e24fad6", "mirrored": []},
+     "twotone": {"src": "../media/robots/logistics-twotone.webp?r=096cce58", "mirrored": []}
+    }
+   },
+   "service": {
+    "cell": [128, 246],
+    "anchor": [64, 209],
+    "mid": [0, -86.333],
+    "top": -195.667,
+    "size_m": [0.54, 0.51, 1.25],
+    "shadow": {"src": "../media/robots/service-shadow.webp?r=518f0b8d", "cell": [276, 158], "anchor": [76, 92], "borrowed": []},
+    "sheets": {
+     "light": {"src": "../media/robots/service-light.webp?r=fc57848e", "mirrored": []},
+     "dark": {"src": "../media/robots/service-dark.webp?r=ed9851ac", "mirrored": []},
+     "twotone": {"src": "../media/robots/service-twotone.webp?r=fd6b8c29", "mirrored": []}
+    }
+   }
+  }
+ },
+ "timing": {
+  "robot_scale": 2.6667,
+  "base_half": 1.25,
+  "speed": 1.7,
+  "accel": 0.9,
+  "brake": 1.25,
+  "turn": 0.3,
+  "gap": 1.725,
+  "clear": 1.0,
+  "fade": 0.7,
+  "preroll": 6,
+  "rate": 30
+ }
+}

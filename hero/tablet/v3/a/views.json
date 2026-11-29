@@ -1,0 +1,75 @@
+{
+  "tilt": {
+    "img": "tilt.webp",
+    "png": "olivaw-tablet-v3-tilt.png",
+    "size": [
+      2176,
+      1355
+    ],
+    "screen": [
+      [
+        486.13,
+        55.25
+      ],
+      [
+        2101.89,
+        74.15
+      ],
+      [
+        1672.1,
+        1275.05
+      ],
+      [
+        47.32,
+        1201.0
+      ]
+    ],
+    "artboard": [
+      1600,
+      1040
+    ],
+    "glass_radius": 20.9
+  },
+  "front": {
+    "img": "front.webp",
+    "png": "olivaw-tablet-v3-front.png",
+    "size": [
+      2186,
+      1468
+    ],
+    "screen": [
+      [
+        66.55,
+        66.81
+      ],
+      [
+        2119.45,
+        66.81
+      ],
+      [
+        2119.45,
+        1401.19
+      ],
+      [
+        66.55,
+        1401.19
+      ]
+    ],
+    "artboard": [
+      1600,
+      1040
+    ],
+    "glass_radius": 20.9
+  },
+  "_model": {
+    "variant": "a",
+    "name": "Clay",
+    "corner_mm": 8.5,
+    "bezel_mm": 6.0,
+    "body_mm": 5.5,
+    "glass_mm": [
+      229.99999999999997,
+      149.5
+    ]
+  }
+}
