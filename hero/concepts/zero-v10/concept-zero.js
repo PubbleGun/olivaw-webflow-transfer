@@ -834,8 +834,8 @@
           canvas: p.canvas.size, css: p.pose.css, m: p.pose.matrix };
       }),
       window.gsap ? Promise.resolve() : script(`${LIB}vendor/gsap/gsap.min.js`),
-      ctx.header === false ? Promise.resolve() : part('olv-nav', `${LIB}olv-nav.js`).then(() => part('olv-nav-2', `${LIB}olv-nav-2.js?r=1`)).then(() => part('olv-nav-3', `${LIB}olv-nav-3.js?r=1`)).then(() => part('olv-nav-4', `${LIB}olv-nav-4.js?r=1`)).then(() => part('olv-nav-5', `${LIB}olv-nav-5.js?r=1`)).then(() => part('olv-nav-6', `${LIB}olv-nav-6.js?r=1`)),
-      part('olv-logos', `${LIB}olv-logos.js`),
+      ctx.header === false ? Promise.resolve() : part('olv-nav', `${LIB}olv-nav.js`).then(() => part('olv-nav-2', `${LIB}olv-nav-2.js?r=1`)).then(() => part('olv-nav-3', `${LIB}olv-nav-3.js?r=1`)).then(() => part('olv-nav-4', `${LIB}olv-nav-4.js?r=1`)).then(() => part('olv-nav-5', `${LIB}olv-nav-5.js?r=1`)).then(() => part('olv-nav-6', `${LIB}olv-nav-6.js?r=3`)),
+      part('olv-logos', `${LIB}olv-logos.js?r=2`),
     ];
     if (uiScript) wait.push(script(uiScript).catch((e) => console.warn(e)));
     await Promise.all(wait);

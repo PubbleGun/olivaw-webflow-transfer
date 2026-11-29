@@ -32,7 +32,7 @@
 .i-hero__copy { position: absolute; left: calc(80 * var(--pu)); top: calc(calc(232.6 * var(--pu)) - (100svh - calc(980 * var(--pu))) / 2); width: calc(1010 * var(--pu)); display: grid; justify-items: start; }
 .i-hero__eyebrow { font-weight: 600; font-size: max(11px, calc(16 * var(--pu))); line-height: calc(32 * var(--pu)); letter-spacing: .06em; text-transform: uppercase; color: var(--green); }
 .i-hero__title { margin: calc(32 * var(--pu)) 0 0; font-weight: 400; font-size: calc(80 * var(--pu)); line-height: calc(88 * var(--pu)); letter-spacing: calc(-0.4 * var(--pu)); }
-.i-hero__text { margin-top: calc(32 * var(--pu)); max-width: calc(760 * var(--pu)); font-weight: 500; font-size: calc(24 * var(--pu)); line-height: calc(34 * var(--pu)); }
+.i-hero__text { margin-top: calc(32 * var(--pu)); max-width: calc(760 * var(--pu)); font-weight: 400; font-size: calc(24 * var(--pu)); line-height: calc(34 * var(--pu)); }
 .i-hero__cta { position: absolute; left: calc(80 * var(--pu)); top: calc(745.3 * var(--pu)); display: grid; justify-items: start; gap: calc(21 * var(--pu)); }
 .i-hero__ask { font-weight: 400; font-size: calc(20 * var(--pu)); line-height: calc(28 * var(--pu)); }
 .i-hero .btn--l { padding: calc(16 * var(--pu)) calc(16 * var(--pu)) calc(16 * var(--pu)) calc(32 * var(--pu)); font-weight: 700; }
@@ -114,13 +114,6 @@
   box-shadow: inset 0 0 0 max(1px, calc(1 * var(--pu))) rgba(7, 20, 38, .2); }
 .gl__card .p-link { grid-area: more; align-self: end; justify-self: end; margin-left: calc(16 * var(--pu)); }
 /* the dashed lines from the cards to the bar: the site's blue dashes, 3 wide, a ball at each end */
-.gl__base { position: relative; padding-top: calc(72 * var(--pu)); }
-.gl__stub { position: absolute; top: 0; height: calc(72 * var(--pu)); width: calc(3 * var(--pu)); translate: -50% 0;
-  background: repeating-linear-gradient(to bottom, var(--blue) 0 calc(8 * var(--pu)), transparent calc(8 * var(--pu)) calc(16 * var(--pu))); }
-.gl__stub::before, .gl__stub::after { content: ""; position: absolute; left: 50%; width: calc(12 * var(--pu)); height: calc(12 * var(--pu)); min-width: 8px; min-height: 8px; translate: -50% -50%; border-radius: 50%;
-  background: var(--olv-white); box-shadow: inset 0 0 0 max(2px, calc(3 * var(--pu))) var(--blue); }
-.gl__stub::before { top: 0; } .gl__stub::after { top: 100%; background: var(--blue); }
-.gl__stub:nth-child(1) { left: calc(288 * var(--pu)); } .gl__stub:nth-child(2) { left: calc(880 * var(--pu)); } .gl__stub:nth-child(3) { left: calc(1472 * var(--pu)); }
 .gl__hub { display: flex; align-items: center; gap: calc(32 * var(--pu)); height: calc(120 * var(--pu)); margin: 0; padding: 0 calc(48 * var(--pu)); border-radius: calc(24 * var(--pu)); color: var(--olv-white);
   background: radial-gradient(calc(900 * var(--pu)) calc(300 * var(--pu)) at 85% 0%, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 70%), var(--blue); box-shadow: 0 calc(24 * var(--pu)) calc(50 * var(--pu)) rgba(0, 108, 245, .25); }
 .gl__hub svg { width: auto; height: calc(40 * var(--pu)); min-height: 24px; flex: none; }
@@ -480,21 +473,6 @@
 
 /* ---- partners at a glance: two cards above the blue Olivaw bar (shifted right), two below it (to the right edge) */
 .gl__h span { display: inline; }
-.gl__row { display: grid; grid-template-columns: repeat(2, calc(576 * var(--pu))); gap: calc(16 * var(--pu)); margin: 0; padding: 0; list-style: none; }
-.gl__row--top { margin: calc(64 * var(--pu)) 0 0 calc(107 * var(--pu)); }
-.gl__row--bottom { justify-content: end; }
-.gl__card { min-height: calc(388 * var(--pu)); padding: calc(36 * var(--pu)) calc(40 * var(--pu)) calc(32 * var(--pu)); }
-.gl__title { margin-top: calc(40 * var(--pu)); }
-.gl__title .blue { display: block; }
-.gl__types { flex-direction: column; align-items: flex-start; margin-top: calc(32 * var(--pu)); }
-.gl .gl__hub { position: relative; margin: calc(72 * var(--pu)) 0 calc(76 * var(--pu)); padding: 0 calc(48 * var(--pu)); }
-.gl__hub .gl__stub { top: auto; }
-.gl__stub--up { bottom: 100%; height: calc(72 * var(--pu)); }
-.gl__stub--down { top: 100%; height: calc(76 * var(--pu)); }
-.gl__stub--up::after { top: 100%; } .gl__stub--up::before { top: 0; background: var(--olv-white); }
-.gl__stub--down::before { top: 0; background: var(--blue); } .gl__stub--down::after { top: 100%; background: var(--olv-white); }
-.gl__stub:nth-child(1) { left: calc(395 * var(--pu)); } .gl__stub:nth-child(2) { left: calc(987 * var(--pu)); }
-.gl__stub:nth-child(4) { left: calc(880 * var(--pu)); } .gl__stub:nth-child(5) { left: calc(1472 * var(--pu)); }
 
 /* ---- distribute & earn: "What partners get" inside the closing card (Pavel: half empty on its own; no ticks) */
 .eb { display: grid; grid-template-columns: minmax(0, 1fr) calc(820 * var(--pu)); gap: calc(64 * var(--pu)); align-items: start; margin-top: calc(120 * var(--pu)); padding: calc(64 * var(--pu)) calc(64 * var(--pu)) calc(56 * var(--pu)); border-radius: calc(32 * var(--pu)); color: var(--olv-white);
@@ -512,19 +490,12 @@
   .p-hero__eco { left: auto; top: auto; }
   .eco__label, .eco__kind { font-size: 20px; }
   .eco__say { font-size: 18px; }
-  .gl__row, .gl__row--top, .gl__row--bottom { grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 20px 0 0; }
-  .gl .gl__hub { margin: 20px 0 8px; }
-  .gl__hub .gl__stub { display: none; }
-  .gl__card { min-height: 0; padding: 22px; }
-  .gl__title { margin-top: 18px; }
   .eb { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 56px; padding: 28px 22px; border-radius: 22px; }
   .eb__title { font-size: 28px; line-height: 34px; }
   .eb__btns { padding-top: 22px; }
   .eb__list { grid-template-columns: minmax(0, 1fr); }
   .eb__list li { padding: 12px 0; font-size: 17px; line-height: 24px; }
 }
-.gl__hub .gl__stub--up { top: auto; bottom: 100%; }
-.gl__hub .gl__stub--down { top: 100%; bottom: auto; }
 .eco__o path { fill: #EDF4FF; stroke: rgba(255, 255, 255, .2); stroke-width: .5; }
 
 /* ================================================================ build 5 (28 Nov 2026, Pavel): the hero's text clear of the drawing */
@@ -536,3 +507,164 @@
   .p-hero__sub { max-width: none; }
   .p-hero .i-hero__text { margin-top: 16px; max-width: none; font-size: 16px; line-height: 24px; }
 }
+/* 28 Nov, 19:18 (Pavel): a title and its grey text: the text starts at the middle of the screen (960 of the frame) and its top is level with the title's top */
+.pp__lead { left: calc(880 * var(--pu)); top: calc(40 * var(--pu)); }
+.tp__lead { left: calc(880 * var(--pu)); top: calc(40 * var(--pu)); }
+@media (max-width: 1023.98px), (orientation: portrait) { .pp__lead, .tp__lead { left: auto; top: auto; } }
+/* 28 Nov: the grey text starts in the middle of the screen; at 96 the first line ran into it, so the titles of these two heads take the 80 of the technology partners' title */
+@media (min-width: 1024px) and (orientation: landscape) { .pp__title { font-size: calc(80 * var(--pu)); line-height: calc(88 * var(--pu)); letter-spacing: calc(-0.8 * var(--pu)); } }
+/* 28 Nov, evening (site check): on narrow screens the hub of "Partners at a glance" keeps its padding (the wordmark was cut) */
+
+/* ================================================================ 29 Nov 2026 (Pavel, Figma 1833:23340): the new Partners page */
+
+/* ---- the hero: three lines, a short text in four lines, the button; the drawing is the frame's group (1000 x 702, at 765 / 89 of the hero frame) */
+.i-hero__copy { top: calc(calc(231 * var(--pu)) - (100svh - calc(980 * var(--pu))) / 2); width: calc(700 * var(--pu)); }
+.i-hero__title { margin-top: calc(28 * var(--pu)); font-family: inherit; font-weight: 300; font-size: calc(48 * var(--pu)); line-height: calc(56 * var(--pu)); letter-spacing: 0; }   /* the frame's title is Roboto Light 48 / 56 (its width measured: 406 for "More opportunities.") */
+.p-hero .i-hero__eyebrow { letter-spacing: .086em; }
+.p-hero .i-hero__text { margin-top: calc(48 * var(--pu)); max-width: none; font-size: calc(24 * var(--pu)); line-height: calc(34 * var(--pu)); white-space: nowrap; }
+.p-hero__eco { left: calc(765 * var(--pu)); top: calc(89 * var(--pu)); width: calc(1000 * var(--pu)); height: calc(702 * var(--pu)); }
+.eco__spin { transform-origin: 488px 320px; animation-duration: 200s; }
+.eco__orbit { stroke: rgba(255, 255, 255, .55); stroke-width: 1.2; stroke-dasharray: 1.5 7; }
+.eco__line { stroke: rgba(255, 255, 255, .85); stroke-width: 1.6; stroke-dasharray: 1.5 7; }
+.eco__sig { fill: #fff; filter: none; }
+.eco__ring { stroke: rgba(255, 255, 255, .95); stroke-width: 1.5; }
+.eco__disc { fill: rgba(255, 255, 255, .1); stroke: rgba(255, 255, 255, .85); stroke-width: 1.5; }
+.eco__ic { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.eco__ic--fill > path:first-child { fill: #fff; }
+.eco__ico { stroke-width: 1.2; }
+.eco__label { fill: #fff; font-weight: 600; font-style: normal; font-size: 18px; letter-spacing: 0; }
+.eco__kind { fill: #fff; font-weight: 400; font-style: italic; font-size: 18px; }
+.eco__core-ring { stroke: rgba(255, 255, 255, .4); stroke-width: 1.2; stroke-dasharray: 1.5 6; }
+.eco__o { transform-origin: 488px 320px; filter: none; animation-duration: 90s; }
+.eco__o path { fill: rgba(255, 255, 255, .31); stroke: none; }
+.eco__cust { fill: var(--blue); }
+.eco__cust-t { fill: #fff; font-weight: 600; font-size: 16px; }
+.eco__say { fill: #fff; font-weight: 400; font-size: 16px; letter-spacing: .5px; }
+
+/* ---- partners at a glance: the head, four cards in two rows (offset to the right, 456 of the frame), one blue pill between the rows (160 to 1760) joined to the cards by dotted links */
+.gl { margin-top: calc(63 * var(--pu)); padding: 0 calc(80 * var(--pu)); }
+.gl .sh__title { margin: 0; }
+.gl__map { position: relative; display: grid; grid-template-columns: repeat(2, calc(576 * var(--pu))); grid-template-rows: calc(388 * var(--pu)) calc(73 * var(--pu)) calc(114 * var(--pu)) calc(79 * var(--pu)) calc(388 * var(--pu)); column-gap: calc(16 * var(--pu)); justify-content: start; margin: calc(63 * var(--pu)) 0 0 calc(376 * var(--pu)); }
+.gl__item { display: block; min-width: 0; }
+.gl__item--a { grid-area: 1 / 1; } .gl__item--b { grid-area: 1 / 2; } .gl__item--c { grid-area: 5 / 1; } .gl__item--d { grid-area: 5 / 2; }
+.gl__card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto auto 1fr auto; grid-template-areas: "ico kind" "title title" "text text" "types types" "more more";
+  height: 100%; min-height: 0; padding: calc(30 * var(--pu)) calc(44 * var(--pu)) calc(8 * var(--pu)) calc(40 * var(--pu)); border-radius: calc(32 * var(--pu)); background: rgba(255, 255, 255, .7); }
+.gl__card .p-ico { grid-area: ico; }
+.gl__kind { grid-area: kind; margin: calc(8 * var(--pu)) 0 0; align-self: start; text-align: right; }
+.gl__title { grid-area: title; margin: calc(23 * var(--pu)) 0 0; font-size: calc(40 * var(--pu)); line-height: calc(48 * var(--pu)); letter-spacing: calc(-0.4 * var(--pu)); }
+.gl__title .blue { display: inline; }
+.gl__text { grid-area: text; margin-top: calc(14 * var(--pu)); max-width: calc(480 * var(--pu)); font-weight: 400; font-size: calc(20 * var(--pu)); line-height: calc(28 * var(--pu)); color: var(--grey); }
+.gl__item--a .gl__text, .gl__item--b .gl__text { margin-top: calc(36 * var(--pu)); }
+.gl__types { grid-area: types; align-self: end; flex-direction: column; align-items: flex-start; gap: calc(4 * var(--pu)); max-width: none; margin: 0; padding: 0; list-style: none; display: flex; }
+.gl__types li { height: calc(28 * var(--pu)); min-height: 22px; padding: 0 calc(12 * var(--pu)); font-weight: 400; font-size: max(11px, calc(16 * var(--pu))); box-shadow: inset 0 0 0 max(1px, calc(1 * var(--pu))) rgba(7, 20, 38, .3); }
+.gl__types li.gl__more { height: calc(22 * var(--pu)); min-height: 0; padding: 0; font-size: calc(16 * var(--pu)); line-height: calc(12 * var(--pu)); align-items: flex-start; box-shadow: none; }
+.gl__card .p-link { position: absolute; right: calc(44 * var(--pu)); bottom: calc(34 * var(--pu)); grid-area: auto; margin: 0; font-size: calc(18 * var(--pu)); }
+.gl__stub { position: absolute; width: calc(3 * var(--pu)); height: calc(73 * var(--pu)); translate: -50% 0; top: calc(388 * var(--pu)); background: repeating-linear-gradient(to bottom, var(--blue) 0 calc(6 * var(--pu)), transparent calc(6 * var(--pu)) calc(12 * var(--pu))); }
+.gl__stub--down { top: calc(575 * var(--pu)); height: calc(79 * var(--pu)); }
+.gl__stub--l { left: calc(288 * var(--pu)); } .gl__stub--r { left: calc(880 * var(--pu)); }
+.gl__stub::before, .gl__stub::after { content: ""; position: absolute; left: 50%; width: calc(12 * var(--pu)); height: calc(12 * var(--pu)); min-width: 8px; min-height: 8px; translate: -50% -50%; border-radius: 50%; box-sizing: border-box; }
+.gl__stub--up::before, .gl__stub--down::after { top: 0; background: var(--surface); box-shadow: inset 0 0 0 max(2px, calc(2.5 * var(--pu))) var(--blue); }
+.gl__stub--up::after, .gl__stub--down::before { top: 100%; background: var(--blue); }
+.gl__stub--down::before { top: 0; } .gl__stub--down::after { top: 100%; }
+.gl__hub { position: absolute; z-index: 1; top: calc(461 * var(--pu)); left: calc(-296 * var(--pu)); width: calc(1600 * var(--pu)); height: calc(114 * var(--pu)); display: block; margin: 0; padding: 0; border-radius: 999px; color: var(--olv-white); font-size: calc(24 * var(--pu));
+  background: radial-gradient(calc(900 * var(--pu)) calc(260 * var(--pu)) at 80% 0%, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 70%), var(--blue); box-shadow: 0 calc(28 * var(--pu)) calc(48 * var(--pu)) rgba(0, 108, 245, .28); }
+.gl__hub svg { position: absolute; left: calc(48 * var(--pu)); top: 50%; translate: 0 -50%; width: auto; height: calc(40 * var(--pu)); min-height: 24px; }
+.gl__hub span { position: absolute; left: calc(880 * var(--pu)); top: 50%; translate: -50% -50%; padding: 0; box-shadow: none; white-space: nowrap; font-weight: 500; font-size: calc(24 * var(--pu)); line-height: calc(32 * var(--pu)); }
+
+/* ---- without / with Olivaw: two glass cards, 872 x 720 each; the picture is drawn on a plane of the card's size */
+.cmp { display: grid; grid-template-columns: repeat(2, calc(872 * var(--pu))); gap: calc(16 * var(--pu)); margin: calc(88 * var(--pu)) calc(80 * var(--pu)) 0; }
+.cmp__card { position: relative; height: calc(720 * var(--pu)); border-radius: calc(32 * var(--pu)); overflow: hidden; background: rgba(255, 255, 255, .7); box-shadow: inset 0 0 0 max(1px, calc(1 * var(--pu))) var(--olv-white); color: var(--navy); }
+.cmp__title { position: absolute; left: calc(48 * var(--pu)); top: calc(44 * var(--pu)); margin: 0; font-weight: 400; font-size: calc(40 * var(--pu)); line-height: calc(48 * var(--pu)); letter-spacing: calc(-0.4 * var(--pu)); }
+.cmp__text { position: absolute; left: calc(48 * var(--pu)); top: calc(613 * var(--pu)); margin: 0; font-weight: 400; font-size: calc(20 * var(--pu)); line-height: calc(28 * var(--pu)); color: #263C54; }
+.cmp__fig, .cmp__plane { position: absolute; inset: 0; }
+.cmp__lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cmp__lines line { stroke: #B8C0CB; stroke-width: 1.2; stroke-dasharray: 5 5; }
+.cmp__lines--blue line { stroke: var(--blue); stroke-width: 1.6; stroke-dasharray: 6 6; }
+.cmp__lines circle { fill: var(--blue); } .cmp__lines .is-end { fill: #FAFBFC; stroke: var(--blue); stroke-width: 1.6; }
+.cm__tile { position: absolute; left: calc(var(--x) * var(--pu)); width: calc(96 * var(--pu)); height: calc(96 * var(--pu)); box-sizing: border-box; display: grid; place-items: center; border-radius: calc(24 * var(--pu)); }
+.cm__tile--robot { top: calc(150 * var(--pu)); background: #E1ECFA; box-shadow: inset 0 0 0 max(1px, calc(1 * var(--pu))) #8BBBF8; color: var(--blue); }
+.cm__tile--house { top: calc(461 * var(--pu)); background: #E2E7EE; box-shadow: inset 0 0 0 max(1px, calc(1 * var(--pu))) #B1BBC8; color: #46556A; }
+.cm__ic { grid-area: 1 / 1; width: calc(48 * var(--pu)); height: calc(48 * var(--pu)); }
+.cm__ic--robot { width: calc(38 * var(--pu)); height: calc(46 * var(--pu)); fill: none; stroke: var(--blue); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.cm__ic--robot > path:first-child { fill: var(--blue); }
+.cmp__pill { position: absolute; left: 50%; top: calc(326 * var(--pu)); translate: -50% 0; margin: 0; padding: 0 calc(56 * var(--pu)); height: calc(53 * var(--pu)); display: flex; align-items: center; white-space: nowrap; border-radius: 999px; background: #E4E9F0; font-weight: 400; font-size: calc(20 * var(--pu)); color: #3A4A60; }
+.cmp__hub { position: absolute; left: calc(86 * var(--pu)); top: calc(310 * var(--pu)); width: calc(700 * var(--pu)); height: calc(87 * var(--pu)); margin: 0; display: grid; place-items: center; border-radius: 999px; color: var(--olv-white);
+  background: radial-gradient(calc(500 * var(--pu)) calc(120 * var(--pu)) at 80% 0%, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0) 70%), var(--blue); box-shadow: 0 calc(24 * var(--pu)) calc(44 * var(--pu)) rgba(0, 108, 245, .3); }
+.cmp__hub svg { display: block; width: auto; height: calc(40 * var(--pu)); min-height: 22px; }
+
+/* ---- robot makers: the van picture, "Become a partner" at the foot of the glass panel */
+.pp#robot-makers { margin-top: calc(126 * var(--pu)); }
+.mk__img { object-position: 50% 50%; }
+.mk__panel { justify-content: space-between; padding: calc(60 * var(--pu)) calc(56 * var(--pu)) calc(47 * var(--pu)) calc(47 * var(--pu)); }
+.mk__cta { margin: 0; }
+
+/* ---- channel partners: the carousel of the robots (Robo Assets 02) on one floor, the blue wordmark */
+.fl__view { position: absolute; left: calc(500 * var(--pu)); right: 0; top: 0; bottom: 0; overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent); }
+.fl__belt { position: absolute; left: 0; bottom: calc(128 * var(--pu)); display: flex; align-items: flex-end; width: max-content; margin: 0; padding: 0; list-style: none; animation: fl-belt 170s linear infinite; will-change: transform; }
+@keyframes fl-belt { to { transform: translateX(-50%); } }
+.fl__bot { position: relative; flex: none; width: calc(var(--w) * var(--pu)); height: calc(var(--h) * var(--pu)); margin-right: calc(72 * var(--pu)); }
+.fl__bot::after { content: ""; position: absolute; left: 6%; right: 6%; bottom: calc(-8 * var(--pu)); height: calc(22 * var(--pu)); z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(7, 20, 38, .22), rgba(7, 20, 38, 0)); }
+.fl__bot img { display: block; width: 100%; height: 100%; max-width: none; }
+.fl.is-still .fl__belt { animation-play-state: paused; }
+.fl__note { z-index: 2; } .fl__brand { z-index: 2; }
+.fl__brand .accent { fill: var(--blue); }
+@media (prefers-reduced-motion: reduce) { .fl__belt { animation: none; } }
+
+@media (max-width: 1023.98px), (orientation: portrait) {
+  /* the hero */
+  .i-hero__copy { width: auto; }
+  .i-hero__title { margin-top: 16px; font-size: 36px; line-height: 42px; letter-spacing: 0; }
+  .p-hero .i-hero__text { margin-top: 20px; font-size: 18px; line-height: 26px; white-space: normal; }
+  .p-hero__eco { left: auto; top: auto; width: min(560px, 100%); height: auto; aspect-ratio: 1000 / 702; margin: 28px auto -8px; }
+  .eco__label, .eco__kind { font-size: 23px; }
+  .eco__cust-t { font-size: 20px; }
+  .eco__say { font-size: 19px; }
+  /* at a glance */
+  .gl { margin-top: 48px; padding: 0 24px; }
+  .gl__map { display: flex; flex-direction: column; gap: 12px; margin: 24px 0 0; }
+  .gl__item { grid-area: auto; }
+  .gl__item--a .gl__text, .gl__item--b .gl__text { margin-top: 14px; }
+  .gl__card { min-height: 0; padding: 22px 22px 24px; border-radius: 22px; }
+  .gl__title { margin-top: 24px; font-size: 28px; line-height: 34px; }
+  .gl__text { font-size: 16px; line-height: 24px; }
+  .gl__types { margin-top: 20px; }
+  .gl__types li { height: 28px; font-size: 14px; }
+  .gl__card .p-link { position: static; justify-self: start; margin: 16px 0 0; font-size: 16px; }
+  .gl__stub { display: none; }
+  .gl__hub { position: relative; top: auto; left: auto; width: auto; height: auto; order: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 22px; border-radius: 28px; font-size: 16px; }
+  .gl__hub svg { position: static; translate: none; height: 28px; }
+  .gl__hub span { position: static; translate: none; white-space: normal; font-size: 16px; line-height: 22px; }
+  .gl__item--a { order: 0; } .gl__item--b { order: 1; } .gl__item--c { order: 3; } .gl__item--d { order: 4; }
+  /* without / with Olivaw */
+  .cmp { grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 48px 24px 0; }
+  .cmp__card { --pu: calc(100cqw / 872); container-type: inline-size; height: auto; border-radius: 22px; display: flex; flex-direction: column; padding: 24px 0 24px; }
+  .cmp__title { position: static; margin: 0 22px; font-size: 26px; line-height: 32px; }
+  .cmp__text { position: static; margin: 16px 22px 0; font-size: 16px; line-height: 24px; }
+  .cmp__fig { position: relative; inset: auto; height: calc(420 * var(--pu)); margin-top: 8px; overflow: hidden; }
+  .cmp__plane { inset: auto; left: 0; top: 0; width: 100%; height: calc(720 * var(--pu)); translate: 0 calc(-130 * var(--pu)); }
+  .cmp__pill, .cmp__hub { font-size: max(11px, calc(20 * var(--pu))); }
+  /* robot makers, the carousel */
+  .pp#robot-makers { margin-top: 96px; }
+  .mk__panel { padding: 24px 20px; }
+  .mk__cta { margin-top: 24px; }
+  .fl__view { left: 0; }
+  .fl__belt { bottom: 40px; animation-duration: 120s; }
+  .fl__bot { width: calc(var(--w) * .3px); height: calc(var(--h) * .3px); margin-right: 28px; }
+  .fl__bot::after { bottom: -4px; height: 12px; }
+  .fl { height: 380px; }
+  .fl__note { font-size: 26px; line-height: 31px; max-width: 260px; }
+  .fl__brand { display: none; }
+}
+
+/* 29 Nov, later (Pavel): "Without / With Olivaw": more air above the block, round tiles (robots blue, buildings green as the icons of the cards),
+   smooth dashed curves between the tiles, and the dashes of "With" flow down while the block is in the window */
+.cmp { margin-top: calc(160 * var(--pu)); }
+.cm__tile { border-radius: 50%; }
+.cm__tile--house { background: var(--green); box-shadow: none; color: var(--navy); }
+.cmp__lines path, .cmp__lines line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.cmp__lines path { stroke: #B8C0CB; stroke-width: 1.4; stroke-dasharray: 6 7; }
+.cmp__lines--blue line { stroke-dasharray: 6 7; animation: cmp-flow 1.3s linear infinite; }
+@keyframes cmp-flow { to { stroke-dashoffset: -13; } }
+.cmp.is-still .cmp__lines--blue line { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .cmp__lines--blue line { animation: none; } }
+@media (max-width: 1023.98px), (orientation: portrait) { .cmp { margin-top: 64px; } .cmp__fig { height: calc(440 * var(--pu)); } }

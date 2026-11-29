@@ -39,16 +39,27 @@
    · the Product panel's AI Operator and O.ops lead to the O.product page (#o-ai, #o-ops), where those parts now live;
    · the Integrations panel leads to the parts of the Integrations page (#lifts, #doors-gates, #access-control, #alarms,
      #building-systems); its old addresses are short pages that open them;
-   · NEWEST: the new builds of every page and the Integrations page. */
+   · NEWEST: the new builds of every page and the Integrations page.
+
+   28 Nov, evening (Pavel, 19:18): "Book a demo" opens a short form as a popup on every page: this script adds
+   hero/lib/olv-demo.js once (the published builds of every page load this script, so they get it too). */
+(() => {
+  const me = document.currentScript;
+  if (!me || window.OlvDemo || document.querySelector('script[data-olv-demo]')) return;
+  const s = document.createElement('script');
+  s.src = new URL('olv-demo.js?r=2', me.src).href;
+  s.setAttribute('data-olv-demo', '');
+  (document.head || document.documentElement).appendChild(s);
+})();
 (() => {
   /* 26 Nov 2026 (Pavel): every entry of the header leads somewhere. Pages that have no design yet are placeholders
      ("No design yet"); the addresses are from the root of the site, which the function finds from the addresses a page
      gives (links.root, or the folder above home/, product/ or industries/). A page can also give `root` itself. */
   const MORE = {
-    product: { 'AI Operator': 'o-product/#o-ai', 'O.cloud': 'o-product/#o-cloud', 'O.box': 'o-product/#o-box', 'O.ops': 'o-product/#o-ops' },
+    product: { 'AI Operator': 'o-product/#o-ai', 'O.cloud': 'o-product/#o-cloud', 'O.box': 'o-product/#o-box', 'O.ops': 'o-product/#o-ops', 'O.ai': 'o-product/#o-ai', 'O.sim': 'o-product/#o-sim' },
     solutions: { Cleaning: 'industries/#cleaning', Delivery: 'industries/#delivery', 'Inspection & security': 'industries/#inspection-security', Humanoids: 'industries/#humanoids' },
     partners: { 'Robot manufacturers': 'partners/#robot-makers', 'Integrators & distributors': 'partners/#channel-partners',
-      'Technology partners': 'partners/#technology-partners', 'Partner program': 'partners/partner-program/', 'Supported robots': 'partners/supported-robots/' },
+      'Technology partners': 'partners/#technology-partners', 'Without and with Olivaw': 'partners/#with-olivaw', 'How partnering works': 'partners/#oem-onboarding', 'Distribute & earn': 'partners/#distribute-and-earn' },
     integrations: { Lifts: 'integrations/#lifts', 'Doors & gates': 'integrations/#doors-gates', 'Access control': 'integrations/#access-control',
       Alarms: 'integrations/#alarms', 'Building systems': 'integrations/#building-systems' },
     resources: { Insights: 'resources/insights/', 'Case studies': 'resources/case-studies/', 'Whitepapers & reports': 'resources/whitepapers-reports/',
@@ -57,7 +68,7 @@
     company: { 'About us': 'company/#about-us', Team: 'company/#team', Careers: 'company/careers/', 'Security & Trust': 'company/security-trust/', Contact: 'contact/' },
   };
   const BAR = { partners: 'partners/', integrations: 'integrations/', company: 'technology/', resources: 'resources/' };
-  const PROMO = { product: 'contact/', solutions: 'product/#fleet-roi', partners: 'contact/', integrations: 'integrations/', resources: 'developers/' };
+  const PROMO = { product: 'contact/', solutions: 'product/#fleet-roi', partners: 'contact/partners/', integrations: 'integrations/', resources: 'developers/' };
   // the newest build of each page that has builds; keep in step with home/builds.js, product/builds.js and
   // industries/builds.js, company/builds.js, partners/builds.js, o-product/builds.js and integrations/builds.js (source/pages/checks/crawl.py checks it)
   const NEWEST = { home: 'home/v14/', product: 'product/v11/', industries: 'industries/v9/', company: 'company/v3/', partners: 'partners/v5/', 'o-product': 'o-product/v3/', integrations: 'integrations/v1/' };   // 28 Nov: the working version of every page, the Integrations page

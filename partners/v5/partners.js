@@ -107,8 +107,17 @@
       if (e.target === hero && eco && eco.pauseAnimations) { if (off) eco.pauseAnimations(); else eco.unpauseAnimations(); }
     })).observe(hero);
     if (tp) new IntersectionObserver((es) => es.forEach((e) => still(tp, !e.isIntersecting))).observe(tp);
+    const cmpEl = $('.cmp');                       // 29 Nov: the flowing dashes of "With Olivaw" run only in the window
+    if (cmpEl) new IntersectionObserver((es) => es.forEach((e) => still(cmpEl, !e.isIntersecting || reduced()))).observe(cmpEl);
   }
   if (eco && eco.pauseAnimations && reduced()) eco.pauseAnimations();
+
+  /* ---------- the carousel of robots (channel partners): moves only while it is in the window; its pictures are fetched shortly before ---------- */
+  const fleet = $('.fl');
+  if (fleet && 'IntersectionObserver' in window) {
+    new IntersectionObserver((es) => es.forEach((e) => still(fleet, !e.isIntersecting || reduced()))).observe(fleet);
+    new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { $$('img', fleet).forEach((i) => { i.loading = 'eager'; }); o.disconnect(); } }, { rootMargin: '2400px 0px' }).observe(fleet);
+  }
 
   /* ---------- four ways: one option open at a time ---------- */
   const ways = $$('[data-way]');
@@ -163,7 +172,7 @@
     const h = $('[data-block="hero"]');
     if (h) {
       const tl = gsap.timeline();
-      rise(tl, $$('.i-hero__eyebrow, .i-hero__title, .p-hero__sub, .i-hero__text', h), 0.1, { y: 28 * u, stagger: 0.1, duration: 0.9, ease: 'power3.out' });
+      rise(tl, $$('.i-hero__eyebrow, .i-hero__title, .i-hero__text', h), 0.1, { y: 28 * u, stagger: 0.1, duration: 0.9, ease: 'power3.out' });
       rise(tl, $('.i-hero__cta .btn', h), 0.55, { y: 16 * u });
       tl.fromTo($('.eco__core', h), { opacity: 0, scale: 0.8, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 1.1, ease: 'power3.out' }, 0.2)
         .fromTo($$('.eco__node', h), { opacity: 0 }, { opacity: 1, duration: 0.7, stagger: 0.18 }, 0.55)
@@ -172,8 +181,14 @@
     }
     reveal($('[data-block="glance"]'), 'top 75%', (tl, el) => {
       rise(tl, $('.sh', el), 0, { y: 16 * u });
-      tl.fromTo($$('.gl__card', el), { opacity: 0, y: 40 * u }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.12 }, 0.1);
-      tl.fromTo($('.gl__hub', el), { opacity: 0, y: 20 * u }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0.35);   // build 4: the bar between the two rows
+      tl.fromTo($$('.gl__item--a, .gl__item--b', el), { opacity: 0, y: 40 * u }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.12 }, 0.1);
+      tl.fromTo($('.gl__hub', el), { opacity: 0, y: 20 * u }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0.35);   // the pill between the two rows
+      tl.fromTo($$('.gl__stub', el), { opacity: 0 }, { opacity: 1, duration: 0.6, stagger: 0.08 }, 0.6);
+      tl.fromTo($$('.gl__item--c, .gl__item--d', el), { opacity: 0, y: 40 * u }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.12 }, 0.7);
+    });
+    reveal($('[data-block="cmp"]'), 'top 80%', (tl, el) => {      // 29 Nov: without / with Olivaw
+      tl.fromTo($$('.cmp__card', el), { opacity: 0, y: 40 * u }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.14 }, 0);
+      tl.fromTo($('.cmp__card--with .cmp__hub', el), { opacity: 0, scaleX: 0.9, transformOrigin: '50% 50%' }, { opacity: 1, scaleX: 1, duration: 0.8, ease: 'power3.out' }, 0.5);
     });
     $$('.pp').forEach((el) => reveal(el, 'top 75%', (tl) => {
       rise(tl, $('.eyebrow', el), 0, { y: 10 * u });
@@ -183,7 +198,7 @@
       if (pic) tl.fromTo(pic, { opacity: 0, y: 48 * u }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out' }, 0.35);
       rise(tl, $$('.mk__panel, .fl__note, .fl__brand', el), 0.6, { y: 18 * u });
       rise(tl, $$('.mk__feat', el), 0.8, { y: 14 * u, stagger: 0.1 });
-      rise(tl, $$('.fl__robot', el), 0.7, { y: 24 * u, stagger: 0.12 });
+      rise(tl, $$('.fl__view', el), 0.7, { y: 24 * u, stagger: 0.12 });
     }));
     reveal($('.bcs'), 'top 90%', (tl, el) => rise(tl, $$('.bc', el), 0, { y: 18 * u, stagger: 0.1 }));
     reveal($('[data-block="ways"]'), 'top 75%', (tl, el) => {

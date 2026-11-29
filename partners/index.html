@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olivaw — the Partners page in the making</title>
+<meta name="robots" content="noindex">
+<script src="builds.js?r=1"></script>
+<script>
+  /* The Partners page is kept in numbered builds (builds.js). This address opens the newest one; ?v=N opens build N. */
+  (() => {
+    const list = window.OLV_PARTNERS || [], q = new URLSearchParams(location.search), want = Number(q.get('v'));
+    const build = list.find((b) => b.v === want) || list[0];
+    if (!build) return;
+    q.delete('v');
+    const rest = q.toString();
+    const clean = location.protocol !== 'file:';   // 26 Nov: folders are served as pages on any host (a domain too); only file:// needs index.html
+    location.replace(`v${build.v}/${clean ? '' : 'index.html'}${rest ? `?${rest}` : ''}${location.hash}`);
+  })();
+</script>
+</head>
+<body>
+<p><a href="v1/">Open the Partners page</a></p>
+</body>
+</html>

@@ -276,7 +276,7 @@
 .c-word { position: absolute; left: 50%; top: calc(236 * var(--pu)); width: calc(1168 * var(--pu)); margin: 0; translate: -50% 0; color: var(--olv-white); filter: drop-shadow(0 calc(30 * var(--pu)) calc(60 * var(--pu)) rgba(7, 20, 38, .16)); }
 .c-word__svg { display: block; width: 100%; height: auto; }
 .c-word__svg * { fill: var(--olv-white); }
-.c-word__line { position: absolute; left: 50%; top: calc(679 * var(--pu)); width: calc(440 * var(--pu)); margin: 0; translate: -50% 0; text-align: center; font-weight: 500; font-size: calc(24 * var(--pu)); line-height: calc(34 * var(--pu)); }
+.c-word__line { position: absolute; left: 50%; top: calc(679 * var(--pu)); width: calc(440 * var(--pu)); margin: 0; translate: -50% 0; text-align: center; font-weight: 400; font-size: calc(24 * var(--pu)); line-height: calc(34 * var(--pu)); }
 
 /* ---- about us: the note on the name in a row at its foot */
 .c-intro__statement { width: calc(891 * var(--pu)); }
@@ -387,3 +387,11 @@
   .c-close { margin-top: 64px; }
   .c-close .c-end { height: 140px; }
 }
+/* 28 Nov, 19:18 (Pavel's Figma 1748:5435): the buttons of "Join the team" sit under the text, at the left */
+.jt { grid-template-columns: minmax(0, 1fr); align-items: start; padding: calc(68 * var(--pu)) calc(80 * var(--pu)) calc(52 * var(--pu)); }
+.jt__btns { margin-top: calc(78 * var(--pu)); }
+@media (max-width: 1023.98px), (orientation: portrait) { .jt { padding: 40px 24px; } .jt__btns { margin-top: 28px; flex-wrap: wrap; } }
+/* 28 Nov, 19:18 (Pavel): a title and its grey text: the text starts at the middle of the screen (960 of the frame) and its top is level with the title's top */
+@media (min-width: 1024px) and (orientation: landscape) { .iv__top { grid-template-columns: calc(880 * var(--pu)) minmax(0, calc(555 * var(--pu))); } }
+/* 28 Nov, evening (site check): on narrow screens the intro statement and the investors fit the screen (two rules of build 2 for the 1920 frame reached them) */
+@media (max-width: 1023.98px), (orientation: portrait) { .c-intro__statement { width: auto; } .iv--2 { grid-template-columns: minmax(0, 1fr); } }

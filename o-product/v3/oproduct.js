@@ -286,9 +286,10 @@
       offs.push(() => { loop.pause(0); all().forEach((e) => e && e.classList.remove('is-hit')); gsap.set([dotA, dotW, dotG, ...rs, ...cs], { opacity: 0 }); });
     }
     $$('.pm').forEach((el) => reveal(el, 'top 74%', (tl) => {
-      tl.fromTo($('.pm__card', el), { opacity: 0, y: 48 * u }, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out' }, 0);
+      const card = $('.pm__card', el), vis = $('.pm__vis', el);     // 28 Nov: the O.cloud part has neither card nor picture box (GSAP warned of a missing target)
+      if (card) tl.fromTo(card, { opacity: 0, y: 48 * u }, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out' }, 0);
       rise(tl, $$('.pm__brand > *, .pm__title span, .pm__lead, .pm__cta', el), 0.25, { y: 20 * u, stagger: 0.08 });
-      tl.fromTo($('.pm__vis', el), { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 1, ease: 'power3.out' }, 0.3);
+      if (vis) tl.fromTo(vis, { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 1, ease: 'power3.out' }, 0.3);
       rise(tl, $$('.vnode, .vchip, .vb__hub, .vc__cloud3, .cn, .vs__title', el), 0.6, { y: 18 * u, stagger: 0.08 });
       rise(tl, $$('.pm__col', el), 0.7, { y: 18 * u, stagger: 0.1 });
     }));

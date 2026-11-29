@@ -1,4 +1,4 @@
-/* Written by source/home/tools/css.py from source/home/v13/home.src.css: change the source, not this file.
+/* Written by source/home/tools/css.py from source/home/v14/home.src.css: change the source, not this file.
    A size like calc(96 * var(--pu)) is 96 px of the 1920 px Figma frame. */
 /* Olivaw homepage, build 13 (26 Nov 2026, Pavel's notes of 15:44): build 12 with softer page changes (the page cross-fades
    into the next instead of a white screen) and the header of the legal pages on the grid. See home/v13/NOTES.md.
@@ -1286,3 +1286,15 @@ a.rail__btn { text-decoration: none; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
 html { background: var(--olv-light-surface, #EEF2F6); }
+/* 28 Nov, evening (site check): on narrow screens each problem reads figure, title, text: the figure sat under the text,
+   right above the icon of the next one, and read as its headline */
+@media (max-width: 1023.98px), (orientation: portrait) {
+  .stats { gap: 48px; }
+  .stat .icobox { order: 0; }
+  .stat__value { order: 1; padding-top: 20px; }
+  .stat__title { order: 2; margin-top: 12px; }
+  .stat__text { order: 3; }
+}
+
+/* 29 Nov (Pavel): the hero's description is Regular, not Medium (the title stays as it is) */
+.cz .cz__lead { font-weight: 400; }

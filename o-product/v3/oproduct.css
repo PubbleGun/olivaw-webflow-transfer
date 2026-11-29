@@ -707,3 +707,34 @@
 @media (prefers-reduced-motion: reduce) { .cf__halo, .vc__spark { animation: none; } }
 /* O.sim: the picture inside the card as it is (darker, the source image), not lightened */
 .sim--3 .sim__art { mix-blend-mode: normal; opacity: 1; }
+
+/* ================================================================ 28 Nov, 19:18 (Pavel): in place */
+/* the workflow's blue tile: the Olivaw logo and "AI Operator" under it, as in his Figma */
+.fnode--ai { flex-direction: column; align-items: center; justify-content: center; gap: calc(10 * var(--pu)); text-align: center; }
+.fnode--ai .fnode__txt { text-align: center; }
+.fnode--ai h3 { font-weight: 300; }
+/* the phases: what the two bars measure (the share of the work), with the shares written out */
+.tl__who { margin: 0 0 calc(2 * var(--pu)); font-weight: 600; font-size: max(10px, calc(12 * var(--pu))); line-height: calc(16 * var(--pu)); letter-spacing: .08em; text-transform: uppercase; color: var(--grey); }
+.tl__col--run .tl__who { color: rgba(255, 255, 255, .6); }
+.tl__ind { grid-template-columns: minmax(0, 1fr) auto; column-gap: calc(12 * var(--pu)); row-gap: calc(6 * var(--pu)); }
+.tl__ind i { grid-column: 1 / -1; }
+.tl__ind b { font-weight: 600; font-size: max(11px, calc(14 * var(--pu))); line-height: calc(20 * var(--pu)); }
+.tl__ind--auto b { color: var(--blue); } .tl__ind--op b { color: #0C1E38; }
+.tl__col--run .tl__ind b { color: var(--olv-white); }
+/* O.cloud: the Hugeicons cloud, enlarged (its line keeps a fixed weight) */
+.vc__cloud3 { width: calc(440 * var(--pu)); top: calc(296 * var(--pu)); }
+.cf__halo { stroke-width: 1.1; vector-effect: none; }
+.cf__rim { stroke-width: 3.5px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.cf__body { filter: drop-shadow(0 18px 30px rgba(0, 30, 90, .3)); }
+/* 28 Nov, 19:18 (Pavel): a title and its grey text: the text starts at the middle of the screen (960 of the frame) and its top is level with the title's top */
+@media (min-width: 1024px) and (orientation: landscape) { .ps__head--tile { grid-template-columns: calc(207 * var(--pu)) calc(609 * var(--pu)) minmax(0, 1fr); column-gap: calc(32 * var(--pu)); } }
+/* 29 Nov (Pavel): O.cloud smaller, no O inside, less glow and only behind the cloud, a white fill of 25 %, the small name inside */
+.vc__cloud3 { width: calc(340 * var(--pu)); top: calc(300 * var(--pu)); }
+.cf__halo { stroke-width: .9; opacity: .5; animation-name: cf-breathe2; }
+@keyframes cf-breathe2 { from { opacity: .22; } to { opacity: .5; } }
+.cf__body { fill: rgba(255, 255, 255, .25); filter: none; }
+.cf__name { font-family: Roboto, system-ui, sans-serif; font-weight: 600; font-size: 1.3px; letter-spacing: .02px; fill: var(--olv-white); pointer-events: none; }
+
+/* 29 Nov (Pavel): the cloud floats above the three discs. Its entrance (GSAP, y) dropped the CSS translate of -50 % and the cloud
+   landed on the discs: it is placed by its corner now (340u wide, 19.5/24 high, its middle at 551u, 300u) and has no translate */
+.vc__cloud3 { translate: none; left: calc(381 * var(--pu)); top: calc(161.9 * var(--pu)); }

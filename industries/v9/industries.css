@@ -48,7 +48,7 @@
 .i-hero__copy { position: absolute; left: calc(80 * var(--pu)); top: calc(calc(232.6 * var(--pu)) - (100svh - calc(980 * var(--pu))) / 2); width: calc(1010 * var(--pu)); display: grid; justify-items: start; }
 .i-hero__eyebrow { font-weight: 600; font-size: max(11px, calc(16 * var(--pu))); line-height: calc(32 * var(--pu)); letter-spacing: .06em; text-transform: uppercase; color: var(--green); }
 .i-hero__title { margin: calc(32 * var(--pu)) 0 0; font-weight: 400; font-size: calc(80 * var(--pu)); line-height: calc(88 * var(--pu)); letter-spacing: calc(-0.4 * var(--pu)); }
-.i-hero__text { margin-top: calc(32 * var(--pu)); max-width: calc(537 * var(--pu)); font-weight: 500; font-size: calc(24 * var(--pu)); line-height: calc(34 * var(--pu)); }
+.i-hero__text { margin-top: calc(32 * var(--pu)); max-width: calc(537 * var(--pu)); font-weight: 400; font-size: calc(24 * var(--pu)); line-height: calc(34 * var(--pu)); }
 .i-hero__cta { position: absolute; left: calc(80 * var(--pu)); top: calc(745.3 * var(--pu)); display: grid; justify-items: start; gap: calc(21 * var(--pu)); }
 .i-hero__ask { font-weight: 400; font-size: calc(20 * var(--pu)); line-height: calc(28 * var(--pu)); }
 .i-hero .btn--l { padding: calc(16 * var(--pu)) calc(16 * var(--pu)) calc(16 * var(--pu)) calc(32 * var(--pu)); font-weight: 700; }
@@ -394,3 +394,5 @@
   .uc__foot--a { left: calc(var(--rl) + 77px); bottom: 10.8px; }
   .uc__foot--b { left: calc(var(--rl) + 5px); bottom: 28.8px; }
 }
+/* 28 Nov, 19:18 (Pavel): a title and its grey text: the text starts at the middle of the screen (960 of the frame) and its top is level with the title's top */
+.uc__lead { left: calc(960 * var(--pu)); }

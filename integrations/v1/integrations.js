@@ -105,6 +105,23 @@
   } else lives.forEach((el) => seen.set(el, true));
   doc.addEventListener('visibilitychange', () => lives.forEach(apply));
 
+
+  /* ---------- skills (28 Nov, 19:18, Pavel): the three cards turn blue in turn while the block is in the window ---------- */
+  const sks = $$('.sk');
+  if (sks.length && !reduced()) {
+    let k = 0, timer = null;
+    const show = (i) => sks.forEach((c, j) => c.classList.toggle('sk--blue', j === i));
+    const run = (on) => {
+      clearInterval(timer); timer = null;
+      if (on && !doc.hidden) timer = setInterval(() => { k = (k + 1) % sks.length; show(k); }, 2000);
+    };
+    if ('IntersectionObserver' in window) {
+      let inView = false;
+      new IntersectionObserver((es) => es.forEach((e) => { inView = e.isIntersecting; run(inView); }), { rootMargin: '0px 0px -10% 0px' }).observe(sks[0].parentElement);
+      doc.addEventListener('visibilitychange', () => run(inView));
+    }
+  }
+
   /* ---------- the blocks come in (as on the homepage) ---------- */
   function reveal(el, start, build) {
     if (!el) return null;
@@ -130,7 +147,7 @@
       const tl = gsap.timeline();
       rise(tl, $$('.i-hero__eyebrow, .i-hero__title, .p-hero__sub, .i-hero__text', h), 0.1, { y: 28 * u, stagger: 0.1, duration: 0.9, ease: 'power3.out' });
       rise(tl, $$('.i-hero__cta > *', h), 0.55, { y: 16 * u, stagger: 0.08 });
-      tl.fromTo($('.hx__svg', h), { opacity: 0, y: 30 * u }, { opacity: 1, y: 0, duration: 1.2, ease: 'power3.out' }, 0.25);
+      tl.fromTo($('.hc', h), { opacity: 0, y: 30 * u }, { opacity: 1, y: 0, duration: 1.2, ease: 'power3.out' }, 0.25);
       api.blocks.hero = tl;
     }
     const heads = (tl, el) => {

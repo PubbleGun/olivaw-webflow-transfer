@@ -14,13 +14,15 @@
 (() => {
   if (customElements.get('olv-logos')) return;
   const HERE = new URL('logos/', document.currentScript.src).href;
-  const REV = '1';
+  const REV = '2';
   // name, file, width and height in the 1920 frame
   const LOGOS = [
     ['Pudu Robotics', 'pudu.svg', 138.71, 36.8],
     ['Gausium', 'gausium.svg', 128.14, 36.8],
     ['Keenon Robotics', 'keenon.png', 130.84, 36.8],
     ['Robotise', 'robotise.png', 146.75, 29.9],
+    ['LionsBot', 'lionsbot.png', 122.7, 36.8],
+    ['CenoBots', 'cenobots.png', 156, 22],
     ['Schindler', 'schindler.png', 96.05, 88],
     ['KONE', 'kone.svg', 80, 40.48],
     ['TK Elevator', 'tk-elevator.svg', 80, 35.04],

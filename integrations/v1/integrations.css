@@ -20,7 +20,7 @@
 .i-hero__copy { position: absolute; left: calc(80 * var(--pu)); top: calc(calc(232.6 * var(--pu)) - (100svh - calc(980 * var(--pu))) / 2); width: calc(1010 * var(--pu)); display: grid; justify-items: start; }
 .i-hero__eyebrow { font-weight: 600; font-size: max(11px, calc(16 * var(--pu))); line-height: calc(32 * var(--pu)); letter-spacing: .06em; text-transform: uppercase; color: var(--green); }
 .i-hero__title { margin: calc(32 * var(--pu)) 0 0; font-weight: 400; font-size: calc(80 * var(--pu)); line-height: calc(88 * var(--pu)); letter-spacing: calc(-0.4 * var(--pu)); }
-.i-hero__text { margin-top: calc(32 * var(--pu)); max-width: calc(760 * var(--pu)); font-weight: 500; font-size: calc(24 * var(--pu)); line-height: calc(34 * var(--pu)); }
+.i-hero__text { margin-top: calc(32 * var(--pu)); max-width: calc(760 * var(--pu)); font-weight: 400; font-size: calc(24 * var(--pu)); line-height: calc(34 * var(--pu)); }
 .i-hero__cta { position: absolute; left: calc(80 * var(--pu)); top: calc(745.3 * var(--pu)); display: grid; justify-items: start; gap: calc(21 * var(--pu)); }
 .i-hero__ask { font-weight: 400; font-size: calc(20 * var(--pu)); line-height: calc(28 * var(--pu)); }
 .i-hero .btn--l { padding: calc(16 * var(--pu)) calc(16 * var(--pu)) calc(16 * var(--pu)) calc(32 * var(--pu)); font-weight: 700; }
@@ -39,6 +39,8 @@
 /* the hero's own parts: the line under "Partners" and the picture of Olivaw between its partners */
 .p-hero__sub { margin-top: calc(16 * var(--pu)); font-weight: 400; font-size: calc(40 * var(--pu)); line-height: calc(48 * var(--pu)); letter-spacing: calc(-0.2 * var(--pu)); }
 .i-hero__text { max-width: calc(800 * var(--pu)); }
+.i-hero__text span { display: block; }
+.i-hero__text .i-hero__text2 { margin-top: calc(12 * var(--pu)); }
 @media (prefers-reduced-motion: reduce) { .eco__line, .eco__dot { animation: none; } .eco__sig { display: none; } }
 
 /* the page's tints */
@@ -316,10 +318,10 @@
 .al .ww__label { color: rgba(255, 255, 255, .6); } .al .ww__list li { background: rgba(255, 255, 255, .1); color: var(--olv-white); }
 .al__vis { position: relative; height: calc(640 * var(--pu)); }
 .al__alarm { position: absolute; left: calc(10 * var(--pu)); top: 50%; display: grid; place-items: center; width: calc(300 * var(--pu)); height: calc(300 * var(--pu)); translate: 0 -50%; }
-.al__pic { position: relative; z-index: 1; width: calc(210 * var(--pu)); height: calc(210 * var(--pu)); }
-.al__wave { position: absolute; inset: 0; border-radius: 50%; border: max(1px, calc(2 * var(--pu))) solid var(--olv-warning-on-dark); opacity: 0; animation: al-wave 3s ease-out infinite both; }
+.al__pic { position: relative; z-index: 1; display: block; width: 100%; height: 100%; }   /* 29 Nov: the Figma proposal's fire (glow, rings, flame), 604 px wide */
+.al__wave { position: absolute; inset: 36%; z-index: 2; border-radius: 50%; border: max(1px, calc(2 * var(--pu))) solid var(--olv-warning-on-dark); opacity: 0; animation: al-wave 3s ease-out infinite both; }
 .al__wave--2 { animation-delay: 1s; } .al__wave--3 { animation-delay: 2s; }
-@keyframes al-wave { 0% { transform: scale(.62); opacity: .8; } 100% { transform: scale(1.5); opacity: 0; } }
+@keyframes al-wave { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(3.3); opacity: 0; } }
 .al__log { position: absolute; right: 0; top: 50%; display: grid; gap: calc(14 * var(--pu)); width: calc(380 * var(--pu)); margin: 0; padding: 0; list-style: none; translate: 0 -50%; justify-items: start; }
 .al .sim { left: auto; right: 0; bottom: calc(8 * var(--pu)); background: rgba(255, 255, 255, .1); color: rgba(255, 255, 255, .7); }
 
@@ -371,7 +373,7 @@
 .sc__num { font-weight: 300; font-size: calc(160 * var(--pu)); line-height: calc(144 * var(--pu)); letter-spacing: calc(-3 * var(--pu)); color: var(--blue); }
 .sc__what { margin-top: calc(10 * var(--pu)); font-weight: 400; font-size: calc(28 * var(--pu)); line-height: calc(36 * var(--pu)); color: var(--navy); }
 .sc__small { margin-top: calc(12 * var(--pu)); font-weight: 500; font-size: calc(16 * var(--pu)); line-height: calc(24 * var(--pu)); color: var(--grey); }
-.sc__note { display: flex; align-items: center; gap: calc(12 * var(--pu)); margin-top: calc(32 * var(--pu)); font-weight: 500; font-size: calc(18 * var(--pu)); line-height: calc(26 * var(--pu)); color: var(--grey); }
+.sc__note { margin-top: calc(48 * var(--pu)); text-align: center; font-weight: 500; font-size: calc(18 * var(--pu)); line-height: calc(26 * var(--pu)); color: var(--blue); }   /* 29 Nov (Oliver): centred, no icon, blue, a little lower */
 .sc__note .ico { flex: none; width: calc(22 * var(--pu)); height: calc(22 * var(--pu)); min-width: 16px; min-height: 16px; color: var(--blue); }
 
 /* the page's tints */
@@ -544,3 +546,88 @@ img.ot__pic { object-fit: contain; }
   .ot__pic .ii { width: 72px; height: 64px; }
 }
 @media (max-width: 1023.98px), (orientation: portrait) { .hc .ev--left { display: none; } }
+
+/* ======================================================= 28 Nov, 19:18 (Pavel): in place */
+/* the isometric scenes (isoscenes.py) in the Iso Line Kit's light colours, after the GT Diagram Kit */
+.lr__vis--iso, .dd3 { color: #8CBDFA; }
+.lr__vis--iso .ii__l, .dd3 .ii__l { stroke-width: 1.5px; }
+.lr__vis--iso .ii__f1, .dd3 .ii__f1 { fill: var(--olv-white); } .lr__vis--iso .ii__f2, .dd3 .ii__f2 { fill: #F2F8FE; }
+.lr__vis--iso .ii__f3, .dd3 .ii__f3 { fill: #E6F0FE; } .lr__vis--iso .ii__f4, .dd3 .ii__f4 { fill: var(--blue); }
+.lr3__svg { display: block; width: calc(660 * var(--pu)); height: auto; margin: 0 auto; overflow: visible; }
+.lr__vis--iso .lr__svg { display: none; }
+.lr3__col .ii__l { stroke-dasharray: 2 5; }
+.lr3__route .ii__l { stroke: var(--blue); stroke-width: 2px; stroke-dasharray: 1 7; }
+.lr3__tag rect { fill: var(--olv-white); stroke: #8CBDFA; stroke-width: 1.2; }
+.lr3__tag text { font-family: Roboto, system-ui, sans-serif; font-weight: 600; font-size: 11px; fill: var(--navy); }
+.lr3__tag--3 rect { fill: var(--blue); stroke: var(--blue); } .lr3__tag--3 text { fill: var(--olv-white); }
+.lr3__pin { fill: var(--green); stroke: var(--olv-white); stroke-width: 2; animation: lr-pin 12s linear infinite both; }
+.lr3__tick { fill: none; stroke: var(--navy); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; animation: lr-pin 12s linear infinite both; }
+.lr3__shaft .ii__l { stroke-dasharray: 2 4; }
+.lr3__glass { fill: rgba(226, 238, 254, .35); } .lr3__glass--b { fill: rgba(226, 238, 254, .2); }
+.lr3__car .ii__l { stroke: var(--blue); }
+.dd3 { position: absolute; left: calc(70 * var(--pu)); top: calc(70 * var(--pu)); width: calc(640 * var(--pu)); }
+.dr3__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.dr3__zone { fill: rgba(0, 108, 245, .08); }
+.dr3__glass { fill: rgba(150, 200, 255, .36); }
+.lr__card.is-still *, .vis.is-still * { animation-play-state: paused !important; }
+
+/* access control: the plan */
+.ap__floor { fill: var(--olv-white); }
+.ap__ok { fill: #EDF4FE; } .ap__no { fill: url(#ap-hatch); } .ap__free { fill: #FAFBFD; } .ap__hall { fill: #F6F8FB; }
+.ap__walls path { fill: none; stroke: var(--blue); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }   /* 29 Nov: thin blue walls, round corners */
+.ap__swing path { fill: none; stroke: #B4C2D3; stroke-width: 1.5; stroke-dasharray: 3 3; }
+.ap__desks rect { fill: var(--olv-white); stroke: #D5DEE9; stroke-width: 1.5; }
+.ap__reader { fill: var(--blue); }
+.ap__route { stroke-dasharray: 1 9; }
+.ap__bot-body { fill: var(--olv-white); stroke: var(--blue); stroke-width: 3; filter: drop-shadow(0 3px 4px rgba(7, 20, 38, .25)); }
+.ap__bot-eye { fill: var(--blue); }
+.ap__bot-nose { fill: none; stroke: var(--blue); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.ap__bot { fill: none; stroke: none; }
+
+/* fire safety: the alarm bigger, its rings bigger, drawn in white lines on dark faces (nothing shows through) */
+.al__alarm { width: calc(400 * var(--pu)); height: calc(400 * var(--pu)); left: calc(-20 * var(--pu)); }
+.al__pic .ii { width: calc(230 * var(--pu)); height: calc(205 * var(--pu)); }
+.al__pic .ii__l { stroke: var(--olv-white); stroke-width: 2.2px; }
+.al__pic .ii__f1 { fill: #1A3358; } .al__pic .ii__f2 { fill: #0B1A31; } .al__pic .ii__f3 { fill: #11264A; } .al__pic .ii__f4 { fill: var(--warn); }
+.al__log { width: calc(360 * var(--pu)); }
+
+/* skills: the three cards turn blue in turn (integrations.js), the title of the blue one bold */
+.sk { transition: background-color .6s var(--ease), box-shadow .6s var(--ease); }
+.sk h3, .sk__tag, .sk__text, .sk__num { transition: color .6s var(--ease), font-weight .2s; }
+.sk--blue { background-color: var(--blue); }
+.sk--blue h3 { font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) { .lr3__pin, .lr3__tick { animation: none; } }
+@media (max-width: 1023.98px), (orientation: portrait) {
+  .lr3__svg { width: 100%; max-width: 420px; }
+  .dd3 { left: 4%; top: 6%; width: 64%; }
+  .al__alarm { width: calc(400 * var(--pu)); height: calc(400 * var(--pu)); }
+}
+/* 28 Nov, 19:18 (Pavel): a title and its grey text: the text starts at the middle of the screen (960 of the frame) and its top is level with the title's top */
+.ov__head { grid-template-columns: calc(880 * var(--pu)) minmax(0, 1fr) auto; column-gap: 0; align-items: start; }
+.ov__lead { padding: calc(40 * var(--pu)) 0 0; }
+.ov__stat { padding-top: calc(22 * var(--pu)); }
+.ov__stat span { max-width: none; white-space: nowrap; }
+.rb__head, .sks__head, .sc__head { grid-template-columns: calc(880 * var(--pu)) minmax(0, 1fr); column-gap: 0; align-items: start; }
+.rb__lead, .sks__lead, .sc__lead { padding-top: calc(40 * var(--pu)); max-width: calc(760 * var(--pu)); }
+@media (max-width: 1023.98px), (orientation: portrait) { .ov__lead, .rb__lead, .sks__lead, .sc__lead { padding-top: 0; } .ov__stat { padding-top: 0; } .ov__stat span { white-space: normal; } }
+/* 28 Nov, evening (site check): on narrow screens the lift ride tells its story first, the drawing follows (as in the other blocks) */
+@media (max-width: 1023.98px), (orientation: portrait) { .lr__card { display: flex; flex-direction: column; } .lr__vis { order: 2; margin: 24px 0 0; } }
+
+/* 29 Nov (Oliver, Figma 1847:14642): the Olivaw logo on the lab photo (the wall logo multiplies, the O on the cart is white at 40 %) */
+.sc__lab > .sc__mark { position: absolute; inset: auto; z-index: 2; height: auto; max-width: none; object-fit: contain; pointer-events: none; }
+.sc__mark--wall { mix-blend-mode: multiply; }
+/* the skills' lead and the open interfaces under it: the right column starts at 960 of the frame */
+.sks__side { max-width: calc(760 * var(--pu)); padding-top: calc(40 * var(--pu)); }
+.sks__side .sks__lead { padding-top: 0; }
+.sks__open { margin-top: calc(20 * var(--pu)); font-weight: 500; font-size: calc(15 * var(--pu)); line-height: calc(24 * var(--pu)); color: #4F5C6E; }
+@media (max-width: 1023.98px), (orientation: portrait) { .sks__side { padding-top: 0; margin-top: 16px; } .sks__open { margin-top: 14px; font-size: 14px; line-height: 22px; } .sc__lab { height: auto; aspect-ratio: 1096 / 600; } .sc__note { margin-top: 28px; } }
+
+/* 29 Nov (Pavel): the lift ride and the doors in bolder lines; the shaft's landings, the open car */
+.lr3__svg .ii__l, .dr3__svg .ii__l { stroke-width: 2.25px; }
+.lr3__col .ii__l { stroke-dasharray: 2 6; }
+.lr3__shaft .ii__l { stroke-dasharray: 3 6; }
+.lr3__route .ii__l { stroke-width: 3px; stroke-dasharray: 1 9; }
+.lr3__band { fill: rgba(214, 231, 253, .85); } .lr3__band--b { fill: rgba(224, 237, 254, .85); }
+.lr3__cabw { fill: #E9F2FE; } .lr3__cabw--b { fill: #F1F7FE; }
+.lr3__cabg { fill: rgba(0, 108, 245, .08); } .lr3__cabg--b { fill: rgba(0, 108, 245, .05); } .lr3__cabg--t { fill: rgba(0, 108, 245, .1); }
